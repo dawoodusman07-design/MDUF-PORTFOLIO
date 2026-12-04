@@ -7,6 +7,8 @@ This replaces the earlier Phase 0 proposal (hero concepts A–F, "Precision Inst
 
 **Decisions I need from you before stage 1** are collected in section 0. Everything else in this document follows from the brief.
 
+> **Decided 2026-12-04:** Dawood approved all recommendations in section 0 (D1–D8) and in 11.2 and 11.4. In short: Plus Jakarta Sans + Caveat; live orange/cream variables kept, navy scale added; `--accent-ink #A35200`; DUF monogram as favicon; `portfolio-revamp-old` may be used as a copy source, each line approved first (candidates in 11.5); Web3Forms for the contact form; "Ask my AI" removed; OG image kept; the 11.2 wording changes applied; /faq/ keeps questions 3 and 4 from 11.4 alongside the brief's four, and drops 1, 2, 5 and 6.
+
 ---
 
 ## 0. Decisions needed
@@ -386,3 +388,25 @@ The earlier revamp has an InsuranceMarket.ae sentence ("I have designed car, sav
 6. How can I explore your work or get in touch?
 
 My suggestion: drop 2 and 5, keep 3 and 4 if you want a longer /faq/ page, and drop 1 and 6 (the home page covers them). Your call.
+
+### 11.5 Candidate copy from `portfolio-revamp-old` (D5), each line needs your yes
+Taken word for word from that branch. Where a line breaks a rule, I show the fix.
+
+**InsuranceMarket.ae card**
+- "I have designed car, savings, and cyber insurance quote-to-checkout journeys across web and mobile, and I have maintained the shared Figma design system and style guide." Then the brief's added sentence about Clarity, GA and VWO.
+
+**Experience: "What it means for you" lines**
+1. myAlfred L.L.C.: "Battle-tested judgment on regulated multi-step financial checkouts and enterprise design tokens."
+2. Gather Labs: "Real-time mobile interaction design paired with lightweight production motion."
+3. Ingenious Concepts: "Sharp visual storytelling and motion pacing."
+4. Mahir Company: "Conversion-focused mobile ordering flows for everyday consumers."
+5. NeeoPal: "Experience simplifying high-anxiety crypto and cross-border messaging workflows."
+
+**Experience: myAlfred bullets.** Today's bullets are in the present tense, which reads as "currently": "Maintain the Figma design system and style guide across web and mobile", "Run user research and usability testing", "Take features from idea to developer handoff: user flows, wireframes and prototypes". Proposed: "Maintained the Figma design system…", "Ran user research and usability testing", "Took features from idea to developer handoff…", matching "Redesigned…" in the first bullet. Past tense here describes the work, not an end date.
+
+**/services/product-design/: intro and "What you receive"**
+- H1: "Product Design (UI/UX) & Design Systems"
+- Intro: "End-to-end UX/UI design for fintech, insurance, and SaaS teams: user flows, Figma design token systems, working HTML prototypes, and developer handoff."
+- What you receive: User flows & IA · Wireframes & hi-fi UI · 3-tier Figma design tokens · Working HTML prototypes · Responsive 375 / 768 / 1440 frames · WCAG 2.2 AA contrast & states · Lottie micro-interactions · Developer handoff specs · plus the brief's "Conversion optimisation" item.
+
+**Still missing after this (not in any site branch):** the myAlfred card's text about the customer portal and Insurance Wallet; the HolidayMarket.ae and CreditMarket.ae cards; the Experience intro ("Where the experience comes from"); "Joined up with the other three" (that one is removed anyway, so it doesn't matter). These are needed in stage 2, not stage 1.
