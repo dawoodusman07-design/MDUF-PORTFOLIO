@@ -2,7 +2,7 @@ I want to completely redesign my portfolio website into a premium, modern, visua
 
 ## Where things are
 - Live site today: https://mdawoodportfolio.netlify.app (Netlify). It stays live, untouched, until I switch over myself.
-- New repository: https://github.com/dawoodusman07-design/dawood_portfolio. This is where all new work goes. It already has CLAUDE.md, this brief (docs/portfolio-revamp-prompt.md) and my approved hero direction (docs/hero-direction.html).
+- New repository: https://github.com/dawoodusman07-design/Dawood_Portfolio. This is where all new work goes. It already has CLAUDE.md, this brief (docs/portfolio-revamp-prompt.md) and my approved hero direction (docs/hero-direction.html).
 - Old source on my computer: D:\MDUF Portfolio\deploy-6afc36c3cc7993b9c96e36b5. It's a git repo (also on GitHub as dawoodanimation-creator/Dawood-MDUF) with three branches:
   - main: a copy of the live Netlify deploy, the true "before" state;
   - portfolio-revamp: an earlier run of this redesign, with a Phase 0 proposal, a /cv/ page and a full home page built on an older hero ("Concept D");
