@@ -1,319 +1,388 @@
-# Portfolio Redesign Proposal — Muhammad Dawood Usman Farooq
+# Portfolio redesign proposal (Phase 0)
 
-**Branch:** `portfolio-revamp` (branched from `main` baseline `ca2ce44`)  
-**Source of Truth:** `d:\MDUF Portfolio\deploy-6afc36c3cc7993b9c96e36b5` (Netlify live deploy snapshot)  
-**Baseline Mobile Lighthouse (`https://mdawoodportfolio.netlify.app`):** Performance **73**, Accessibility **96**, Best Practices **100**, SEO **100**  
-**Phase:** Phase 0 — Analysis & Creative Direction (no site code modified)
+Muhammad Dawood Usman Farooq, Product Designer (UI/UX)
+Branch: `portfolio-revamp` · Updated 2026-12-04 · Phase 0: analysis and creative direction, no site code changed
 
----
+This replaces the earlier Phase 0 proposal (hero concepts A–F, "Precision Instrument"). The approved hero direction is now `docs/hero-direction.html` ("Ledger"), and the brief has changed, so most of the earlier plan no longer applies. Section 2 lists what carries over.
 
-## 1. Codebase & Architecture Inspection
-
-### Current Build & File Structure
-The downloaded Netlify deploy (`main`) is **built static output** (no `package.json` or `src/` folder):
-- **Home SPA shell:** `index.html` mounts `<div id="root"></div>` and loads a compiled Vite/React + Framer Motion bundle (`assets/index-BQddHU62.js`, 465 KB) and stylesheet (`assets/index-BqH25Hll.css`, 156 KB).
-- **Static / semi-static routes:**
-  - `process/index.html` (14-step methodology + `HowTo` JSON-LD)
-  - `faq/index.html` (FAQ route)
-  - `motion/index.html` (Motion & Video route)
-  - `case-study/neeo-wallet/index.html` (standalone static HTML/CSS case study)
-  - `brand-guidelines.html` (older charcoal-and-gold guidelines — left untouched per instructions)
-- **Config & SEO files:**
-  - `_redirects`: 301s for `/work/neeo-wallet` and old CV URLs, 302s for `/work/figma-design-system` and `/work/ai-prototyping-claude`, and `/* /index.html 200` SPA fallback. (`netlify.toml` is not present on `main`.)
-  - `sitemap.xml`, `robots.txt`, `llms.txt`.
-- **Fonts & Media:**
-  - Self-hosted `.woff2` fonts in `/fonts/`: `Plus Jakarta Sans` (400, 500, 600, 700, 800) and `Caveat` (600, 700), plus `Space Mono` declared in CSS tokens.
-  - Preloaded AVIF/WebP portrait variants (`dawood_portrait_{320,440,640,880}w.{avif,webp}`), optimized work thumbnails in `/images/optimized/`, and `/images/og-image.png`.
-
-### Key Pre-Build Findings
-1. **SPA Rendering vs. Static HTML (Question A):** On `main`, `index.html` only contains `<div id="root"></div>`, a `<noscript>` summary, JSON-LD, and a hidden Netlify form — **all of the live home page sections and copy are rendered by the React SPA bundle (`assets/index-BQddHU62.js`)**. (By contrast, `/case-study/neeo-wallet/index.html` and `/process/index.html` already hold static HTML.) **How every word is preserved:** I will extract every existing string directly from `assets/index-BQddHU62.js`, `process/index.html`, and `case-study/neeo-wallet/index.html` and write it verbatim into static HTML5 before JavaScript runs, applying only the approved wording changes.
-2. **Colour System & New Variables (Question B):** The proposal keeps the existing CSS variables from `assets/index-bqh25hll.css` (`--bg: #fbf9f1`, `--bg-outer: #f4efe6`, `--surface: #fff`, `--surface-warm: #f6f3eb`, `--dark-espresso: #161513`, `--ink: #161513`, `--ink-muted: #6b655f`, `--line: #e5dfc9`, `--line-subtle: #ede8dc`, `--accent: #f7941d`, `--accent-hover: #e08212`, `--accent-soft: #f7941d1f`). The **new** variables introduced for the navy sections and WCAG 2.2 AA contrast are:
-   - `--navy: #0C0E1A` *(taken from the existing DUF monogram SVG background, promoted to a section surface)*
-   - `--navy-elevated: #141729` *(card surface on navy bands)*
-   - `--navy-border: rgba(251, 249, 241, 0.14)`
-   - `--ink-on-navy: #FBF9F1` *(reuses `--bg` for text on navy)*
-   - `--muted-on-navy: #C4C7D6` *(WCAG AA muted text on `#0C0E1A`)*
-   - `--accent-ink: #B85D00` *(darkened orange for `>= 4.5:1` text contrast on cream `#FBF9F1`)*
-   - `--status-green: #38D399` *(availability dot)*
-3. **CV Plan (`/cv/` Page):** Do not use `dawood-usman-farooq-cv-2026.pdf`. Create a dedicated `/cv/` page (`cv/index.html`) built **only** from content already on the live site (Experience, About, Core Skills — no education or invented items), writing `myAlfred` strictly as `From 2024` with no start/end beyond that. Include a **Print / Save as PDF** button (`window.print()` with a clean `@media print` stylesheet), apply the same navy-and-orange + cream visual language, add `/cv/` to `sitemap.xml`, and link the hero's **Download CV** button to `/cv/`.
-4. **Open Graph image (`images/og-image.png`):** Displays `UX/UI DESIGNER / Muhammad Dawood / Fintech · Insurtech · Design systems / AI-assisted prototyping`. It does **not** show the old "DESIGN, BUILD, CONTENT AND GROWTH" hero text, so it remains usable as-is.
-5. **Missing static pages on `main`:** `/cv/`, `/services/product-design/`, `/work/`, `/working-together/`, `/privacy/`, and `/terms/` do not exist as physical HTML directories in the deploy folder. In Stages 2–3 we will build clean, crawlable static HTML pages for every route so all content exists in HTML before JavaScript runs.
+**Decisions I need from you before stage 1** are collected in section 0. Everything else in this document follows from the brief.
 
 ---
 
-## 2. Existing Site Review (Section & Page Audit)
+## 0. Decisions needed
 
-| Surface | What Works | What Is Weak | Must-Keep Content |
-| :--- | :--- | :--- | :--- |
-| **Home Hero** | Fast AVIF portrait preload, clear name and Lahore/remote positioning. | SPA hydration delays rendering; generic layout lacks architectural depth and clear dual-audience framing (hiring + consulting). | Portrait, skill pills (+2 new), name, 2-line H1, bio, blinking status, Contact/WhatsApp/Case-study CTAs. |
-| **Capabilities / Services** | Clear numbering and concise descriptions. | Mixes core product design with removed services (`07 Email design`, `08 Motion and video`, `WordPress / Shopify`). | Product Design card & link to `/services/product-design/`, plus new dual-audience cards. |
-| **Selected Work** | Strong real-world fintech/insurance context (`InsuranceMarket.ae`, `InvestmentMarket.ae`, `Neeo Wallet`). | Uses `2024 – PRESENT` and present-tense verbs (`I work on`); lacks tactile hover preview / cursor label craft. | `myAlfred` group disclaimer, `InsuranceMarket.ae`, `InvestmentMarket.ae`, `Neeo Wallet` card, video/motion card. |
-| **Process (Home & `/process/`)** | 14-step Figma → Claude → HTML workflow is a strong differentiator. | Home section doesn't visually connect the 4 phases; `/process/` lacks a live phase index. | Exact 4 phase names, step ranges (`01–03`, `04–08`, `09–12`, `13–14`), and all 14 step descriptions. |
-| **Tools / Skills** | Clear Figma + Claude narrative. | Currently includes `WordPress / Shopify / Framer / React` and `video editing` under "Also can do". | 3-step pipeline (`Figma` → `Claude / Claude Code` → `Working HTML prototype`), Gemini & ChatGPT cards, 8-item deliverables grid. |
-| **Experience** | Clear 5-company chronology. | Uses `Jun 2024 – Present` and `Contract` for myAlfred; mentions `ad content` (Mahir) and `company website` (NeeoPal). | All 5 roles (`myAlfred`, `Gather Labs`, `Ingenious Concepts`, `Mahir Company`, `NeeoPal`) and their dates/locations. |
-| **FAQ & Contact** | Helpful answers; Netlify form already configured. | FAQ says `I'm currently a UI/UX Designer at myAlfred`; Contact budget is USD-only; no copy-email button. | All 7 existing Q&As + new `Do you use AI?` Q&A (8 total); Netlify form fields + USD/PKR currency switch. |
-| **`/case-study/neeo-wallet/`** | Cleanest static HTML/CSS execution on the site; numeral-behind-heading motif and phone frames. | Dark-mode teal tokens (`#3CCDB0`) diverge from the main navy-and-orange system. | All case study copy, metrics, phone screens, and structure. |
-
----
-
-## 3. Reference Site Analysis (Principles to Borrow vs. Leave Behind)
-
-### A. `https://prypco.com/` (Dubai Fintech)
-- **Observed Patterns:** High-contrast dark-to-light-to-dark macro rhythm (`#0D0D0F` ↔ `#F4F4F6`); floating rounded header pill on scroll; scroll-scrubbed word-by-word text highlight in the founder quote; 3-card sticky-stacking deck; pill CTAs with directional arrow badges (`↗`).
-- **Borrow:** Macro dark/light rhythm for narrative pacing; scroll-scrubbed editorial highlight for key statements; pill CTAs with directional arrow badges.
-- **Leave Behind:** Count-up KPI stat cards (no invented metrics allowed), 3D robotic hand illustration, sticker clutter in the footer, floating bottom promo dock.
-
-### B. `https://cred.club/` (Premium Credit Fintech)
-- **Observed Patterns:** Unbroken `#000000` chiaroscuro canvas; crisp `0px` hairline borders; editorial serif + geometric sans contrast; scroll-scrubbed manifesto reveal; volumetric rim lighting behind hardware/card frames.
-- **Borrow:** Studio rim lighting and dark-surface depth (using our deep navy `#0C0E1A` instead of pure `#000000`) to make UI/device frames feel physical and engineered; subtle hairline structural borders.
-- **Leave Behind:** Unbroken all-black monotony (we need navy + warm cream alternation), lowercase-only display type, persistent QR widget.
-
-### C. `https://miguelrecio.es/` (Designer Portfolio)
-- **Observed Patterns:** Swiss-editorial grid with `1px` hairlines; `Alt+G` interactive grid overlay; split-text headings; `→` rotating to `↗` on hover; custom cursor label (`VIEW CONCEPT`) over work items; dual counter-scrolling marquees with pause/play; dedicated `Pause all motion` control; sticky split-column layouts for long lists/FAQs.
-- **Borrow:** `Pause all motion` accessibility control, `Alt+G` 8 pt grid inspector, dual counter-scrolling marquees, cursor label (`View case` / `Visit`) on fine pointers, arrow rotation (`→` to `↗`), sticky left-column + scrolling right-column splits for Experience/FAQ/Process.
-- **Leave Behind:** Ultra-condensed brutalist red aesthetic, `BOOK A CALL` floating dock, client testimonial grids and award ribbons (no invented testimonials/awards).
+| # | Question | My recommendation |
+|---|---|---|
+| D1 | **Fonts.** The hero direction uses Urbanist (display) and Inter (body), loaded from Google Fonts. The live site uses Plus Jakarta Sans 400–800 for everything, plus Caveat for the signature, all self-hosted. Space Mono is named in the live CSS but never loaded, so it falls back to the system monospace. | Keep **Plus Jakarta Sans** for display and body (800 for the H1, 600–700 for headings), and keep **Caveat** only for the signature. No Google Fonts request: faster first paint and no third-party call. Use the system monospace stack for step numbers and labels. The hero direction's sizes, weights and spacing stay as approved; only the family changes. |
+| D2 | **Colours.** The live site has **no navy** in its CSS. It is cream `#FBF9F1` with espresso `#161513` dark sections and orange `#F7941D`. Navy appears only in the DUF monogram (`#0C0E1A`). The hero direction uses navy `#060E1A` / `#0A1628` / `#12223B` / `#1C3356`, orange `#F5821F` and cream `#FAF7F2`. | Keep the existing variables for orange (`--accent #F7941D`), cream (`--bg #FBF9F1`, `--bg-2 #F6F3EB`), ink and lines. **Add** the hero direction's navy scale as new variables, which replace espresso as the dark surface. The live orange is close to the direction's orange and passes contrast on navy better (7.95:1 vs 6.99:1 on `#0A1628`). See 4.2. |
+| D3 | **Orange text on cream fails AA.** `#F7941D` on cream is 2.16:1. The darker oranges in the hero direction and the earlier proposal (`#B85A0A` 4.42:1, `#B85D00` 4.33:1) also fail 4.5:1. | Add `--accent-ink: #A35200` (5.29:1 on `#FBF9F1`, 5.03:1 on `#F6F3EB`) for orange text on cream. Bright orange stays for fills, rules and text on navy. |
+| D4 | **Wordmark and monogram.** The live header shows a small orange mark plus "DAWOOD." The inner pages use the DUF monogram as their favicon, but the site's main `favicon.svg` is **Vite's default purple lightning-bolt logo** (`#863bff`). | Header: DUF monogram plus "DAWOOD." wordmark, as on the live site. Replace `favicon.svg` with the DUF monogram that the inner pages already use. That changes an asset, so it needs your yes. |
+| D5 | **Copy the brief calls "today's copy" isn't on the live site.** See 3.4 for the full list (InsuranceMarket.ae, myAlfred, HolidayMarket.ae and CreditMarket.ae cards; "Where the experience comes from" with "What it means for you"; the product design page's "What you receive" and "Joined up with the other three"). Some of it exists only in the old `portfolio-revamp-old` branch, which the brief says to ignore. | Either send me the copy, or allow me to use `portfolio-revamp-old` as the source for these items (I would show you every line before using it). Until then I won't write it myself. |
+| D6 | **Contact form delivery** (brief, home section 13). | **Web3Forms now, with a Worker route later** if you put a domain on Cloudflare. Comparison in 6.4. |
+| D7 | **"Ask my AI" assistant.** The live site has a chat widget ("Ask my AI about my work") with canned answers in English and Urdu. The brief doesn't mention it. Its answers say "I design…" in the present tense for myAlfred and describe HolidayMarket.ae work in its own words. | Remove it. It breaks the myAlfred wording rule, it isn't approved copy, and it is part of the 465 KB app bundle we're replacing. |
+| D8 | **Open Graph image.** It shows "UX/UI DESIGNER · Muhammad Dawood · Fintech · Insurtech · Design systems · AI-assisted prototyping" on espresso with an orange circle. Nothing about services, but the role is "UX/UI Designer", not "Product Designer (UI/UX)". | Keep it for now, as the brief asks. Tell me if you want it redrawn later. |
 
 ---
 
-## 4. Creative Direction: **"Precision Instrument"**
+## 1. What I inspected
 
-### Concept & Mood
-**Precision Instrument** treats the portfolio like a bespoke financial-grade product specification: warm editorial paper (`#FBF9F1`) paired with deep architectural navy (`#0C0E1A`) and calibrated signal orange (`#F7941D`). Every section feels engineered, tactile, and calm — confident enough for a Head of Product hiring a senior product designer, and structured enough for a fintech founder evaluating a design consultant.
+### 1.1 Build and structure
+- **No build setup.** The old `main` is a downloaded Netlify deploy. The home page, `/process/`, `/faq/` and `/motion/` are shells for one React app (Vite, with Framer Motion): `assets/index-BQddHU62.js` (465 KB) and `assets/index-BqH25Hll.css` (156 KB). Their HTML holds only meta tags, JSON-LD and a `<noscript>` summary. All visible copy is rendered by the app.
+- `/work/` and `/services/product-design/` don't exist as files. On Netlify the catch-all serves the home page shell, and the app renders **the home page** for both. I confirmed this by rendering them in a headless browser. Neither page has its own content on the live site today.
+- **Real static pages:** `/case-study/neeo-wallet/` (hand-written HTML and CSS, teal-on-dark tokens) and `brand-guidelines.html` (older charcoal and gold).
+- Self-hosted fonts in `/fonts/` (Plus Jakarta Sans 400–800, Caveat 600–700). Portraits in AVIF and WebP at 320, 440, 640 and 880 w. 140 optimised work images. `images/og-image.png` 1200 × 630.
+- SEO files: `sitemap.xml` (6 URLs; it lists `/motion`, `/process` and `/faq` without the trailing slash), `robots.txt`, `llms.txt`.
+- Two setup fixes from the import, already committed: the app's asset files were named in lower case while the pages ask for mixed case (Netlify ignores this; Cloudflare doesn't), and the Netlify form code was removed.
 
-### Brand Integration
-- **Palette:** Alternates deep navy (`#0C0E1A` / `#141729`) for high-focus hero, Selected Work, 3D stack, and footer with warm cream (`#FBF9F1` / `#F6F3EB`) for reading-heavy sections (Capabilities, Process, Experience, Working Together, FAQ, Contact). Signal orange (`#F7941D`) is reserved strictly for active states, directional cues, status indicators, and key focal highlights.
-- **Typography:** `Plus Jakarta Sans` (weights 400–800) for crisp geometric hierarchy; `Space Mono` / monospace for step numbers, coordinates, and technical metadata (`01–03`, `UI/UX DESIGNER`); `Caveat` used sparingly for personal margin notes.
-- **DUF Monogram:** Anchors the top-left header mark, favicon, and footer colophon as an architectural seal.
+### 1.2 Styling system on the live site
+CSS variables (from the bundle): `--bg #fbf9f1`, `--bg-2 #f6f3eb`, `--bg-outer #f4efe6`, `--surface #fff`, `--ink #161513`, `--ink-muted #6b655f`, `--line #e5dfc9`, `--line-subtle #ede8dc`, `--accent #f7941d`, `--accent-hover #e08212`, `--accent-soft #f7941d1f`, `--dark-espresso #161513`, spacing `--space-1..10` on 8 px, `--radius 24px`, `--maxw 1536px`, easings `--ease-out cubic-bezier(.23,1,.32,1)` and `--ease-apple cubic-bezier(.32,.72,0,1)`.
+Several legacy variables (`--cyan`, `--magenta`, `--violet`, `--gold`) are all set to the orange. They can go.
 
-### Language of Light, Depth, Shadow & Layering
-1. **Surface Elevation:** Subtle `1px` hairline borders paired with soft directional ambient shadows (`0 24px 60px -24px rgba(12,14,26,0.22)`).
-2. **Rim Lighting:** On dark navy sections, device frames and cards catch a faint top-edge highlight (`rgba(255,255,255,0.12)`) and a restrained navy-to-orange radial glow (`#F7941D`) behind focal hardware.
-3. **Foreground / Midground / Background:** Background carries subtle 8 pt architectural grid hairlines; midground holds structural cards and connecting lines; foreground elevates interactive device frames and CTAs.
+### 1.3 Scripts and motion on the live site
+Framer Motion: reveal on scroll, a scroll progress bar, a footer with a giant "MDUF" that moves on scroll, a portrait card, an accordion on /process/, a screen-size switcher in "Designed for every screen", and the AI chat widget.
 
-### Motion Principles
-1. **First-Paint Honesty:** Hero H1, CTAs, and portrait are visible immediately on first paint — zero blocking preloaders or hidden above-the-fold text.
-2. **Explain & Guide:** Motion traces causal relationships (e.g., the 4-phase connecting line, the 3D Figma → Code → Phone stack separating on scroll).
-3. **Restrained Tactility:** Hover states respond with `transform` and `opacity` only (3D card tilt, arrow rotation `→` to `↗`, cursor pill label).
-4. **Finite Ambient Loops:** Any ambient glow (like the hero portrait aura) settles within 5 seconds; marquees pause on hover, focus, or via the global control.
-5. **Reversible & Interruptible:** Scroll-triggered timelines scrub smoothly or trigger cleanly once without trapping native scroll.
-6. **Universal Accessibility:** A persistent `Pause all motion` toggle and `prefers-reduced-motion: reduce` both collapse all motion to static frames.
+### 1.4 Audit of the imported earlier revamp (`public/index.html`, `css/stage1.css`, `css/home.css`, `js/motion-core.js`, `js/home-motion.js`, `cv/index.html`)
 
----
+**Worth keeping**
+- The approach: one static HTML file with all content before JavaScript runs, sections in the brief's order with the right anchor ids (`#work`, `#about`, `#contact`).
+- `js/motion-core.js`: the shape of the "Pause all motion" toggle (an `aria-pressed` button, a class on `<html>`, linked to `prefers-reduced-motion`). I'll rewrite it to cover the new effects.
+- Correct copy already in place: hero eyebrow, H1, lead and buttons; Selected work heading and intro; process heading, intro, four phases and 14 step titles; tools heading, pipeline and paragraph (minus its last-but-one sentence); responsive heading and text; Experience heading, all five roles and their dates; "Do you use AI?"; "Connect with Muhammad Dawood" and the copy-email button.
+- `/cv/`: built only from site content. I checked it: no "present", "currently", "contract", "2026" or "passionate". Its myAlfred line reads "From 2024". It is the target of the Download CV button.
 
-## 5. Hero Visual Concepts (6 Options: A–F)
+**Breaks a rule in the brief**
+- **Hero:** built on the old Concept D (navy and cream split, token readout panel). The status line says "Open to remote roles and consulting · Availability confirmed on the first call" instead of "Working remotely with teams worldwide". The pills are new ones, not the portrait's existing pills.
+- **Nav:** anchors to `#capabilities` and Experience and CV; the brief wants `#services`, `/work/`, `/process/`, About and Contact, plus WhatsApp.
+- **Capabilities:** the section id is `capabilities` (it must be `services`), with one "Core Service" card and two "Ways to work with me" cards instead of the four capability cards.
+- **Selected work:** the InvestmentMarket.ae card says "I have worked on UX/UI design for the InvestmentMarket.ae **mobile app**". The brief forbids any mention of that app. It also links "Live UAE Investment App". The myAlfred, HolidayMarket.ae and CreditMarket.ae cards are missing.
+- **Specializations:** "Conversion-focused UX (CRO)" in place of "CRO & UX audits", and the order differs.
+- **Experience:** keeps the "Verified track record…" intro and the myAlfred bullet "Maintain the Figma design system…" (present tense). The brief wants "Where the experience comes from" and "What it means for you" lines, which aren't on the live site (see D5).
+- **About:** an edited old text with a broken sentence ("I design from 2024, insurance and investment journeys…") and "high-converting"; the brief gives the replacement text.
+- **Working together:** the nine-step client process and its small print, which the brief removes.
+- **FAQ:** eight questions, including a claim of results ("reducing user drop-off and delivering seamless quote completion"); the brief gives four.
+- **Contact:** heading "Let's build a product that converts.", a USD/PKR budget field and a service-style select; the brief removes the budget field and changes the select.
+- **Footer:** links to `/privacy/` and `/terms/`, which don't exist (see 3.3).
+- **Tokens:** its own navy `#0C0E1A`, cream and orange set, which doesn't match the hero direction or the live variables.
 
-### Concept A: **Architectural Portrait Stage with Calibrated Depth Frame**
-- **Description:** A 2-column asymmetric split on deep navy (`#0C0E1A`): left column holds the eyebrow, 2-line H1, concise bio, blinking availability dot, and all four CTAs (`View case studies`, `Download CV` → `/cv/`, `Email me`, `Message on WhatsApp`); right column frames Dawood's portrait inside a precision hairline reticle with an interactive 3D pointer tilt, floating skill pills (including `AI-assisted workflow` and `Working HTML prototypes`), and a slow navy-to-orange rim glow behind the frame that settles after 5 seconds.
-- **Layout Sketch:**
-```
-+------------------------------------------------------------------+
-| [DUF]  Capabilities  Work  Process  Experience  [Pause Motion]   |
-+------------------------------------------------------------------+
-|  MUHAMMAD DAWOOD USMAN FAROOQ · LAHORE, PAKISTAN                 |
-|                                        +----------------------+  |
-|  Muhammad Dawood Usman Farooq          |   [Soft Navy→Orange  |  |
-|  Product Designer (UI/UX) |            |    Glow Frame]       |  |
-|  Fintech & Insurance                   |      [PORTRAIT]      |  |
-|                                        |  [Figma] [AI-assisted|  |
-|  UI/UX designer with 6+ years...       |   workflow] [HTML]   |  |
-|  ● Open to remote roles & consulting   +----------------------+  |
-|  [View case studies ↗] [Download CV] [Email me] [WhatsApp ↗]     |
-+------------------------------------------------------------------+
-```
-- **Technology:** Pure HTML/CSS + CSS 3D `perspective` + lightweight vanilla JS pointer-tilt (~1 KB), zero WebGL overhead.
-- **Performance Cost:** Near-zero JS cost; AVIF portrait preloaded with `fetchpriority="high"` and explicit `width`/`height` for fast mobile LCP.
-- **390 px Phone & Reduced Motion:** Single column with H1 + CTAs above portrait card; reduced motion disables 3D tilt and 5s aura animation.
+**Missing:** the marquee's second row content and the pause control on it, the four capability cards, InvestmentMarket.ae's correct card, three product cards, "Ways to work with me", the new FAQ and its JSON-LD, the new contact form, the Microsoft Clarity/VWO/Google Analytics supporting card, the 3D stack and device scenes as described, the cursor label, the timeline fill, and all inner pages.
 
-### Concept B: **Interactive 3D Wireframe Token Lattice (OGL WebGL)**
-- **Description:** Concept A's left typography paired with a subtle, low-contrast 3D isometric token/grid lattice rendered in OGL behind the portrait frame that rotates gently with pointer movement.
-- **Layout Sketch:** Same 2-column split as Concept A, with a faint 3D wireframe lattice behind the portrait card.
-- **Technology:** OGL (~8 KB gzipped), dynamically imported after first paint, skipped on `Save-Data` or low-memory devices.
-- **Performance Cost:** ~8–12 KB JS + GPU compositing; higher risk to mobile Lighthouse TBT.
-- **390 px Phone & Reduced Motion:** Single column; WebGL skipped on low-memory/Save-Data and replaced by static hairline grid on reduced motion.
-
-### Concept C: **Layered UI Spec Sheet Backdrop**
-- **Description:** Full-bleed hero with a tilted, semi-transparent Figma token/spec grid layer behind the right-hand portrait, shifting parallax depth on scroll.
-- **Layout Sketch:** Typography left, portrait overlapping a tilted 2.5D UI spec card right.
-- **Technology:** HTML/CSS + GSAP `ScrollTrigger` parallax.
-- **Performance Cost:** Low (~0 KB extra beyond GSAP), though visually busier behind the skill pills.
-- **390 px Phone & Reduced Motion:** Tilted backdrop flattens behind the portrait card; parallax disabled on reduced motion.
-
-### Concept D: **Split Spec Ledger (Navy Editorial Left + Cream Spec Column Right)**
-- **Description:** A sharp two-tone architectural split: the left 60% is deep navy (`#0C0E1A`) carrying the eyebrow, 2-line H1, bio, blinking status, and 4 CTAs; the right 40% is a full-height warm cream (`#FBF9F1`) "spec sheet" panel with a `1px` orange hairline divider, holding the portrait, a live 3-tier token readout (`Primitive → Semantic → Component`), and the skill pills. On scroll, the cream ledger column glides at a subtle parallax offset against the navy stage.
-- **Layout Sketch:**
-```
-+------------------------------------+-----------------------------+
-| NAVY (#0C0E1A)                     | CREAM (#FBF9F1) LEDGER      |
-| MUHAMMAD DAWOOD · LAHORE           | +-------------------------+ |
-| Muhammad Dawood Usman Farooq       | |       [PORTRAIT]        | |
-| Product Designer (UI/UX) | ...     | +-------------------------+ |
-| UI/UX designer with 6+ years...    | TOKEN: --accent: #F7941D    |
-| ● Open to remote roles...          | [Figma] [AI-assisted] [...] |
-| [View case studies ↗] [CV] ...     |                             |
-+------------------------------------+-----------------------------+
-```
-- **Technology:** HTML/CSS Grid + deferred GSAP `ScrollTrigger` subtle Y-offset.
-- **Performance Cost:** Very low (0 KB extra JS beyond GSAP; crisp first-paint H1).
-- **390 px Phone & Reduced Motion:** Cream ledger stacks cleanly below the navy H1/CTA block as a rounded card; parallax offset disabled on reduced motion.
-
-### Concept E: **Kinetic Monogram Horizon (Full-Width Display Band + Docked Portrait)**
-- **Description:** Breaks the 2-column mould into a horizontal two-tier editorial stage on `#0C0E1A`: the upper tier spans full width so the 2-line H1 reads at monumental scale (`clamp(2.25rem, 5vw, 4.25rem)`) above a `1px` orange-accented rule; the lower tier splits into bio + status + 4 CTAs on the left and a compact horizontal portrait + skill pills dock on the right, backed by a faint architectural `DUF` watermark that drifts slowly on scroll.
-- **Layout Sketch:**
-```
-+------------------------------------------------------------------+
-| MUHAMMAD DAWOOD USMAN FAROOQ · LAHORE, PAKISTAN                  |
-| Muhammad Dawood Usman Farooq                                     |
-| Product Designer (UI/UX) | Fintech & Insurance                   |
-| ---------------------------------------------------------------- |
-| UI/UX designer with 6+ years...       | [PORTRAIT] [Skill Pills] |
-| ● Open to remote roles & consulting   |  (compact horizontal     |
-| [View case studies ↗] [CV] [Email]    |   docked frame)          |
-+------------------------------------------------------------------+
-```
-- **Technology:** HTML/CSS Grid + lightweight CSS/GSAP watermark drift.
-- **Performance Cost:** Very low (~0 KB extra); slightly taller above-the-fold height on 1024 px viewports.
-- **390 px Phone & Reduced Motion:** Stacks naturally (H1 → divider → bio/CTAs → compact portrait dock); watermark drift stops on reduced motion.
-
-### Concept F: **Layered Case-File Stack (Portrait + Fanning Craft Cards)**
-- **Description:** A 2-column split on `#0C0E1A` where the right-hand portrait sits at the front of a physical 3-card fan: two crisp, hairline-bordered spec cards peek out at slight angles behind its left and right edges (one showing a 3-step Figma → HTML token snippet, one showing a wireframe flow node). On pointer hover or initial scroll, the rear cards fan outward by a few degrees with subtle depth shadows, while the portrait stays anchored.
-- **Layout Sketch:**
-```
-+------------------------------------------------------------------+
-|  MUHAMMAD DAWOOD USMAN FAROOQ · LAHORE, PAKISTAN                 |
-|                                     / +------------------+ \     |
-|  Muhammad Dawood Usman Farooq      /  |   [PORTRAIT]     |  \    |
-|  Product Designer (UI/UX) |       |   |  (Front Card)    |   |   |
-|  Fintech & Insurance               \  | [Pills...]       |  /    |
-|  [View case studies ↗] [CV] ...     \ +------------------+ /     |
-+------------------------------------------------------------------+
-```
-- **Technology:** Pure CSS 3D `transform` + pointer/hover transitions + optional GSAP scroll fan.
-- **Performance Cost:** Low (0 KB extra JS; needs `overflow-x: clip` on `.hero` so angled rear cards never cause horizontal scroll).
-- **390 px Phone & Reduced Motion:** Rear cards tuck neatly as subtle `4px` offset border layers behind the portrait (no horizontal overflow); fan rotation disabled on reduced motion.
-
-### Hero Concepts Comparison (A–F)
-
-| Concept | Visual Impact | Performance Cost | Risk |
-| :--- | :--- | :--- | :--- |
-| **A. Architectural Portrait Stage** *(Recommended)* | High — crisp chiaroscuro navy frame, 5s glow, 3D tilt | Very Low (~1 KB JS) | Very Low |
-| **B. 3D Wireframe Token Lattice (OGL)** | High — interactive WebGL depth | Medium (~8–12 KB + GPU) | Medium (TBT on low-end mobile) |
-| **C. Layered UI Spec Sheet Backdrop** | Medium — tilted background grid | Low | Medium (pills readability over grid) |
-| **D. Split Spec Ledger** *(Runner-up 1)* | Very High — dramatic navy/cream editorial split | Very Low | Low (needs clean mobile border transition) |
-| **E. Kinetic Monogram Horizon** | High — monumental full-width display H1 | Very Low | Medium (pushes portrait lower on 1024 px) |
-| **F. Layered Case-File Stack** *(Runner-up 2)* | High — tactile 3-card fan behind portrait | Low | Low-Medium (must clip angled cards at 390 px) |
-
-**Recommendation:** **Concept A** (best balance of mobile LCP speed, zero layout shift, and clean hierarchy), with **Concept D (Split Spec Ledger)** and **Concept F (Layered Case-File Stack)** as the two strongest runners-up.
+**Build on it, or start again from main?** Build on the revamp branch, but treat its home page as a draft to rewrite, not a base to patch. Starting from main gives nothing for the home page: it is an empty app shell. The revamp's section skeleton, `/cv/` and the pause logic save real time. Its CSS goes: I'll replace `stage1.css` and `home.css` with one token-based stylesheet built from the hero direction, so there is one visual language from the start.
 
 ---
 
-## 6. Section-by-Section Plan
+## 2. Review of the current pages
 
-### Home Page (13 Sections + Footer)
-1. **Hero (`#top`)** — *Stage 1:* 2-column navy stage (or chosen concept A–F); portrait 3D pointer tilt (fine pointers), 5s settling aura, `+2` new pills. `Download CV` links to `/cv/` (not the old PDF).
-2. **Marquee Strip:** Dual counter-scrolling bands (`#0C0E1A` top, `#F6F3EB` bottom), pausing on hover, focus, and `Pause all motion`.
-3. **Capabilities (`#capabilities`):** Cream surface; existing Product Design card (`/services/product-design/`) + two stacked **"Ways to work with me"** cards.
-   - **Draft Copy for Approval:**
-     - **Remote or full-time role:** *"Embedded in your product team across time zones. I own user flows, Figma design systems, high-fidelity UI, working HTML prototypes and developer handoff."*
-     - **Design consulting:** *"Focused engagement for fintech and insurance teams. I audit complex journeys, simplify multi-step flows and deliver developer-ready specs and prototypes."*
-   - *Note on 5-step strip:* Current `rf` array mixes removed services (`07 Email design`, `08 Motion and video`, `WordPress/Shopify`), not a pure 5-step design strip. Propose replacing those removed items with the two cards above.
-4. **Selected Work (`#work`):** Navy band; `InsuranceMarket.ae`, `InvestmentMarket.ae`, `Neeo Wallet`, and Motion showcase with `View case` / `Visit` cursor labels, present-perfect verbs, and `UI/UX DESIGNER` labels.
-5. **My Product Design Process (`#process-preview`):** Cream surface; 4 phase cards (`Discover 01–03`, `Design in Figma 04–08`, `Build with Claude 09–12`, `Ship 13–14`) with exact `/process/` step titles + SVG connecting line drawn on scroll.
-6. **Tools I Design With (`#tools`):** Navy band; 3-step pipeline + Gemini & ChatGPT cards + 3D Figma → Code → Phone depth stack separating on scroll (no myAlfred screenshots).
-7. **Designed for Every Screen (`#responsive`):** Cream surface; 3 device frames (Phone, Tablet, Desktop) using existing Neeo Wallet screens rotating gently in 3D on scroll.
-8. **Specializations & Deliverables (`#specializations`):** Warm surface; 9-item `✓` grid (`Dashboards & admin panels`, `Fintech & insurtech apps`, `SaaS platforms`, `Design systems`, `Mobile apps`, `Clickable prototypes`, `Working HTML prototypes`, `Lottie & motion`, plus `Conversion-focused UX (CRO)` as a design capability in place of `Websites & online stores`).
-9. **Experience (`#experience`):** Cream surface; sticky intro + 5-role vertical timeline whose orange spine fills on scroll (`myAlfred L.L.C. · From 2024`, `UI/UX Designer`; Mahir Company and NeeoPal lines kept exactly as they are on the live site).
-10. **About (`#about`):** Navy band; `I'm Dawood.` copy (`from 2024, insurance and investment journeys for myAlfred`, no `"passionate"`).
-11. **Working Together (`#working-together`):** Cream surface; 9 steps + link to `/working-together/` for `"Revisions and your part"` small print (neutral Step 9 proposal below).
-12. **FAQ (`#faq`):** Warm surface; 8 Q&As on page and 8 in `FAQPage` JSON-LD (7 existing + `Do you use AI?`).
-13. **Contact (`#contact`):** Cream surface; Netlify form (`name="contact"`) with accessible `USD`/`PKR` radio fieldset switching `<optgroup>` options, plus `Connect with Muhammad Dawood` (`Email`, `WhatsApp`, `LinkedIn`, `Behance`) and `Copy email` button with `aria-live="polite"` `"Copied"` announcement.
-14. **Footer:** Navy band; DUF monogram, nav links (no removed services), Privacy & Terms, `8 pt` grid hint (`Alt+G`), and `✱ Lahore — working worldwide ✱`.
+Copy marked "keep" is approved in the brief. Where the brief replaces copy, the replacement is listed in section 9.
 
-### Secondary Pages (Stage 3)
-- **`/process/`:** Sticky 4-phase index (`Discover`, `Design in Figma`, `Build with Claude`, `Ship`) tracking scroll + visually separated `What Claude does` callout per step.
-- **`/services/product-design/`:** Existing copy + connected 4-step `<ol>` `"My product design process"` (`Understand`, `Map`, `Design and prototype`, `Test and hand off`).
-- **`/work/`:** Dedicated archive with `myAlfred` present-perfect wording and `View case` / `Visit` cursor labels.
-- **`/working-together/`:** 9-step client process + `"Revisions and your part"` small print; added to `sitemap.xml`.
-- **`/case-study/neeo-wallet/`:** Harmonized to navy-and-orange + warm cream with shared header/footer, preserving all copy and phone frames.
-- **`/cv/`:** New static page built strictly from content already on the live site (Experience, About, Core Skills — no education or invented items), writing `myAlfred` as `From 2024`, with a `Print / Save as PDF` button (`@media print` styles), unified visual language, and added to `sitemap.xml`.
-- **`/faq/`, `/motion/`, `/privacy/`, `/terms/`, `404.html`:** Unified design system and motion controls.
+### Home, section by section (live site)
+| Section | Works | Weak | Keep |
+|---|---|---|---|
+| Header | Compact pill nav, Behance and Let's Talk. | Eight links, a services link, no pause control; the wordmark doesn't carry the DUF monogram. | Wordmark, WhatsApp. |
+| "Who is Dawood?" (acts as the hero) | Real portrait with orange frame and pills; signature in Caveat. | No H1 here (the H1 sits lower, in an "introduction" block); "passionate"; present-tense myAlfred. | Portrait, existing pills: Design System · Claude AI · Fintech & Insurtech · Design Tokens · Lottie Motion. Signature. |
+| Selected work | Neeo Wallet card with clear scope. | One case study; the Alfred Holdings products aren't shown as cards. | Neeo Wallet card, motion teaser card (→ /motion/). |
+| Services & capabilities | Clear numbered cards. | Eight cards, including WordPress/Shopify, email design and motion and video, which are removed. "Currently UI/UX Designer at myAlfred" line. | Heading "Product design & front-end prototyping." |
+| Designed for every screen | Interactive screen-size switcher. | The screens show this portfolio itself, at the Netlify URL. | Heading and idea. |
+| Experience | Five roles with dates, short bullets. | "Jun 2024 – Present", "Contract", "Verified track record". | Five roles, dates, locations. |
+| Introduction (H1 block) | The H1 text is right. | Placed mid-page, below Experience. | H1, buttons. |
+| Tools, Specializations | Figma → Claude → prototype story. | Six specializations; "Also can do" lists WordPress, Shopify, video editing. | Pipeline, specializations. |
+| Contact | Email and LinkedIn first. | Budget field, "Full-time/contract role". | Name, email, message, spam trap. |
+| Footer | Contact details, CV, brand guidelines. | Emoji icons, "Crafted for UAE & Global Products", "6+ years crafting high-converting…". | Copyright line. |
 
----
+### /process/
+Works: the 14 steps are a strong differentiator. Each step's What I do / What Claude does / Output is clear, and the HowTo JSON-LD is complete. Weak: only step 1 is open and the other 13 hide their copy in collapsed rows; the step list appears twice (a summary list and an accordion); no sense of the four phases as you scroll. Keep: all 14 steps exactly, the phase names and ranges, the heading and intro.
 
-## 7. Section Transitions
-- Crisp `1px` hairline rules and generous `80px–112px` vertical spacing separate `#0C0E1A` navy bands from `#FBF9F1` / `#F6F3EB` cream bands.
-- Cross-document View Transitions (`@view-transition { navigation: auto; }`) for smooth multi-page navigation.
-- Scroll-scrubbed bridges: Process SVG line (Section 5), 3D Tools stack separation (Section 6), and Experience timeline fill (Section 9).
+### /services/product-design/
+On the live site this URL shows the home page; there is no product design page. The brief's "keep its existing copy" has nothing to keep yet (see D5).
+
+### /work/
+Also renders the home page today. Stage 3 builds it as a real page with the five product cards and the two case cards (Neeo Wallet, motion).
+
+### Neeo Wallet case study
+Works: the best-built page on the site, with real static HTML, phone frames, a large numeral behind each heading and a clear structure. Weak: teal accent tokens (`#3CCDB0`) that belong to the Neeo brand, not the site. Its own "MDUF" loading screen delays the content. Keep: all copy, images and structure. Plan: wrap it in the site's header, footer and type; keep Neeo's teal only inside the phone screens, where it belongs to the product.
+
+### /faq/ and /motion/
+/faq/ has six questions on the live site (not seven). /motion/ links nine videos to YouTube ("Watch on YouTube ↗"); none are embedded. The /motion/ copy says "production video editing". Whether that counts as offering video production is your call; see 9.2.
 
 ---
 
-## 8. Animation Strategy
+## 3. Reference analysis
 
-| Element | Trigger | Duration & Easing | Reduced Motion / Pause Fallback |
-| :--- | :--- | :--- | :--- |
-| Hero portrait 3D tilt | Pointer move (fine) | `150ms` `cubic-bezier(0.23,1,0.32,1)` | Flat static frame (`transform: none`) |
-| Hero portrait glow | Page load | `5s` linear settle, stops | Static subtle border glow |
-| Marquee strip (2 rows) | Continuous | `34s–38s` linear infinite | Static wrapped/scrollable row |
-| Card stagger & tilt | Scroll / hover | `400ms` stagger `60ms` | Immediately visible, no tilt |
-| Arrow micro-interactions (`→` / `↗`) | Hover / focus | `200ms` `ease-out` | Instant color change only |
-| Process SVG connecting line | Scroll (`scrub`) | Scrubbed `0→1` | Full static line visible |
-| 3D Tools stack & 3-device rotate | Scroll (`scrub`) | Scrubbed `0→1` | Static isometric layout |
-| Experience timeline spine | Scroll (`scrub`) | Scrubbed `0→1` | Full static spine visible |
-| Cursor label (`View case` / `Visit`) | Hover (fine pointer) | `120ms` `ease-out` | Hidden (standard link hover) |
+I opened all three in Chrome and scrolled through them.
 
----
+### 3.1 PRYPCO (prypco.com)
+- **Seen:** full-bleed video hero with a short uppercase statement and a two-way pill toggle; a white floating header pill over dark content; three product cards that enter at staggered heights; a horizontal rail of service cards with photos; a founder quote whose words light up one by one as you scroll; **the page background shifts from near-black through grey to light grey as you scroll**; four big-number stat tiles; partner logo strip.
+- **Type:** heavy grotesque display, large and tight; small grey body text.
+- **Borrow:** the slow background colour shift as one section hands over to the next (our navy-to-cream handovers); staggered card entrances; the word-by-word light-up for one key statement (the Process intro line).
+- **Leave:** count-up stats (we have no approved numbers to count); stock-style video hero (it would slow the first paint, and the brief's hero is a portrait); playful characters; the floating promo dock.
 
-## 9. Recommended Technologies
+### 3.2 CRED (cred.club)
+- **Seen:** a dark 3D "architecture" hero with warm rim light on monoliths; a serif statement; a long manifesto that fills from grey to white word by word; a phone that rises into the centre and becomes the stage for later sections; each product section has its own lighting effect (light streaks, cards flying in depth); hairline rules between sections; a fixed QR code box.
+- **Type:** high-contrast serif display with a geometric sans for body; generous line height.
+- **Borrow:** **lighting as structure**: a single warm light source behind the subject, and darkness everywhere else (our navy-to-orange glow behind the portrait and behind the 3D stack). Hairline rules between dark sections. One object (the phone) that carries across sections; we can do that within the Tools and Responsive pair.
+- **Leave:** pure black (we keep navy); all-lowercase type; WebGL scenes (heavy, and their purpose here is brand theatre, not explanation); the QR box.
 
-| Technology | Weight (gzip) | Why Needed | Lighter Alternative |
-| :--- | :--- | :--- | :--- |
-| **Static HTML5 + Modular CSS** | `0 KB` JS | Content visible before JS; fast LCP; replaces 465 KB React SPA bundle. | N/A |
-| **GSAP + ScrollTrigger** | `~28 KB` | Smooth scroll-scrubbed timelines (Process line, 3D stack, device rotation, Experience spine). | IntersectionObserver + CSS transitions (`~1.5 KB`). |
-| **Vanilla ES Modules** | `~4 KB` | Marquee pause, `Pause all motion`, `Alt+G` 8 pt grid, USD/PKR budget switch, copy email, cursor label, tilt. | Inline script (`~3 KB`). |
-| **CSS 3D Transforms** | `0 KB` | Powers Hero tilt, Tools 3D stack, and 3-device rotation without WebGL overhead. | Three.js / OGL (`+8–150 KB`). |
+### 3.3 Miguel Recio (miguelrecio.es)
+- **Seen:** condensed uppercase display with one word in accent colour; double marquee with a visible pause button; images that go from pixelated to sharp; a red scroll progress bar under the header; a project list that highlights the row under the pointer, shows a floating preview, and replaces the cursor area with a round label; sticky section heading on the left while the list scrolls on the right; "Available for projects" status pill; mono labels in boxes; a floating "Book a call" dock.
+- **Borrow:** the pause control on the marquee and a global "Pause all motion" button; the cursor label (fine pointers only, the system cursor stays visible); arrow micro-interactions; sticky heading on the left with content scrolling on the right (Experience, FAQ, /process/); the scroll progress bar; mono labels for metadata.
+- **Leave:** the condensed brutalist type and red; the floating dock; pixel-to-sharp reveals (they make real UI screenshots unreadable for a moment, and we have few images); text shuffle on nav links (see 6.1).
 
----
-
-## 10. Performance & Accessibility Plan
-- **Fast Hero / LCP:** Preload `dawood_portrait_{320,440,640,880}w.avif` with `fetchpriority="high"`; defer GSAP until after first paint; explicit `width` and `height` on all `<img>` tags; lazy-load below-the-fold images.
-- **WCAG 2.2 AA:** Contrast `>= 4.5:1` body / `>= 3:1` large text; `>= 44×44 px` tap targets; visible `:focus-visible`; skip link; one `<h1>` per page; `Pause all motion` always reachable; `prefers-reduced-motion: reduce` disables all movement; no-JS fallback shows all content.
-- **Lighthouse Targets:** Mobile Performance **>= 68** (baseline 73, targeting 85+); Accessibility **>= 95** (baseline 96).
+### 3.4 Principles taken forward
+1. One light source per dark scene, warm, behind the subject.
+2. Colour shifts carry the reader between sections.
+3. Every scroll effect explains a sequence (phases, pipeline, timeline).
+4. Motion is reversible, short and pausable.
+5. Content first: nothing waits for motion to be readable.
 
 ---
 
-## 11. Removed Services Plan & Content Changes Table
+## 4. Creative direction: "Ledger"
 
-### Redirects & Structural Removal (Stage 3)
-Add permanent 301 rules to `_redirects` and omit all links from nav, footer, and `sitemap.xml`:
-```
-/services/web-development      /services/product-design/  301!
-/services/web-development/*    /services/product-design/  301!
-/services/media-production     /services/product-design/  301!
-/services/media-production/*   /services/product-design/  301!
-/services/growth-marketing     /services/product-design/  301!
-/services/growth-marketing/*   /services/product-design/  301!
-```
+### 4.1 Idea
+The site reads like a well-kept ledger of product work: dark navy pages where the important things are lit, cream pages where the detail is written down, and an orange signal that marks what to do next. The stacked plates behind the portrait are the motif. Layers of a product (design, system, code, phone) sit on top of each other and separate when you look closer. It is calm, precise and a little warm. It's meant for someone who builds financial products and judges craft quickly.
 
-### Complete Audit of Existing Copy & Metadata Requiring Approval
+**Mood:** quiet confidence. Deep navy, warm paper, one bright signal. Engineered rather than decorated.
 
-| Location | Current Text | Proposed Replacement | Reason |
-| :--- | :--- | :--- | :--- |
-| **`index.html` & subpages (`Person` JSON-LD)** | `"jobTitle": "UX/UI Designer"` | `"jobTitle": "Product Designer (UI/UX)"` | Required by ground rules. |
-| **`index.html` & subpages (`Person` JSON-LD `knowsAbout`)** | `"Responsive web design"` | `"Responsive product design"` | Neutral product-design framing. |
-| **`index.html` & subpages (`FAQPage` JSON-LD & FAQ Q2)** | `"I'm currently a UI/UX Designer at myAlfred, working remotely from Lahore, Pakistan with UAE teams..."` | `"From 2024, I have designed insurance and investment journeys for myAlfred, working remotely from Lahore, Pakistan with UAE teams."` | Removes `"currently"` near `myAlfred`. |
-| **`index.html` `<noscript>` & `llms.txt`** | `myAlfred — UI/UX Designer (Contract, Remote) · Jun 2024 – Present` | `myAlfred L.L.C. · From 2024 — UI/UX Designer` | Removes `"Contract"` and `"Present"` near `myAlfred`. |
-| **`llms.txt` (lines 8 & 19)** | `Web & CMS Platforms: WordPress, Shopify, Framer, React, HTML/CSS.` / `More work (mobile apps, websites, motion and video)` | `Prototyping & Design Stack: Figma, Claude, Claude Code, Framer, React, HTML/CSS.` / `Selected work (fintech, insurance and mobile apps)` | Removes `WordPress`, `Shopify`, `websites`. |
-| **Home Capabilities (`rf` array)** | `01 Responsive web & mobile UI` (`WordPress / Shopify / Framer / React`), `07 Email design`, `08 Motion and video` | Remove `07 Email design`, `08 Motion and video`, and `WordPress / Shopify`; keep Product Design card + add 2 approved "Ways to work with me" cards. | Removes non-offered services. |
-| **Home Skills (`lf` array)** | `Also can do: WordPress, Shopify, Framer, React UI components, Motion & Lottie, video editing` | Replaced by the approved 3-step pipeline (`Figma`, `Claude`, `HTML prototype`), `Gemini`/`ChatGPT` cards, and 8-item deliverables grid. | Removes `WordPress`, `Shopify`, `video editing`. |
-| **Home Experience (`myAlfred`)** | `myAlfred — InsuranceMarket.ae, InvestmentMarket.ae`, `UI/UX Designer (Contract, Remote)`, `Jun 2024 – Present` | `myAlfred L.L.C. · From 2024`, `UI/UX Designer` | Required myAlfred wording rule. |
-| **Home Experience (`Mahir Company` & `NeeoPal`)** | Existing live-site lines (`ad content`, `company website`, `motion/video content`) | **Kept unchanged** | Approved decision: real work history, not services offered. |
-| **Home Specializations Grid** | `Websites & online stores` (8 items) | Replaced with `Conversion-focused UX (CRO)` (9 items total, no numbers/results) | Approved decision: design capability only. |
-| **Home Working Together (Step 9)** | `...fixes and updates, ads, email campaigns and regular reports` | `...fixes and updates and regular reports` | Removes `"ads"` and `"email campaigns"`. |
-| **Home Hero (`Download CV` button)** | Links to `/dawood-usman-farooq-cv-2026.pdf` | Links to new `/cv/` page (built from live-site content only, `From 2024` for myAlfred, with `Print / Save as PDF`) | Approved decision: avoids old PDF's `"Present"`. |
-| **Contact Form `<select name="reason">`** | `Full-time/contract role` | `Full-time or remote role` / `Design consulting` / `Other` *(pending your approval)* | Matches dual audience without `"contract"`. |
+### 4.2 Palette
+| Token | Value | Source | Use |
+|---|---|---|---|
+| `--navy-950` | `#060E1A` | hero direction (new) | deepest backgrounds, footer |
+| `--navy-900` | `#0A1628` | hero direction (new) | dark sections |
+| `--navy-800` | `#12223B` | hero direction (new) | cards on navy |
+| `--navy-700` | `#1C3356` | hero direction (new) | plates, borders on navy |
+| `--accent` | `#F7941D` | live (kept) | buttons, rules, focus on navy, plates |
+| `--accent-hover` | `#E08212` | live (kept) | hover |
+| `--accent-ink` | `#A35200` | new, D3 | orange text on cream |
+| `--orange-200` | `#FFD3A8` | hero direction (new) | focus ring on navy |
+| `--bg` / `--bg-2` | `#FBF9F1` / `#F6F3EB` | live (kept) | cream sections |
+| `--ink` / `--ink-muted` | `#161513` / `#6B655F` | live (kept) | text on cream (17.3:1 / 5.46:1) |
+| `--slate-300` | `#B6C1D2` | hero direction (new) | body text on navy (9.97:1) |
+| `--line` | `#E5DFC9` | live (kept) | hairlines on cream |
+| `--signal` | `#3DDC97` | hero direction (new) | status dot only |
+
+Contrast checked: navy on orange buttons 7.95:1, orange on navy 7.95:1. **White on orange is 2.28:1, so button labels on orange are navy, never white.**
+
+### 4.3 Type (pending D1)
+Plus Jakarta Sans: H1 name 800, `clamp(40px, …, 76px)`, line height 0.98, tracking −3%; H1 role line 600, 20→30 px, orange on navy; H2 800, 28→48 px; H3 700, 20 px; body 400, 16/17 px at 1.6; eyebrow 500, 14 px with a 24 px orange rule; labels and step numbers in the system mono at 13 px. Caveat only for the signature.
+
+### 4.4 DUF monogram
+Header (with "DAWOOD."), favicon (D4), footer sign-off. In the footer it sits large and faint behind the copyright line, in place of the live site's moving "MDUF". The small gold diamond stays as drawn.
+
+### 4.5 Light, depth, shadow and layering
+- **Three planes.** Back: the faint 64 px grid, masked to fade out, and a glow. Middle: plates and cards. Front: text, buttons and pills.
+- **Light:** one warm source per dark section, an orange radial glow placed behind the subject (portrait, 3D stack, devices), with a cooler navy glow opposite. Cream sections use no glow, only soft shadows.
+- **Shadow:** long and soft below, for objects that float (`0 48px 80px -32px` at 85% black on navy; `0 24px 48px -32px` navy at 40% on cream). A 1 px inner top highlight on cards on navy.
+- **Plates:** the orange and navy plates behind the portrait return, smaller, behind case-study cards and the Process phase cards, so the motif runs through the page.
+- **Hairlines:** 1 px rules between dark sections and in lists (FAQ, timeline, process).
+
+### 4.6 Motion principles
+1. **Content first.** Text is readable at first paint; motion only adds.
+2. **Motion explains.** A line draws through the phases, layers separate to show the pipeline, a timeline fills to show time.
+3. **One thing at a time.** One moving focus per screen.
+4. **Short and soft.** 200–600 ms, ease-out `cubic-bezier(.23,1,.32,1)`; scroll effects are scrubbed, so the reader controls them.
+5. **Settles.** Loops stop after 5 seconds or sit under the pause button.
+6. **Reversible.** Scrolling back undoes scroll effects; nothing traps the scroll.
+7. **Off means off.** Reduced motion or Pause shows the final static frame.
 
 ---
 
-## 12. Implementation Priorities & Risks
-- **Stage 1 (Hero):** Static HTML5 Hero on `index.html`, Concept A portrait stage, updated title/meta/OG/Twitter/JSON-LD, `Pause all motion`, `Alt+G` 8 pt grid. *Risk:* Ensuring sub-routes keep working during transition (mitigated by keeping sub-routes intact until Stage 3).
-- **Stage 2 (Full Home Page):** All 13 sections + Footer, deferred GSAP/ScrollTrigger, USD/PKR budget selector, copy-email button. *Risk:* ScrollTrigger CLS (mitigated by explicit `width`/`height` on all `<img>` tags).
-- **Stage 3 (Rest of Site & Final Checks):** `/process/`, `/services/product-design/`, `/work/`, `/working-together/`, `/faq/`, `/motion/`, `/privacy/`, `/terms/`, `404.html`, `/case-study/neeo-wallet/`, `_redirects` 301s, `sitemap.xml`, `llms.txt`, forbidden-term scan, and mobile Lighthouse.
+## 5. Hero (stage 1)
+
+**Build:** the hero direction as approved: navy gradient, masked grid, eyebrow with orange rule, two-line H1, lead with the two product names in bold, status pill with a blinking green dot, four buttons, portrait stage with the orange and navy plates, glow and pills. Specifics:
+
+- **Nav:** DUF monogram + "DAWOOD." on the left; Capabilities (#services), Work (/work/), Process (/process/), About (#about), Contact (#contact) in the centre; WhatsApp and "Pause all motion" on the right. At 390 px, links sit in a scrollable row under the logo (as in the direction), and the pause button shows only its icon with the label kept for screen readers.
+- **Portrait:** your real portrait, `<picture>` with AVIF and WebP at 320/440/640/880 w, `width`/`height` set, `fetchpriority="high"`, preloaded. The source images are 880 × 1160, so the frame uses that ratio (about 3:4) rather than the direction's 4:5 placeholder, which avoids cropping your face.
+- **Pills:** the five existing pills (Design System, Claude AI, Fintech & Insurtech, Design Tokens, Lottie Motion) plus AI-assisted workflow, Working HTML prototypes and CRO, in the direction's three styles. Eight pills is a lot around one portrait, so on desktop they sit around the frame as in the direction. **At 390 px** they leave the frame and become a wrapped row under the portrait, so nothing is clipped or overlaps your face. From 768 px they move out to the edges, inside the stage's padding.
+- **Download CV:** links to `/cv/` (it exists).
+- **Email:** `mailto:dawoodusman07@gmail.com` (the direction has a capital D; I'll use lower case, as in the brief).
+- **Motion:** a soft tilt toward the pointer (max 6–8°) on fine pointers; the pills move slightly more than the frame (parallax depth); the navy and orange glow eases in once and stops at 5 seconds; the status dot blinks at 1.6 s per cycle (under 3 flashes per second), stops after 5 seconds, and also stops with Pause.
+
+**Refinements and why**
+- Status dot stops after 5 seconds: WCAG 2.2.2 (the direction blinks forever).
+- Tilt off on touch and with reduced motion; the direction already respects both.
+- Fonts per D1; colours per D2 and D3.
+- The direction's skip link targets `#main` on the hero grid; I'll put `<main id="main">` around all content.
+
+**Libraries:** none. CSS plus about 1.5 KB of JavaScript (tilt, pause button, glow timer). No WebGL and no video in the hero.
+
+---
+
+## 6. Plan for every section and page
+
+Format: layout · foreground / behind · motion (trigger) · 3D · phone · content change.
+
+### 6.1 Home
+
+1. **Hero** — as section 5. Navy.
+
+2. **Marquee strip** — two full-width rows on navy-950 between hairlines. Behind: nothing. Motion: row one moves left and row two moves right, at about 40 s per loop; it pauses on hover, on focus inside it, and with Pause; it has its own small pause button at the right end (as Miguel Recio does). Phone: same, smaller type. The content is duplicated once for the loop, and the duplicate is `aria-hidden`. Content: the brief's two lists exactly. The revamp's row two is missing Microsoft Clarity, VWO, Google Analytics, After Effects and HTML.
+
+3. **Services & Capabilities (`#services`)** — cream. Header on the left (eyebrow, heading, lead), and a 2 × 2 grid of the four cards on the right at 1024 px and up, with one card per row on phones. Behind each card: a hairline frame. Motion: cards fade up 16 px in a 60 ms stagger as they enter (once); on fine pointers they tilt up to 3° toward the pointer with a soft light following the pointer. The first card's "See how I work →" link rotates its → to ↗ on hover and focus. Content: the four cards from the brief replace the old four service cards and the five-step strip.
+
+4. **Selected work (`#work`)** — navy. Heading and intro at the top. Five product cards as a two-column grid (InsuranceMarket.ae spans two columns at the top); then the Neeo Wallet case card and the motion card side by side. Behind each product card: a small navy plate offset by 8 px; behind the case-study card: an orange plate, as in the hero. Motion: on hover the plates fan out by 2–3° (the "fan out" from the brief); a cursor label follows the pointer, "Visit" over product cards and "View case" over the case card (fine pointers only, system cursor stays). Phone: one column, no fan, no cursor label. Content: the five cards with present-perfect verbs and the brief's added sentences; "UI/UX DESIGNER" label. myAlfred's three links as text links with ↗. All seven links load (checked 2026-12-04: InsuranceMarket.ae, InvestmentMarket.ae, myAlfred, Google Play, App Store, HolidayMarket.ae and CreditMarket.ae all return 200). **Blocked on D5** for the "today's copy" parts.
+
+5. **My Product Design Process** — cream. Heading, then the intro line in large type. The four phase cards sit in a row at 1024 px and up, two by two at 768 px, and stacked on phones. A connecting line runs behind the cards. Motion: the intro's words go from muted to ink as you scroll through it (the PRYPCO and CRED idea, used once on the page); the line draws from phase 1 to phase 4, scrubbed by scroll; each card lifts as the line reaches it. Phone: the line runs vertically down the left side. Content: none changes.
+
+6. **Tools I design with** — navy. Left: heading, pipeline (01 · 02 · 03) and the paragraph. Right: the **3D stack**, built in HTML and CSS (no screenshots): a Figma-style frame with token swatches, a code panel showing a few lines of HTML, and a phone outline showing a neutral form screen. Behind it: the orange glow. Motion: as the section scrolls, the three layers separate in depth (translateZ and Y), tilt toward the reader, and each layer's label appears; scrolling back stacks them again. Three smaller cards for Gemini, ChatGPT, and Microsoft Clarity/VWO/Google Analytics. Phone: the stack is shown separated and flat; no scroll effect. Content: the brief's paragraph includes the line about heatmaps and analytics, which the revamp is missing.
+
+7. **Designed for every screen** — cream. Heading and text, then a phone, a tablet and a laptop in a row (phone in front, laptop behind), with a cream shadow. Screens: existing Neeo Wallet images (`start`, `wallets`, `exchange-list`). They're phone screens, so the tablet and laptop show the same screen at their own widths inside a neutral app frame. If that looks wrong, the larger devices get neutral placeholder UI, as the brief allows. Motion: the devices rotate from about 20° to face the reader as you scroll, scrubbed. Phone: devices sit in a row at reduced size, no rotation. Content: none changes.
+
+8. **Specializations & deliverables** — cream-2. A 3 × 3 grid of nine items with an orange ✓ (accent-ink on cream). Motion: items fade in, 40 ms stagger, once. Phone: one column. Content: the brief's nine items.
+
+9. **Experience** — cream. Sticky heading on the left at 1024 px and up; the timeline on the right. A vertical line connects the roles, and an orange fill grows down it as you scroll (scrubbed); each role's dot turns orange when the fill passes it. Phone: line on the left, no sticky heading. Content: "myAlfred L.L.C. · From 2024", "UI/UX Designer"; the "What it means for you" lines are **blocked on D5**.
+
+10. **About (`#about`)** — navy. The heading "I'm Dawood." and the brief's paragraph on the left; the four facts in a definition list on the right, separated by hairlines. Behind: the faint DUF monogram, large, behind the facts. Motion: the paragraph fades in once. Content: the brief's text and facts replace the old ones.
+
+11. **Ways to work with me** — cream. Three cards in a row (stacked on phones), each with a number; "Get in touch" button below. Motion: stagger, once. Content: replaces the nine-step process and its small print.
+
+12. **FAQ** — cream-2. Sticky heading on the left; four `<details>` questions on the right, with hairlines. Motion: the + rotates to × when opened (CSS). Content: four questions; FAQPage JSON-LD to match.
+
+13. **Contact (`#contact`)** — navy. Left: heading, text, the form. Right: "Connect with Muhammad Dawood", links and the copy-email button ("Copied" for 2 s, announced through an `aria-live` region). Content: new fields and select; budget and timeline removed. See 6.4.
+
+**Footer** — navy-950. The DUF monogram, faint and large; links Work · Process · Product design · CV · Contact; "✱ Lahore — working worldwide ✱"; the copyright line. **Privacy and Terms:** the earlier revamp's footer links to them, the live footer doesn't, and the pages don't exist. I'll leave them out unless you want them back (you'd write the pages).
+
+### 6.2 Section transitions
+- Hero → marquee: the hero's orange bottom border becomes the marquee's top rule.
+- Marquee (navy) → Capabilities (cream): the page background eases from navy to cream as the top of Capabilities crosses the middle of the screen (PRYPCO's colour shift, scrubbed, CSS custom property on `<body>`). With reduced motion it's a hard edge.
+- Cream → Selected work (navy): the same shift, reversed. Cards then rise into the navy.
+- Selected work → Process: the Neeo case card's orange plate is the last orange; the Process line starts in the same orange.
+- Process → Tools: a navy panel slides up over the cream with a 24 px radius at its top edge, giving the sense of a layer coming forward (the ledger idea).
+- Tools → Responsive: the phone in the 3D stack and the phone in the devices row are the same drawing, so the reader sees it carried over (CRED's travelling object, kept simple).
+- Experience → About: the timeline's orange fill ends at the top of the About section.
+- Between pages: cross-document View Transitions (`@view-transition { navigation: auto; }`) with the header kept still and the content fading in 200 ms. Browsers that don't support them just load the page.
+
+### 6.3 Inner pages (stage 3)
+- **/process/** — sticky phase index (Discover, Design in Figma, Build with Claude, Ship) on the left at 1024 px and up, and a sticky bar at the top on phones; the current phase is highlighted using IntersectionObserver. All 14 steps open, as an `<ol>`, each with number, title, What I do, What Claude does (on a separate navy-tinted band with a small "Claude" label) and Output. The copy comes from the page's existing HowTo JSON-LD, exactly. Motion: steps fade in once.
+- **/services/product-design/** — hero band in navy with the page title; the existing copy (**D5**), "What you receive" with the CRO item, then the four-step `<ol>` process from the brief, joined by a line that draws as you scroll, each step with WE NEED FROM YOU / YOU GET in mono labels. CTA → `/#contact`.
+- **/work/** — the five product cards and two case cards, the same components as the home section.
+- **Neeo Wallet case study** — the site header and footer, site type and palette around the existing content; Neeo's teal stays inside the screens; the loading screen goes (it hides content for no reason).
+- **/motion/** — the nine videos as cards linking to YouTube, unchanged; poster images with width and height; no autoplay anywhere. Wording: see 9.2.
+- **/faq/** — the four Q&As and matching JSON-LD. The six questions now on /faq/ are listed in 9.3 for your decision.
+- **/cv/** — restyled in the site language; content unchanged; print stylesheet kept.
+- **404** — navy, the DUF monogram, "This page doesn't exist", and links to Home, Work and Contact.
+- **brand-guidelines.html** — untouched (I'll note its palette in the stage 3 report).
+
+### 6.4 Contact form (D6)
+| | (a) Worker route + Turnstile + email | (b) Web3Forms | (b) Formspree |
+|---|---|---|---|
+| Needs | A domain on Cloudflare DNS with Email Routing enabled and dawoodusman07@gmail.com verified as a destination; a Turnstile site key and secret. | A free access key tied to your email. The key is designed to be public, so it can sit in the HTML. | A free account and form ID. |
+| Free tier | Effectively free | 250 messages/month (to confirm at sign-up) | 50 messages/month (to confirm at sign-up) |
+| Works without JS | Yes (POST to `/api/contact`, redirect to `/thanks/`) | Yes (normal POST, then redirect to our thank-you page) | Normal POST works; I need to confirm whether a custom redirect is on the free plan |
+| Spam | Turnstile, honeypot, server checks | Honeypot (built in); optional captcha | Honeypot; reCAPTCHA |
+| Available now | **No**: the site is on `workers.dev` until you pick a domain | Yes | Yes |
+| Adds code | About 80 lines of Worker script; the brief asks for no script unless needed | None | None |
+
+**Recommendation:** (b) Web3Forms now: it works on the preview, needs no Worker script and no secrets, and keeps the no-JavaScript path. If you later move to a custom domain on Cloudflare, switching to (a) is a small change (I'd write it then). What you'd do: create a Web3Forms access key for dawoodusman07@gmail.com and send it to me (it isn't a secret).
+
+---
+
+## 7. Animation strategy
+
+| Element | Trigger | Duration / easing | Reduced motion or Pause |
+|---|---|---|---|
+| Portrait tilt + pill parallax | pointer move, fine pointers | follows the pointer with 0.08 smoothing; returns on leave | off; flat |
+| Hero glow | load | 5 s ease-out, then stops | final state, no animation |
+| Status dot blink | load | 1.6 s cycle, stops after 5 s | static dot |
+| Header shadow on scroll | scroll past 8 px | 200 ms ease-out | instant |
+| Scroll progress bar | scroll (transform scaleX) | follows scroll | hidden |
+| Marquee rows | continuous | about 40 s linear loop | stopped; wraps as static rows |
+| Section reveals (fade + 16 px up) | enter viewport, once | 500 ms `cubic-bezier(.23,1,.32,1)`, 60 ms stagger | visible at once (or plain 200 ms fade) |
+| Capability card tilt + glare | pointer move, fine pointers | 150 ms | off |
+| Arrow micro-interactions (↗ nudges 2 px diagonally; → rotates to ↗) | hover, focus | 200 ms ease-out | colour change only |
+| Pill button label roll (primary buttons) | hover, focus | 250 ms | off |
+| Product card plate fan | hover, focus-within | 300 ms ease-out | off |
+| Cursor label "Visit" / "View case" | pointer over card, fine pointers | 120 ms scale-in; follows with smoothing | off |
+| Background colour shift between sections | scroll, scrubbed | follows scroll | hard edges |
+| Process intro word light-up | scroll, scrubbed | follows scroll | full ink at once |
+| Process connecting line | scroll, scrubbed | follows scroll | full line drawn |
+| Tools 3D stack separation | scroll, scrubbed | follows scroll | shown separated, flat |
+| Device rotation | scroll, scrubbed | follows scroll | shown facing forward |
+| Experience timeline fill | scroll, scrubbed | follows scroll | fully filled |
+| FAQ +/× | open/close | 200 ms | instant |
+| Copy-email "Copied" | click | shows 2 s | same (no movement) |
+| Alt+G 8 pt grid overlay | key | instant | same |
+| Page transitions | navigation | 200 ms fade | none |
+
+**Dropped:** text shuffle on nav links and buttons (it makes short labels hard to read for a moment and adds little for this audience); pixel-to-sharp image reveals (they make UI images unreadable for a moment and we have few images); hover-peek previews on the product list (the product cards already show their content); smooth scrolling with Lenis (native scrolling feels right on phones and keeps find-in-page and keyboard scrolling with no risk).
+
+**Rules applied to all of the above:** only transform and opacity (and the background colour of `<body>`, which doesn't shift layout); `html.js` gates every hidden-until-revealed state, so with JavaScript off all content shows; no effect on coarse pointers; nothing flashes more than 3 times a second; Save-Data or `deviceMemory < 4` turns off the scrubbed scenes.
+
+---
+
+## 8. Technology
+
+| Technology | Weight (min+gzip, approx.) | Why | Lighter alternative |
+|---|---|---|---|
+| Static HTML + one CSS file | 0 KB JS; CSS about 20 KB | Content before JS; replaces the 465 KB app and its 156 KB CSS | — |
+| Vanilla JS module (pause, tilt, cursor label, marquee, copy email, Alt+G, reveals) | about 4 KB | Small interactions | — |
+| GSAP core + ScrollTrigger, self-hosted | about 25 + 11 KB | Reliable scrubbed scroll scenes in every browser (line draw, 3D stack, devices, timeline, colour shift); loaded with `defer` after first paint, and only from stage 2 | CSS scroll-driven animations (`animation-timeline: view()`), 0 KB, but not yet in all browsers; IntersectionObserver for step-wise (not scrubbed) versions |
+| GSAP SplitText | about 5 KB | Not needed: I'll split the one Process intro into words with a few lines of code that keep the accessible text intact | own splitter, under 1 KB |
+| CSS 3D transforms | 0 KB | Hero tilt, 3D stack, device rotation | — |
+| Three.js / OGL | 150 KB+ / about 10 KB | **Not used.** Nothing here needs real 3D; CSS 3D does the stack and devices, and keeps text crisp and accessible | — |
+| Lenis | about 4 KB | **Not used** (see 7) | native scroll |
+| Cross-document View Transitions | 0 KB | Calm page changes | — |
+| Build step | none | Hand-written HTML in `public/`. Shared header and footer will be copied into each page; with about 10 pages that's manageable. If you'd rather, a 30-line Node script could stamp them in, but I don't recommend adding tooling now | — |
+
+GSAP: all its plugins have been free for commercial use since 2025. I'll self-host one copy under `/js/vendor/`.
+
+---
+
+## 9. Performance and accessibility
+
+**Hero speed:** no JavaScript is needed to show the hero; the portrait is the LCP image and is preloaded with `fetchpriority="high"` at the right size; fonts self-hosted, the two weights used above the fold preloaded, `font-display: swap` for body; CSS for above the fold inlined (about 6 KB), the rest loaded normally; GSAP deferred and loaded only on the home page and /process/.
+
+**Motion and WCAG 2.2:** 2.2.2 (pause, stop, hide): loops stop within 5 seconds or sit under the always-visible Pause button, whose state is stored for the session. 2.3.1: nothing flashes over 3 times a second. 2.3.3: reduced motion turns off all movement. 2.5.8: targets of 24 px or more (44 px used for buttons and links). 2.4.11: focus never hidden by the sticky header (`scroll-padding-top`). 2.4.7: visible focus on every control: orange-200 ring on navy, navy ring on cream. One H1 per page, headings in order, landmarks, skip link.
+
+**Lighthouse targets (mobile, home page):** baseline from `docs/lighthouse-baseline.md`: Performance 94, Accessibility 95, Best Practices 100, SEO 100. Target: Performance 89 or higher (required) and aiming for 95+; Accessibility 95 or higher (required) and aiming for 100; Best Practices and SEO 100. The earlier proposal's baseline of 73 is out of date.
+
+---
+
+## 10. Stages, priorities and risks
+
+**Stage 1: hero.** New `css/site.css` with tokens (section 4), header with pause, hero, skip link, `<main>`; page title, description, OG and Twitter tags, Person JSON-LD (jobTitle "Product Designer (UI/UX)", new description, no services or offers). The rest of the home page stays as the earlier revamp for now, but restyled only enough not to clash. Risk: the rest of the page looks unfinished in the stage 1 preview; I'll say so.
+
+**Stage 2: home page.** All sections 2–13 and footer, GSAP scenes, new contact form (after D6). Risks: scroll scenes on low-end phones (mitigated by Save-Data and memory checks and by using only transform and opacity); copy blocked by D5.
+
+**Stage 3: the rest.** Static pages for `/work/`, `/services/product-design/`, `/process/`, `/faq/`, `/motion/`, the case study, `/cv/`, `404.html`; delete the old app bundle once no page uses it; redirects (already in place, retested); sitemap with trailing slashes and every page; `llms.txt` updated; final checks; ask you for the final address.
+
+**Turning the app into static pages:** each URL gets its own `index.html` in its folder, with all copy from the brief or, where the brief says to keep existing copy, from the page's existing static HTML and JSON-LD (/process/, case study) or from the app's rendered text (via a headless browser, as I did for this review). Then the app bundle, its CSS and the `<div id="root">` shells are removed.
+
+**Other risks**
+- `/brand-guidelines.html`: Cloudflare's default HTML handling redirects it (307) to `/brand-guidelines`. Options in stage 3: set `html_handling` to keep `.html` URLs, or accept the redirect and point the sitemap to the new URL. I'll test and report.
+- Missing copy (D5) blocks parts of stages 2 and 3.
+- The site's own URL is in many files; I'll keep it in one place per file type and switch it when you give me the final address.
+
+---
+
+## 11. Content changes
+
+### 11.1 Changes from the brief (copy given in the brief, applied as written)
+Title, meta description, OG/Twitter text, Person JSON-LD description and jobTitle; nav; hero eyebrow, H1, lead, status, buttons and three new pills; marquee rows; Capabilities eyebrow, heading, lead and four cards; Selected work eyebrow, heading, intro, InvestmentMarket.ae card and added sentences; Process eyebrow, heading, intro, link; Tools copy; Responsive copy; Specializations; Experience eyebrow, heading and myAlfred lines; About text and facts; Ways to work with me; four FAQs; Contact heading, text, fields; footer links and line; /services/product-design/ removals, added item and process section; /faq/ questions.
+
+### 11.2 Changes I propose (need your yes)
+| Where | Before | After | Why |
+|---|---|---|---|
+| Neeo Wallet case study | "MDUF" loading screen before content | removed | It hides content for no reason; the brief wants content visible at first paint. |
+| `favicon.svg` | Vite's default logo | DUF monogram (the one already used on the inner pages) | It's the wrong brand (D4). |
+| /motion/ intro | "Selected motion design, feature walkthroughs, 2D explainer videos, and production video editing." | "Selected motion design, feature walkthroughs, 2D explainer videos and video editing." | "Production video editing" reads like a service on offer. Minimal change; or keep as is. |
+| Footer | "Crafted for UAE & Global Products", "6+ years crafting high-converting financial interfaces…" | removed | The brief's footer is: links, the Lahore line, the copyright line. |
+| Home: Specializations on live footer | "Insurtech Checkout", "Conversion Rate Optimization"… | removed | Replaced by the brief's footer. |
+
+### 11.3 Copy the brief says to keep but I couldn't find on the live site (D5)
+1. InsuranceMarket.ae card ("keep today's copy").
+2. myAlfred card: "today's copy about the customer portal and Insurance Wallet".
+3. HolidayMarket.ae card ("keep today's copy").
+4. CreditMarket.ae card ("keep today's copy").
+5. Experience: "today's intro" and "Where the experience comes from" with the "What it means for you" lines.
+6. /services/product-design/: all "existing copy", including "What you receive" and "Joined up with the other three" (the page doesn't exist on the live site; the URL shows the home page).
+7. Home "nine-step client process", "seven service questions" and an About text "which describes services": these differ on the live site (no nine-step process, six FAQ questions on /faq/, and an About text that doesn't describe services). They're all being replaced anyway, so this only matters if you meant a different version of the site.
+
+The earlier revamp has an InsuranceMarket.ae sentence ("I have designed car, savings, and cyber insurance quote-to-checkout journeys across web and mobile, and I have maintained the shared Figma design system and style guide."). It isn't on the live site, so I won't use it without your yes.
+
+### 11.4 /faq/ questions to decide (the six on the live /faq/ page)
+1. What is your primary product design specialization? (Mentions "high-converting SaaS dashboards for enterprise and growth companies".)
+2. Where are you working now? (Its answer is present-tense about myAlfred; it can't stay as is.)
+3. How do you handle developer handoff and engineering collaboration?
+4. What tools, design systems, and software do you use daily?
+5. What results have your fintech and insurtech redesigns achieved? (Claims results; I recommend removing it.)
+6. How can I explore your work or get in touch?
+
+My suggestion: drop 2 and 5, keep 3 and 4 if you want a longer /faq/ page, and drop 1 and 6 (the home page covers them). Your call.
