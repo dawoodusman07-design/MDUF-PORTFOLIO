@@ -1,10 +1,26 @@
-/work/neeo-wallet /case-study/neeo-wallet/ 301!
+# Cloudflare Workers static assets redirects: <from> <to> <status>
+# No catch-all rewrite: a missing page returns 404.html with a 404 status.
+
+# Old case study address
+/work/neeo-wallet   /case-study/neeo-wallet/  301
+/work/neeo-wallet/  /case-study/neeo-wallet/  301
+
 # Case studies hidden until approval: send old URLs to the home page
-/work/figma-design-system     /  302!
-/work/figma-design-system/*   /  302!
-/work/ai-prototyping-claude   /  302!
-/work/ai-prototyping-claude/* /  302!
+/work/figma-design-system    /  302
+/work/ai-prototyping-claude    /  302
+
 # Old CV addresses now serve the updated CV
-/Dawood-Usman-Farooq-CV.pdf  /dawood-usman-farooq-cv-2026.pdf  301!
-/dawood-usman-farooq-cv.pdf  /dawood-usman-farooq-cv-2026.pdf  301!
-/* /index.html 200
+/Dawood-Usman-Farooq-CV.pdf  /dawood-usman-farooq-cv-2026.pdf  301
+/dawood-usman-farooq-cv.pdf  /dawood-usman-farooq-cv-2026.pdf  301
+
+# Removed services
+/services/web-development     /services/product-design/  301
+/services/web-development/    /services/product-design/  301
+/services/growth-marketing    /services/product-design/  301
+/services/growth-marketing/   /services/product-design/  301
+/services/media-production    /motion/  301
+/services/media-production/   /motion/  301
+
+# Splat rules last (Cloudflare matches static rules faster)
+/work/figma-design-system/*  /  302
+/work/ai-prototyping-claude/*  /  302
