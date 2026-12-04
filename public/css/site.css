@@ -55,14 +55,6 @@
   --ease-out:cubic-bezier(.23,1,.32,1);
   --header-h:112px;
 
-  /* Aliases for css/home.css (sections not yet rebuilt) */
-  --navy:var(--navy-900);
-  --navy-elevated:var(--navy-800);
-  --navy-border:rgba(255,255,255,.14);
-  --ink-on-navy:var(--bg);
-  --muted-on-navy:var(--slate-300);
-  --surface-warm:var(--bg-2);
-  --dark-espresso:var(--ink);
 }
 @media (min-width:768px){:root{--gutter:32px;--header-h:72px}}
 @media (min-width:1440px){:root{--gutter:48px}}
