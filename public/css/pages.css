@@ -125,8 +125,11 @@
 .cv-sheet .skills-list{display:flex;flex-wrap:wrap;gap:var(--space-1);padding:0;list-style:none;color:var(--ink)}
 .cv-sheet .skills-list li{margin:0;padding:6px 14px;border:1px solid var(--line);border-radius:999px;font-size:.875rem;font-weight:600}
 .cv-actions{display:flex;flex-wrap:wrap;gap:var(--space-2)}
+@page{size:A4;margin:14mm 15mm}
 @media print{
-  .site-header,.site-footer,.page-hero,.cta-band,.skip-link,.grid-inspector,.cursor-label{display:none!important}
+  .exp-item,.cv-sheet li{break-inside:avoid}
+  .cv-sheet h2,.exp-head{break-after:avoid}
+  .site-header,.site-footer,.page-hero,.cta-band,.skip-link,.grid-inspector,.cursor-label,.cv-actions,[data-print]{display:none!important}
   body{background:#fff}
   main{padding:0!important}
   .cv-section{padding:0!important;background:#fff!important}
