@@ -12,7 +12,7 @@ I want to completely redesign my portfolio website into a premium, modern, visua
 What we already know about the old site: the live site is a single-page app, so every URL, including the service pages, returns the same home page shell. There are no real Privacy, Terms or 404 pages. There are /faq/ and /motion/ pages. The old `_redirects` ends with a catch-all `/* /index.html 200`. The new site replaces the single-page app with real static HTML pages, one per URL.
 
 ## Before anything else (setup, no design work)
-1. Clone the new repository to D:\dawood\dawood_portfolio (or tell me if you'd prefer another path) and read CLAUDE.md.
+1. Clone the new repository to D:\dawood\Dawood_Portfolio (or tell me if you'd prefer another path) and read CLAUDE.md.
 2. Import the old site without its git history:
    - On main, copy the files of the old repo's main branch into a `public/` folder and commit them as "Import live Netlify site as baseline", and push main. That is the only time you push to main. Everything that gets served lives in `public/`; docs/, CLAUDE.md and config files stay outside it so they are never published.
    - Create the branch portfolio-revamp from main. Copy the files of the old repo's portfolio-revamp branch into `public/`, and its docs/redesign-proposal.md into docs/, and commit them as "Import earlier revamp work".
