@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Muhammad Dawood Usman Farooq — Product Designer (UI/UX)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Urbanist:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--n950:#060E1A;--n900:#0A1628;--n800:#12223B;--n700:#1C3356;--o500:#F5821F;--o400:#FF9A3D;--o200:#FFD3A8;--cream:#FAF7F2;--s300:#B6C1D2;--s600:#4A5870;--signal:#3DDC97;--line:rgba(255,255,255,.07);--display:"Urbanist",system-ui,sans-serif;--body:"Inter",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+body{font:400 1rem/1.6 var(--body);color:var(--n900);background:var(--cream);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--o200);outline-offset:3px}
+.tile :focus-visible{outline-color:var(--n900)}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:16px;top:-64px;z-index:9;background:var(--o500);color:var(--n950);padding:12px 16px;border-radius:8px;font-weight:600}
+.skip:focus{top:16px}
+.wrap{width:min(100% - 32px,1312px);margin-inline:auto}
+
+/* Buttons */
+.btn{--h:48px;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:var(--h);padding:0 24px;border-radius:999px;border:1px solid transparent;font:600 .9375rem/1 var(--body);text-decoration:none;white-space:nowrap;cursor:pointer;transition:transform .2s ease}
+.btn-sm{--h:44px;padding:0 16px}
+.btn-primary{background:var(--o500);color:var(--n950);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 12px 24px -12px rgba(245,130,31,.8)}
+.btn-primary:hover,.btn-primary.is-hover{background:var(--o400);transform:translateY(-2px)}
+.btn-ghost{color:#fff;background:rgba(255,255,255,.03);border-color:rgba(255,255,255,.28)}
+.btn-ghost:hover,.btn-ghost.is-hover{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.55);transform:translateY(-2px)}
+.btn:focus-visible,.is-focus{outline:3px solid var(--o200);outline-offset:3px}
+.btn svg{width:16px;height:16px;flex:none}
+
+/* Hero */
+.hero{position:relative;overflow:clip;isolation:isolate;color:#fff;border-bottom:1px solid rgba(245,130,31,.35);
+  background:radial-gradient(70% 55% at 88% 0%,rgba(28,51,86,.95),transparent 65%),linear-gradient(180deg,var(--n900),var(--n950))}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(var(--line) 1px,transparent 1px) 0 0/64px 64px,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/64px 64px;-webkit-mask:radial-gradient(70% 70% at 72% 45%,#000,transparent 78%);mask:radial-gradient(70% 70% at 72% 45%,#000,transparent 78%)}
+.nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:16px 0}
+.brand{display:inline-flex;align-items:center;min-height:44px;margin-right:auto;font:800 1.25rem/1 var(--display);letter-spacing:.04em;text-decoration:none}
+.brand b{color:var(--o500)}
+.nav>nav{order:3;flex-basis:100%}
+.links{display:flex;gap:4px;margin:0 -12px;padding:0;list-style:none;overflow-x:auto;scrollbar-width:none}
+.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:999px;color:var(--s300);font-weight:500;font-size:.9375rem;text-decoration:none}
+.links a:hover{color:#fff;background:rgba(255,255,255,.06)}
+.actions{display:flex;gap:8px}
+#motion[aria-pressed=true] .i-pause,#motion[aria-pressed=false] .i-play{display:none}
+@media(max-width:639px){#motion{width:44px;padding:0}#motion span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
+@media(min-width:1024px){.brand{margin-right:0}.nav>nav{order:0;flex-basis:auto;margin-inline:auto}.links{margin:0}}
+
+.hero-grid{display:grid;gap:56px;align-items:center;padding:40px 0 80px}
+@media(min-width:1024px){.hero-grid{grid-template-columns:1.25fr .75fr;gap:64px;padding:88px 0 128px}}
+.eyebrow{display:flex;align-items:center;gap:12px;font-size:.875rem;font-weight:500;color:var(--s300)}
+.eyebrow::before{content:"";flex:none;width:24px;height:2px;background:var(--o500)}
+h1{margin:24px 0;font-family:var(--display)}
+.h1-name{display:block;font-weight:800;font-size:clamp(2.5rem,1.5rem + 3.9vw,4.75rem);line-height:.98;letter-spacing:-.03em;text-wrap:balance}
+.h1-role{display:block;margin-top:16px;font-weight:600;font-size:clamp(1.25rem,1rem + 1vw,1.875rem);line-height:1.25;color:var(--o500);letter-spacing:-.01em}
+.lede{max-width:58ch;color:var(--s300);font-size:1.0625rem}
+.lede strong{color:#fff;font-weight:600}
+.status{display:inline-flex;align-items:center;gap:12px;margin-top:24px;padding:8px 16px 8px 12px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.03);font-size:.875rem;color:#E6EBF2}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--signal);box-shadow:0 0 0 4px rgba(61,220,151,.15);animation:blink 1.6s ease-in-out infinite}
+@keyframes blink{50%{opacity:.25}}
+.ctas{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:32px}
+.ctas .btn:first-child,.ctas .btn:last-child{grid-column:1/-1}
+@media(min-width:640px){.ctas{display:flex;flex-wrap:wrap}}
+
+/* Portrait stage */
+.stage{--px:0;--py:0;position:relative;width:min(100% - 48px,400px);margin-inline:auto;perspective:1200px}
+.glow{position:absolute;inset:-22%;z-index:-1;pointer-events:none}
+.glow i{position:absolute;inset:0;border-radius:50%}
+.g-navy{background:radial-gradient(closest-side,rgba(59,110,190,.9),transparent 72%);opacity:.35;animation:gNavy 5s ease-out both}
+.g-orange{background:radial-gradient(closest-side,rgba(245,130,31,.75),transparent 70%);opacity:.55;transform:translate(8%,10%);animation:gOrange 5s ease-out both}
+@keyframes gNavy{from{opacity:1;transform:scale(.9)}}
+@keyframes gOrange{from{opacity:0;transform:translate(8%,10%) scale(.75)}}
+.tilt{position:relative;transform-style:preserve-3d;will-change:transform}
+.plate{position:absolute;inset:0;border-radius:28px}
+.plate-a{background:var(--o500);transform:translate(16px,16px) rotate(3deg);box-shadow:0 40px 60px -30px rgba(245,130,31,.7)}
+.plate-b{background:repeating-linear-gradient(180deg,transparent 0 23px,rgba(255,255,255,.06) 23px 24px),linear-gradient(160deg,var(--n700),var(--n800));border:1px solid rgba(255,255,255,.1);transform:translate(-14px,-12px) rotate(-4deg)}
+.portrait{position:relative;display:grid;place-items:center;aspect-ratio:4/5;border-radius:24px;overflow:hidden;border:1px solid rgba(255,255,255,.16);
+  background:repeating-linear-gradient(135deg,rgba(255,255,255,.03) 0 12px,transparent 12px 24px),linear-gradient(170deg,#1A2E4F,var(--n900));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 48px 80px -32px rgba(0,0,0,.85),0 16px 32px -16px rgba(0,0,0,.6)}
+.portrait::after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.16),transparent 38%)}
+.ph{position:relative;display:grid;gap:4px;padding:24px 32px;text-align:center;border:1px dashed rgba(255,255,255,.3);border-radius:12px}
+.ph b{font:700 1.125rem var(--display)}
+.ph span{font-size:.8125rem;color:var(--s300)}
+.pills{list-style:none;padding:0}
+.pill{position:absolute;padding:8px 14px;border-radius:999px;white-space:nowrap;font:600 .8125rem/1.2 var(--body);background:var(--cream);color:var(--n900);
+  box-shadow:inset 0 1px 0 #fff,0 14px 24px -12px rgba(0,0,0,.75);transform:translate3d(calc(var(--px)*var(--d)*1px),calc(var(--py)*var(--d)*1px),48px)}
+.pill.o{background:var(--o500);color:var(--n950);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 14px 24px -12px rgba(0,0,0,.75)}
+.pill.n{background:var(--n900);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2),0 14px 24px -12px rgba(0,0,0,.75)}
+
+/* Motion off */
+.no-motion *,.no-motion *::before,.no-motion *::after,.glow-done .glow i{animation:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Style tile */
+.tile{padding:80px 0 96px}
+.kicker{font-size:.8125rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--s600)}
+.tile h2{margin:8px 0 40px;font:800 clamp(1.75rem,1.3rem + 1.6vw,2.5rem)/1.1 var(--display);letter-spacing:-.02em}
+.tile-grid{display:grid;gap:24px}
+@media(min-width:768px){.tile-grid{grid-template-columns:1fr 1fr}}
+.box{padding:24px;border:1px solid #E7E1D6;border-radius:24px;background:#fff;box-shadow:0 24px 48px -32px rgba(10,22,40,.4)}
+@media(min-width:1024px){.box{padding:32px}}
+.box h3{margin-bottom:24px;font:700 1.125rem var(--display)}
+.box-dark{background:var(--n900);border-color:var(--n700);color:#fff}
+.sw{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;padding:0;list-style:none}
+@media(min-width:1024px){.sw{grid-template-columns:repeat(4,1fr)}}
+.sw i{display:block;aspect-ratio:4/3;margin-bottom:8px;border-radius:12px;background:var(--c);box-shadow:inset 0 0 0 1px rgba(10,22,40,.12)}
+.sw b{display:block;font-size:.875rem}.sw code{font-size:.8125rem;color:var(--s600)}
+.ts{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 16px;padding:12px 0;border-bottom:1px solid #EFEAE1}
+.ts:last-child{border:0}.ts small{font-size:.8125rem;color:var(--s600)}
+.t1{font:800 2.5rem/1 var(--display);letter-spacing:-.03em}.t2{font:600 1.5rem/1.2 var(--display);color:#B85A0A}.t3{font:700 1.25rem/1.3 var(--display)}.t4{font-size:1.0625rem}.t5{font-size:.875rem;font-weight:500}
+.state{margin-bottom:16px}.state p{margin-bottom:8px;font-size:.8125rem;color:var(--s300)}.state div{display:flex;flex-wrap:wrap;gap:12px}
+.note{font-size:.8125rem;color:var(--s300)}
+.case{position:relative;max-width:420px}
+.case::before{content:"";position:absolute;inset:0;border-radius:20px;background:var(--o500);transform:translate(10px,10px) rotate(2deg)}
+.case-in{position:relative;padding:16px 16px 24px;border-radius:20px;background:var(--n900);color:#fff;box-shadow:0 24px 40px -20px rgba(10,22,40,.6)}
+.thumb{aspect-ratio:16/9;margin-bottom:16px;border-radius:12px;background:repeating-linear-gradient(180deg,transparent 0 15px,rgba(255,255,255,.07) 15px 16px),linear-gradient(160deg,var(--n700),var(--n800))}
+.tag{font-size:.8125rem;font-weight:600;color:var(--o500)}
+.case h4{margin:8px 0;font:700 1.375rem/1.2 var(--display)}
+.case p{color:var(--s300);font-size:.9375rem}
+.case a{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;font-weight:600;color:#fff;text-underline-offset:4px}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<section class="hero" id="top">
+  <header class="wrap nav">
+    <a class="brand" href="#top" aria-label="Dawood, home">DAWOOD<b>.</b></a>
+    <nav aria-label="Primary">
+      <ul class="links">
+        <li><a href="#capabilities">Capabilities</a></li><li><a href="#work">Work</a></li><li><a href="#process">Process</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="actions">
+      <a class="btn btn-ghost btn-sm" href="https://wa.me/923218876265">WhatsApp</a>
+      <button class="btn btn-ghost btn-sm" id="motion" type="button" aria-pressed="false">
+        <svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M4 3h3v10H4zM9 3h3v10H9z"/></svg>
+        <svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M4 2.5v11l9-5.5z"/></svg>
+        <span>Pause motion</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="wrap hero-grid" id="main">
+    <div>
+      <p class="eyebrow">Muhammad Dawood Usman Farooq · Lahore, Pakistan</p>
+      <h1><span class="h1-name">Muhammad Dawood Usman Farooq</span><span class="h1-role">Product Designer (UI/UX) | Fintech &amp; Insurance</span></h1>
+      <p class="lede">UI/UX designer with 6+ years designing web and mobile journeys and design systems, including insurance and investment products for <strong>InsuranceMarket.ae</strong> and <strong>InvestmentMarket.ae</strong>.</p>
+      <p class="status"><span class="dot" aria-hidden="true"></span>Working remotely with teams worldwide</p>
+      <div class="ctas">
+        <a class="btn btn-primary" href="#work">View case studies</a>
+        <a class="btn btn-ghost" href="cv.pdf" download>Download CV</a>
+        <a class="btn btn-ghost" href="mailto:Dawoodusman07@gmail.com">Email me</a>
+        <a class="btn btn-ghost" href="https://wa.me/923218876265">Message on WhatsApp</a>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="glow" aria-hidden="true"><i class="g-navy"></i><i class="g-orange"></i></div>
+      <div class="tilt">
+        <div class="plate plate-a" aria-hidden="true"></div>
+        <div class="plate plate-b" aria-hidden="true"></div>
+        <div class="portrait" role="img" aria-label="Portrait placeholder, 4:5">
+          <div class="ph" aria-hidden="true"><b>Portrait</b><span>4:5 · 1200 × 1500 px</span></div>
+        </div>
+        <ul class="pills" aria-label="Skills">
+          <li class="pill"   style="--d:10;top:6%;left:-8%">Figma</li>
+          <li class="pill o" style="--d:16;top:22%;right:-10%">Design systems</li>
+          <li class="pill n" style="--d:12;top:42%;left:-10%">Fintech</li>
+          <li class="pill"   style="--d:18;top:60%;right:-12%">AI-assisted workflow</li>
+          <li class="pill n" style="--d:14;bottom:12%;left:-8%">Working HTML prototypes</li>
+          <li class="pill o" style="--d:20;bottom:-3%;right:8%">CRO</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tile" aria-labelledby="st">
+  <div class="wrap">
+    <p class="kicker">Style tile</p>
+    <h2 id="st">Ledger: navy depth, signal orange, stacked plates</h2>
+    <div class="tile-grid">
+      <article class="box">
+        <h3>Colour</h3>
+        <ul class="sw">
+          <li><i style="--c:#060E1A"></i><b>Navy 950</b><code>#060E1A</code></li>
+          <li><i style="--c:#0A1628"></i><b>Navy 900</b><code>#0A1628</code></li>
+          <li><i style="--c:#1C3356"></i><b>Navy 700</b><code>#1C3356</code></li>
+          <li><i style="--c:#F5821F"></i><b>Orange 500</b><code>#F5821F</code></li>
+          <li><i style="--c:#FFD3A8"></i><b>Orange 200 (focus)</b><code>#FFD3A8</code></li>
+          <li><i style="--c:#FAF7F2"></i><b>Cream 50</b><code>#FAF7F2</code></li>
+          <li><i style="--c:#B6C1D2"></i><b>Slate 300</b><code>#B6C1D2</code></li>
+          <li><i style="--c:#3DDC97"></i><b>Signal</b><code>#3DDC97</code></li>
+        </ul>
+      </article>
+
+      <article class="box">
+        <h3>Type scale</h3>
+        <div class="ts"><span class="t1">H1 Display</span><small>Urbanist 800 · 76→40 px</small></div>
+        <div class="ts"><span class="t2">H1 role line</span><small>Urbanist 600 · 30→20 px</small></div>
+        <div class="ts"><span class="t3">H3 Card title</span><small>Urbanist 700 · 20 px</small></div>
+        <div class="ts"><span class="t4">Body large</span><small>Inter 400 · 17 px</small></div>
+        <div class="ts"><span>Body</span><small>Inter 400 · 16 px</small></div>
+        <div class="ts"><span class="t5">Caption / eyebrow</span><small>Inter 500 · 14 px</small></div>
+      </article>
+
+      <article class="box box-dark">
+        <h3>Buttons</h3>
+        <div class="state"><p>Default</p><div><button class="btn btn-primary" type="button">Primary</button><button class="btn btn-ghost" type="button">Secondary</button></div></div>
+        <div class="state"><p>Hover</p><div><button class="btn btn-primary is-hover" type="button" tabindex="-1">Primary</button><button class="btn btn-ghost is-hover" type="button" tabindex="-1">Secondary</button></div></div>
+        <div class="state"><p>Focus (keyboard)</p><div><button class="btn btn-primary is-focus" type="button" tabindex="-1">Primary</button><button class="btn btn-ghost is-focus" type="button" tabindex="-1">Secondary</button></div></div>
+        <p class="note">Orange 500 on Navy 900 ≈ 7:1 · Navy 950 on Orange 500 ≈ 7.3:1 · Slate 300 on Navy 900 ≈ 10:1</p>
+      </article>
+
+      <article class="box">
+        <h3>Example card</h3>
+        <div class="case">
+          <div class="case-in">
+            <div class="thumb" role="img" aria-label="Case study image placeholder"></div>
+            <span class="tag">Case study · Insurance</span>
+            <h4>Car insurance quote journey</h4>
+            <p>Mobile-first quote flow and design-system components for InsuranceMarket.ae.</p>
+            <a href="#work">Read case study <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<script>
+(()=>{const root=document.documentElement,btn=document.getElementById('motion'),hero=document.querySelector('.hero'),stage=document.querySelector('.stage'),tilt=stage.querySelector('.tilt'),mq=matchMedia('(prefers-reduced-motion: reduce)');
+let off=false,tx=0,ty=0,cx=0,cy=0,raf=0;
+const apply=()=>{tilt.style.transform=`rotateX(${(-cy*6).toFixed(2)}deg) rotateY(${(cx*8).toFixed(2)}deg)`;stage.style.setProperty('--px',cx.toFixed(3));stage.style.setProperty('--py',cy.toFixed(3))};
+const loop=()=>{cx+=(tx-cx)*.08;cy+=(ty-cy)*.08;apply();raf=Math.abs(tx-cx)+Math.abs(ty-cy)>.002?requestAnimationFrame(loop):0};
+const set=v=>{off=v;root.classList.toggle('no-motion',v);btn.setAttribute('aria-pressed',v);btn.querySelector('span').textContent=v?'Resume motion':'Pause motion';if(v){cancelAnimationFrame(raf);raf=0;tx=ty=cx=cy=0;apply()}};
+const clamp=n=>Math.max(-1,Math.min(1,n));
+hero.addEventListener('pointermove',e=>{if(off||e.pointerType!=='mouse')return;const r=stage.getBoundingClientRect();tx=clamp((e.clientX-r.left-r.width/2)/r.width);ty=clamp((e.clientY-r.top-r.height/2)/r.height);raf||(raf=requestAnimationFrame(loop))});
+hero.addEventListener('pointerleave',()=>{tx=ty=0;if(!off&&!raf)raf=requestAnimationFrame(loop)});
+btn.addEventListener('click',()=>set(!off));
+mq.addEventListener('change',e=>set(e.matches));
+setTimeout(()=>root.classList.add('glow-done'),5000);
+set(mq.matches);})();
+</script>
+</body>
+</html>
