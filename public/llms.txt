@@ -1,0 +1,28 @@
+# Muhammad Dawood Usman Farooq
+
+> Product Designer (UI/UX) with 6+ years in fintech and insurance, designing web and mobile journeys and design systems at myAlfred. Based in Lahore, Pakistan.
+
+## Capabilities
+- AI-assisted design: I use Claude to explore design directions, build interactive prototypes and automate repetitive design tasks.
+- Figma design systems: components, variables, tokens and style guides.
+- Web & CMS Platforms: WordPress, Shopify, Framer, React, HTML/CSS.
+
+## Links
+- [Portfolio](https://mdawoodportfolio.netlify.app/)
+- [Curriculum Vitae (PDF)](https://mdawoodportfolio.netlify.app/dawood-usman-farooq-cv-2026.pdf)
+- [LinkedIn](https://www.linkedin.com/in/muhammad-dawood-usman-farooq/)
+- [Behance](https://www.behance.net/dawoodusman)
+
+## Case Studies
+- [Neeo Wallet](https://mdawoodportfolio.netlify.app/work/neeo-wallet): End-to-end UX/UI for multi-chain wallet, token transfers, and decentralized exchange.
+- [Motion & Video](https://mdawoodportfolio.netlify.app/#motion): Selected motion and video work.
+- More work (mobile apps, websites, motion and video): https://mdawoodportfolio.netlify.app/#more-work
+
+## Experience
+- myAlfred — UI/UX Designer (Contract, Remote) · Jun 2024 – Present (InsuranceMarket.ae, InvestmentMarket.ae): redesigned insurance journeys end-to-end (car, savings, cyber); maintain the Figma design system and style guide; run user research and usability testing; take features from idea to developer handoff (user flows, wireframes, prototypes).
+
+### Earlier experience
+- Gather Labs — UI/UX Designer | Animator (Sep 2022 – Jun 2024)
+- Ingenious Concepts — Video Animator | Editor (Jun – Aug 2022)
+- Mahir Company — Motion Graphic Designer | UX/UI Designer (Feb – Apr 2022)
+- NeeoPal — UI/UX Designer | Video Animator (Oct 2019 – Feb 2022)
