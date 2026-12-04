@@ -21,6 +21,9 @@
 /services/media-production    /motion/  301
 /services/media-production/   /motion/  301
 
+# Brand guidelines: Cloudflare serves .html files without the extension; make the move permanent
+/brand-guidelines.html  /brand-guidelines  301
+
 # Splat rules last (Cloudflare matches static rules faster)
 /work/figma-design-system/*  /  302
 /work/ai-prototyping-claude/*  /  302

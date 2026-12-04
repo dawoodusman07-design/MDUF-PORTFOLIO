@@ -1,480 +1,382 @@
-    <!-- Page loader: shown once per session, only if the page takes >300 ms; created by JS so it never blocks content without JS -->
-    <style>
-      .mduf-loader{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;background:#FBF9F1;opacity:1;transition:opacity .35s ease;pointer-events:none}
-      .mduf-loader.is-done{opacity:0}
-      .mduf-loader svg{width:min(56vw,240px);height:auto;overflow:visible}
-      .mduf-loader text{font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:800;font-size:64px;letter-spacing:2px;fill:transparent;stroke:#F7941D;stroke-width:1.5;stroke-dasharray:400;stroke-dashoffset:400;animation:mduf-draw .7s ease-out forwards,mduf-fill .3s ease-out .5s forwards}
-      .mduf-loader line{stroke:#F7941D;stroke-width:4;stroke-linecap:round;stroke-dasharray:80;stroke-dashoffset:80;animation:mduf-draw .5s ease-out .25s forwards}
-      .mduf-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-      @keyframes mduf-draw{to{stroke-dashoffset:0}}
-      @keyframes mduf-fill{to{fill:#161513}}
-    </style>
-    <script>
-      (function(){try{
-        var d=document,w=window,K="mduf-loader-seen",el=null,finished=false;
-        if(w.matchMedia&&w.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
-        try{if(w.sessionStorage.getItem(K))return}catch(e){}
-        var now=(w.performance&&performance.now)?performance.now():0;
-        function target(){return d.querySelector("main")||d.getElementById("root")}
-        function show(){
-          if(finished||el||!d.body||d.readyState==="complete")return;
-          el=d.createElement("div");el.className="mduf-loader";
-          el.setAttribute("role","status");el.setAttribute("aria-live","polite");
-          el.innerHTML='<span class="mduf-sr">Loading</span><svg viewBox="0 0 260 110" aria-hidden="true" focusable="false"><text x="130" y="70" text-anchor="middle">MDUF</text><line x1="105" y1="92" x2="155" y2="92"/></svg>';
-          d.body.appendChild(el);
-          var t=target();if(t)t.setAttribute("aria-busy","true");
-          try{w.sessionStorage.setItem(K,"1")}catch(e){}
-        }
-        function hide(){
-          if(finished)return;finished=true;
-          var t=target();if(t)t.removeAttribute("aria-busy");
-          if(!el)return;var e=el;e.classList.add("is-done");
-          setTimeout(function(){if(e.parentNode)e.parentNode.removeChild(e)},400);
-        }
-        setTimeout(show,Math.max(0,300-now));
-        setTimeout(hide,Math.max(0,1200-now));
-        w.addEventListener("load",hide);
-      }catch(e){}})();
-    </script>
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
     <link rel="icon" href="/favicon-16.png" sizes="16x16" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-  </head><body>
-<title>Neeo Wallet Case Study — Muhammad Dawood, UX/UI Designer</title>
-<meta name="description" content="Neeo Wallet Case Study: End-to-end UX/UI for multi-chain wallet, token transfers, and decentralized exchange by Muhammad Dawood Usman Farooq.">
-<link rel="canonical" href="https://mdawoodportfolio.netlify.app/case-study/neeo-wallet/">
-<meta property="og:type" content="article">
-<meta property="og:title" content="Neeo Wallet Case Study — Muhammad Dawood, UX/UI Designer">
-<meta property="og:description" content="End-to-end UX/UI for multi-chain crypto wallet, token transfers, and decentralized exchange.">
-<meta property="og:url" content="https://mdawoodportfolio.netlify.app/case-study/neeo-wallet/">
-<meta property="og:image" content="https://mdawoodportfolio.netlify.app/images/og-image.png">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Neeo Wallet Case Study — Muhammad Dawood, UX/UI Designer">
-<meta name="twitter:description" content="End-to-end UX/UI for multi-chain crypto wallet, token transfers, and decentralized exchange.">
-<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta name="twitter:image" content="https://mdawoodportfolio.netlify.app/images/og-image.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap">
-<style>
-/* Layout: one long centered scroll. A giant faded numeral sits behind each bold teal heading, concentric arcs frame the hero and the close, dark phone screens carry the product, outlined cards hold the written parts. */
-:root {
-  --bg: #FBF9F1;
-  --surface: #F6F3EB;
-  --fg: #161513;
-  --muted: #6B655F;
-  --line: #E5DFC9;
-  --accent: #F7941D;
-  --accent-ink: #161513;
-  --on-accent: #FFFFFF;
-  --num: #EDE8DC;
-  --arc: #F7941D;
-  --warn: #B3372B;
-  --on-warn: #FFFFFF;
-  --node: #5F6F6B;
-  --on-node: #FFFFFF;
-  --bezel: #161513;
-  --shadow: 0 1px 2px rgba(20, 32, 29, .08), 0 10px 28px rgba(20, 32, 29, .08);
-  --f-body: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --f-mono: "Space Mono", ui-monospace, Menlo, monospace;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #0D1413; --surface: #141D1B; --fg: #E6EEEB; --muted: #A2B2AD; --line: #26332F;
-    --accent: #3CCDB0; --accent-ink: #62DAC3; --on-accent: #04211B; --num: #17302B; --arc: #3CCDB0;
-    --warn: #F08A7F; --on-warn: #1A0C0A; --node: #2A3835; --on-node: #E6EEEB; --bezel: #33433F;
-    --shadow: 0 0 0 1px rgba(255, 255, 255, .04), 0 10px 28px rgba(0, 0, 0, .45);
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #0D1413; --surface: #141D1B; --fg: #E6EEEB; --muted: #A2B2AD; --line: #26332F;
-  --accent: #3CCDB0; --accent-ink: #62DAC3; --on-accent: #04211B; --num: #17302B; --arc: #3CCDB0;
-  --warn: #F08A7F; --on-warn: #1A0C0A; --node: #2A3835; --on-node: #E6EEEB; --bezel: #33433F;
-  --shadow: 0 0 0 1px rgba(255, 255, 255, .04), 0 10px 28px rgba(0, 0, 0, .45);
-  color-scheme: dark;
-}
 
-* { box-sizing: border-box; }
-body { background: var(--bg); color: var(--fg); font: 400 1rem/1.65 var(--f-body); -webkit-font-smoothing: antialiased; }
-.wrap { max-width: 1040px; margin-inline: auto; padding-inline: 16px; padding-block: 24px 72px; overflow-x: clip; }
-@media (min-width: 720px) { .wrap { padding-inline: 32px; } }
+    <title>Neeo Wallet Case Study — Muhammad Dawood, UX/UI Designer</title>
+    <meta name="description" content="Neeo Wallet Case Study: End-to-end UX/UI for multi-chain wallet, token transfers, and decentralized exchange by Muhammad Dawood Usman Farooq." />
+    <meta name="author" content="Muhammad Dawood Usman Farooq" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#060E1A" />
+    <link rel="canonical" href="https://mdawoodportfolio.netlify.app/case-study/neeo-wallet/" />
+    <link rel="preload" href="/fonts/plus-jakarta-sans-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/plus-jakarta-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
 
-h1, h2, h3, p, ul, dl, figure { margin: 0; }
-h2, h3 { text-wrap: balance; }
-p { max-width: 62ch; }
-.label { font: 700 .72rem/1.3 var(--f-mono); text-transform: uppercase; letter-spacing: .12em; color: var(--accent-ink); }
-.arcs { position: absolute; color: var(--arc); opacity: .4; pointer-events: none; width: clamp(180px, 36vw, 380px); height: auto; }
+    <!-- Open Graph -->
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Muhammad Dawood Usman Farooq" />
+    <meta property="og:title" content="Neeo Wallet Case Study — Muhammad Dawood, UX/UI Designer" />
+    <meta property="og:description" content="End-to-end UX/UI for multi-chain crypto wallet, token transfers, and decentralized exchange." />
+    <meta property="og:url" content="https://mdawoodportfolio.netlify.app/case-study/neeo-wallet/" />
+    <meta property="og:image" content="https://mdawoodportfolio.netlify.app/images/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Muhammad Dawood Usman Farooq, Product Designer (UI/UX)" />
+    <meta property="og:locale" content="en_US" />
 
-/* Phone frame */
-.phone { margin: 0; min-width: 0; }
-.phone img { display: block; width: 100%; height: auto; border: 5px solid var(--bezel); border-radius: 26px; background: #0C1110; box-shadow: var(--shadow); }
-.phone figcaption { margin-top: 10px; font: 400 .72rem/1.4 var(--f-mono); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); text-align: center; }
-@media (prefers-reduced-motion: no-preference) {
-  .phone img { transition: transform .25s ease; }
-  .phone:hover img { transform: translateY(-4px); }
-}
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Neeo Wallet Case Study — Muhammad Dawood, UX/UI Designer" />
+    <meta name="twitter:description" content="End-to-end UX/UI for multi-chain crypto wallet, token transfers, and decentralized exchange." />
+    <meta name="twitter:image" content="https://mdawoodportfolio.netlify.app/images/og-image.png" />
 
-/* Hero */
-.hero { position: relative; overflow: clip; display: grid; justify-items: center; gap: 20px; padding-block: 40px 56px; text-align: center; }
-.hero .arcs { top: -40px; right: -70px; }
-.mark { position: relative; font: 800 clamp(3rem, 13.5vw, 8.5rem)/1 var(--f-body); letter-spacing: -.035em; color: var(--accent); }
-.pill-label { position: relative; padding: 8px 22px; border-radius: 999px; background: var(--num); color: var(--accent-ink); font: 700 1.05rem/1.2 var(--f-body); }
-.hero-grid { position: relative; width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 32px; align-items: center; margin-top: 12px; }
-.hero-phone { width: min(280px, 64vw); }
-.tag { font: 500 1.05rem/1.55 var(--f-body); color: var(--fg); max-width: 28ch; }
-.tag em { font-style: normal; color: var(--accent-ink); font-weight: 700; }
-.tag-l { justify-self: end; text-align: right; }
-.tag-r { justify-self: start; text-align: left; }
-@media (max-width: 760px) {
-  .hero-grid { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 20px; }
-  .hero-phone { order: -1; }
-  .tag-l, .tag-r { justify-self: center; text-align: center; }
-}
-.chips { position: relative; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; padding: 0; list-style: none; }
-.chips li { padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; font: 600 .82rem/1.3 var(--f-body); color: var(--muted); background: var(--surface); }
+    <!-- Structured data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Muhammad Dawood Usman Farooq",
+      "alternateName": "Dawood",
+      "jobTitle": "Product Designer (UI/UX)",
+      "description": "Product designer (UI/UX) in Lahore, Pakistan, with 7+ years designing web and mobile journeys, design systems and conversion improvements for fintech and insurance. Working remotely with teams worldwide.",
+      "url": "https://mdawoodportfolio.netlify.app/",
+      "image": "https://mdawoodportfolio.netlify.app/images/og-image.png",
+      "email": "mailto:dawoodusman07@gmail.com",
+      "sameAs": [
+        "https://www.linkedin.com/in/muhammad-dawood-usman-farooq",
+        "https://www.behance.net/dawoodusman"
+      ],
+      "knowsAbout": [
+        "Product design",
+        "UX design",
+        "UI design",
+        "Fintech UX",
+        "Insurance UX",
+        "Design systems",
+        "Figma",
+        "Working HTML prototypes",
+        "AI-assisted design workflows",
+        "Conversion rate optimisation",
+        "Mobile app UX",
+        "Lottie animation"
+      ],
+      "address": { "@type": "PostalAddress", "addressLocality": "Lahore", "addressCountry": "PK" }
+    }
+    </script>
 
-/* Sections */
-section { position: relative; margin-top: 96px; }
-.sec-head { display: grid; place-items: center; margin-bottom: 48px; text-align: center; }
-.sec-head > * { grid-area: 1 / 1; min-width: 0; }
-.num { font: 800 clamp(6rem, 22vw, 10.5rem)/1 var(--f-body); letter-spacing: -.05em; color: var(--num); user-select: none; }
-.sec-head h2 { margin-inline-start: clamp(3rem, 16vw, 9rem); max-width: 100%; font: 800 clamp(1.7rem, 5.2vw, 2.9rem)/1.1 var(--f-body); letter-spacing: -.015em; color: var(--accent-ink); }
+    <link rel="stylesheet" href="/css/site.css" />
+    <link rel="stylesheet" href="/css/home.css" />
+    <link rel="stylesheet" href="/css/pages.css" />
+    <link rel="stylesheet" href="/css/case-study.css" />
+    <script>document.documentElement.classList.add("js")</script>
+    <script src="/js/site.js" defer></script>
+    <script src="/js/home.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
 
-.two { display: grid; gap: 40px; align-items: center; }
-@media (min-width: 860px) { .two { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 64px; } .two.flip > :first-child { order: 2; } }
-.copy { display: grid; gap: 18px; align-content: start; min-width: 0; }
-.copy p { color: var(--muted); font-size: 1.05rem; }
-.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px 24px; margin-top: 8px; padding-top: 20px; border-top: 1px solid var(--line); }
-.facts div { display: grid; gap: 4px; min-width: 0; }
-.facts dt { font: 700 .7rem/1.3 var(--f-mono); text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
-.facts dd { margin: 0; font-weight: 600; }
+    <header class="site-header" id="site-header">
+      <div class="container header-inner">
+        <a class="brand-link" href="/">
+          <svg class="brand-monogram" viewBox="0 0 256 256" width="36" height="36" aria-hidden="true" focusable="false">
+            <rect width="256" height="256" rx="52" fill="#0C0E1A" stroke="rgba(255,255,255,.22)" stroke-width="6" />
+            <g transform="translate(28,10)">
+              <rect x="34" y="20" width="132" height="196" rx="1.5" fill="none" stroke="#fff" stroke-width="4" />
+              <text x="100" y="103" text-anchor="middle" fill="#fff" font-family="Georgia, serif" font-size="58" font-weight="700">D</text>
+              <line x1="56" y1="120" x2="92" y2="120" stroke="#fff" stroke-width="3" />
+              <line x1="108" y1="120" x2="144" y2="120" stroke="#fff" stroke-width="3" />
+              <polygon points="100,113 107,120 100,127 93,120" fill="#C8A24C" />
+              <text x="76" y="190" text-anchor="middle" fill="#fff" font-family="Georgia, serif" font-size="40" font-weight="700">U</text>
+              <text x="124" y="190" text-anchor="middle" fill="#fff" font-family="Georgia, serif" font-size="40" font-weight="700">F</text>
+            </g>
+          </svg>
+          <span>Dawood<span class="brand-dot">.</span><span class="sr-only"> Home</span></span>
+        </a>
 
-.tilt { display: flex; justify-content: center; align-items: center; padding-block: 24px; min-height: 340px; }
-.tilt .phone { width: min(46%, 220px); }
-.tilt .phone:nth-child(1) { transform: rotate(-9deg) translateX(14%); position: relative; z-index: 1; }
-.tilt .phone:nth-child(2) { transform: rotate(7deg) translateX(-14%); }
-.tilt .phone img { transition: none; }
+        <nav class="site-nav" aria-label="Primary">
+          <ul class="nav-links">
+            <li><a href="/#services">Capabilities</a></li>
+            <li><a href="/work/">Work</a></li>
+            <li><a href="/process/">Process</a></li>
+            <li><a href="/#about">About</a></li>
+            <li><a href="/#contact">Contact</a></li>
+          </ul>
+        </nav>
 
-/* Scope boxes */
-.boxes { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; }
-.box { padding: 28px 24px; border: 1.5px solid color-mix(in srgb, var(--accent) 55%, transparent); border-radius: 24px; display: grid; gap: 14px; align-content: start; min-width: 0; background: var(--bg); }
-.box h3 { font: 800 1.5rem/1.2 var(--f-body); color: var(--accent-ink); text-align: center; }
-.box ul { list-style: none; padding: 0; display: grid; gap: 8px; }
-.box li { position: relative; padding-left: 18px; color: var(--accent-ink); font-weight: 600; font-size: .95rem; }
-.box li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
-
-/* Statement cards */
-.statements { display: grid; gap: 44px; }
-.statement { position: relative; padding: 38px 28px 26px; background: var(--surface); border: 1px solid var(--line); border-radius: 24px; box-shadow: var(--shadow); display: grid; gap: 14px; }
-.statement p { color: var(--fg); text-align: left; }
-.tab { position: absolute; top: 0; left: 50%; transform: translate(-50%, -50%); padding: 8px 24px; border-radius: 999px; font: 700 1.05rem/1.2 var(--f-body); white-space: nowrap; }
-.tab.warn { background: var(--warn); color: var(--on-warn); }
-.tab.ok { background: var(--accent-ink); color: var(--on-accent); }
-.pair { display: flex; justify-content: center; gap: 20px; }
-.pair .phone { flex: 1 1 0; max-width: 210px; }
-
-/* Flow */
-.legend { justify-self: end; padding: 16px 22px; border: 1.5px solid color-mix(in srgb, var(--accent) 45%, transparent); border-radius: 18px; display: grid; gap: 8px; list-style: none; margin: 0; }
-.legend li { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: .9rem; }
-.legend i { width: 12px; height: 12px; border-radius: 50%; display: block; flex: none; }
-.flow { display: grid; gap: 28px; }
-.spine { display: grid; justify-items: center; gap: 2px; }
-.row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
-.node { padding: 10px 18px; border-radius: 12px; background: var(--node); color: var(--on-node); font: 500 .9rem/1.35 var(--f-body); text-align: center; max-width: 100%; }
-.node.start { background: var(--accent-ink); color: var(--on-accent); font-weight: 700; }
-.node.decision { background: var(--warn); color: var(--on-warn); font-weight: 700; }
-.arrow { color: var(--muted); font-size: 1.15rem; line-height: 1.3; }
-.lanes { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 28px; align-items: start; padding-top: 28px; border-top: 1px dashed var(--line); }
-.lane { display: grid; justify-items: center; gap: 2px; min-width: 0; }
-.lane .label { margin-bottom: 10px; }
-.note { margin-top: 24px; color: var(--muted); font-size: .9rem; text-align: center; max-width: none; }
-
-.path-title { margin-top: 40px; display: grid; gap: 6px; padding-top: 28px; border-top: 1px dashed var(--line); }
-.path-title p { color: var(--muted); }
-.path { list-style: none; margin: 0; padding: 0 0 14px; display: flex; gap: 16px; overflow-x: auto; }
-.path:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
-.step { flex: 1 0 128px; min-width: 0; display: grid; gap: 8px; align-content: start; }
-.step img { display: block; width: 100%; height: auto; border-radius: 16px; border: 4px solid var(--bezel); background: #0C1110; }
-.step p { font-size: .9rem; line-height: 1.4; color: var(--muted); max-width: none; }
-
-/* Style guide */
-.swatches { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 32px 20px; }
-.swatch { display: grid; justify-items: center; gap: 10px; text-align: center; min-width: 0; }
-.ring { width: 96px; aspect-ratio: 1; border-radius: 50%; border: 24px solid var(--c); background: var(--bg); box-shadow: var(--shadow); }
-.swatch h3 { font: 700 1rem/1.25 var(--f-body); }
-.swatch p { font-size: .88rem; color: var(--muted); }
-.swatch.canvas .ring { border-color: #0F1A19; outline: 1px solid var(--line); outline-offset: -1px; }
-.rules { margin-top: 48px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; }
-.rules article { padding: 22px; border: 1.5px solid color-mix(in srgb, var(--accent) 45%, transparent); border-radius: 20px; display: grid; gap: 8px; align-content: start; min-width: 0; }
-.rules h3 { font: 800 1.1rem/1.3 var(--f-body); color: var(--accent-ink); }
-.rules p { color: var(--muted); font-size: .95rem; }
-
-/* Final screens */
-.group { display: grid; gap: 28px; padding-block: 48px; border-top: 1px solid var(--line); }
-.group:first-of-type { border-top: 0; padding-top: 0; }
-.group h3 { font: 800 clamp(1.4rem, 3.2vw, 1.9rem)/1.2 var(--f-body); }
-.group .intro { color: var(--muted); font-size: 1.05rem; }
-.points { list-style: none; padding: 0; display: grid; gap: 10px; max-width: 62ch; }
-.points li { position: relative; padding-left: 20px; color: var(--muted); }
-.points li::before { content: ""; position: absolute; left: 0; top: .8em; width: 10px; height: 2px; background: var(--accent); }
-.points strong { color: var(--fg); font-weight: 700; }
-.shelf { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 24px 20px; }
-.shelf .phone { flex: 1 1 140px; max-width: 230px; }
-
-/* Refine */
-.refine { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; }
-.refine article { padding: 26px; background: var(--surface); border: 1px solid var(--line); border-radius: 20px; display: grid; gap: 10px; align-content: start; min-width: 0; }
-.refine h3 { font: 800 1.15rem/1.3 var(--f-body); }
-.refine p { color: var(--muted); font-size: .97rem; }
-
-/* Thanks */
-.thanks-block { position: relative; overflow: clip; display: grid; gap: 32px; padding: 48px 28px 0; border-radius: 32px; background: var(--accent-ink); color: var(--on-accent); }
-@media (min-width: 820px) { .thanks-block { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); padding: 64px 56px 0; gap: 48px; align-items: end; } }
-.thanks-block .arcs { top: -60px; right: -60px; color: var(--on-accent); opacity: .22; }
-.thanks-copy { position: relative; display: grid; gap: 18px; align-content: start; padding-bottom: 48px; min-width: 0; }
-.thanks-copy h2 { font: 800 clamp(2.2rem, 6vw, 3.6rem)/1.05 var(--f-body); letter-spacing: -.02em; }
-.thanks-copy p { opacity: .92; }
-.thanks-meta { display: grid; gap: 14px; margin-top: 12px; }
-.thanks-meta div { display: grid; gap: 2px; min-width: 0; }
-.thanks-meta dt { font: 700 .7rem/1.3 var(--f-mono); text-transform: uppercase; letter-spacing: .12em; opacity: .8; }
-.thanks-meta dd { margin: 0; font-weight: 700; overflow-wrap: anywhere; user-select: all; }
-.thanks-phone { justify-self: center; width: min(260px, 70%); margin-bottom: -56px; position: relative; }
-.thanks-phone img { border-color: #0C1110; }
-.thanks-phone:hover img { transform: none; }
-
-/* Sticky back bar */
-.back-bar { position: sticky; top: 16px; z-index: 50; display: flex; justify-content: flex-start; margin-bottom: 16px; }
-.back-btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px; border-radius: 999px; background: var(--surface); color: var(--fg); border: 1px solid var(--line); font: 700 .84rem/1 var(--f-body); text-decoration: none; box-shadow: var(--shadow); transition: all .2s ease; }
-.back-btn:hover { background: var(--accent-ink); color: var(--on-accent); border-color: var(--accent-ink); transform: translateX(-3px); }
-</style>
-
-<main class="wrap">
-  <div class="back-bar">
-    <a href="/" class="back-btn" title="Back to Muhammad Dawood portfolio">← Back to Portfolio</a>
-  </div>
-
-  <header class="hero">
-    <svg class="arcs" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1"><circle cx="100" cy="100" r="40"/><circle cx="100" cy="100" r="60"/><circle cx="100" cy="100" r="80"/><circle cx="100" cy="100" r="100"/></g></svg>
-    <h1 class="mark">Neeo Wallet</h1>
-    <p class="pill-label">UI/UX Case Study</p>
-    <div class="hero-grid">
-      <p class="tag tag-l">More than a place to <em>store</em> crypto: one app to <em>hold</em> and <em>trade</em>.</p>
-      <figure class="phone hero-phone"><picture><source type="image/avif" srcset="/images/optimized/case-study-neeo-wallet-img-wallets-320.avif 320w, /images/optimized/case-study-neeo-wallet-img-wallets-640.avif 640w, /images/optimized/case-study-neeo-wallet-img-wallets-675.avif 675w" sizes="(max-width: 640px) 80vw, 320px"><source type="image/webp" srcset="/images/optimized/case-study-neeo-wallet-img-wallets-320.webp 320w, /images/optimized/case-study-neeo-wallet-img-wallets-640.webp 640w, /images/optimized/case-study-neeo-wallet-img-wallets-675.webp 675w" sizes="(max-width: 640px) 80vw, 320px"><img src="/images/optimized/case-study-neeo-wallet-img-wallets.jpg" width="675" height="1462" alt="Neeo Wallet wallets screen with stacked, color-coded wallet cards" loading="eager" decoding="async" fetchpriority="high"></picture></figure>
-      <p class="tag tag-r">Several <em>wallets</em>, each with its own balances, and an <em>exchange</em> built into the same mobile app.</p>
-    </div>
-    <ul class="chips" aria-label="Project details"><li>Mobile app</li><li>iOS and Android</li><li>Designed in Figma</li></ul>
-
-    <!-- Impact box -->
-    <div style="margin-top: 28px; padding: 18px 24px; background: rgba(14, 143, 122, 0.08); border: 1.5px solid var(--accent); border-radius: 16px; text-align: center;">
-      <div style="font-family: var(--f-mono); font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent-ink); margin-bottom: 4px;">Impact &amp; Scope</div>
-      <p style="margin: 0; font-size: 1.05rem; font-weight: 600; color: var(--fg);">iOS &amp; Android · 7 core screens · Wallet + exchange in one app</p>
-    </div>
-  </header>
-
-  <section>
-    <div class="sec-head"><span class="num" aria-hidden="true">01</span><h2>Project overview</h2></div>
-    <div class="two">
-      <div class="copy">
-        <span class="label">Description</span>
-        <p>Neeo Wallet is a mobile crypto wallet with an exchange inside it. People can keep several wallets, add tokens, and trade pairs such as ETH/NEEO without leaving the app.</p>
-        <p>This case study covers seven screens: the welcome screen, the wallets overview, token search, the exchange pair list, a pair chart, the buy and create-request view, and BEEC, the project's upcoming coin.</p>
-        <dl class="facts">
-          <div><dt>Product</dt><dd>Neeo Wallet</dd></div>
-          <div><dt>Platform</dt><dd>iOS and Android</dd></div>
-          <div><dt>Discipline</dt><dd>UX and UI design</dd></div>
-          <div><dt>Tool</dt><dd>Figma</dd></div>
-        </dl>
-      </div>
-      <div class="tilt" aria-hidden="false">
-        <figure class="phone"><picture><source type="image/avif" srcset="/images/optimized/case-study-neeo-wallet-img-start-320.avif 320w, /images/optimized/case-study-neeo-wallet-img-start-640.avif 640w, /images/optimized/case-study-neeo-wallet-img-start-675.avif 675w" sizes="(max-width: 640px) 80vw, 320px"><source type="image/webp" srcset="/images/optimized/case-study-neeo-wallet-img-start-320.webp 320w, /images/optimized/case-study-neeo-wallet-img-start-640.webp 640w, /images/optimized/case-study-neeo-wallet-img-start-675.webp 675w" sizes="(max-width: 640px) 80vw, 320px"><img src="/images/optimized/case-study-neeo-wallet-img-start.jpg" width="675" height="1462" alt="Welcome screen with Next and I have a wallet already buttons" loading="lazy" decoding="async"></picture></figure>
-        <figure class="phone"><picture><source type="image/avif" srcset="/images/optimized/case-study-neeo-wallet-img-wallets-320.avif 320w, /images/optimized/case-study-neeo-wallet-img-wallets-640.avif 640w, /images/optimized/case-study-neeo-wallet-img-wallets-675.avif 675w" sizes="(max-width: 640px) 80vw, 320px"><source type="image/webp" srcset="/images/optimized/case-study-neeo-wallet-img-wallets-320.webp 320w, /images/optimized/case-study-neeo-wallet-img-wallets-640.webp 640w, /images/optimized/case-study-neeo-wallet-img-wallets-675.webp 675w" sizes="(max-width: 640px) 80vw, 320px"><img src="/images/optimized/case-study-neeo-wallet-img-wallets.jpg" width="675" height="1462" alt="Wallets overview" loading="lazy" decoding="async"></picture></figure>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="sec-head"><span class="num" aria-hidden="true">02</span><h2>Scope</h2></div>
-    <div class="boxes">
-      <article class="box"><h3>Account</h3><ul><li>Welcome and entry</li><li>Wallets overview</li><li>Add a new token</li></ul></article>
-      <article class="box"><h3>Exchange</h3><ul><li>Pair list with filters</li><li>Pair chart and order lists</li><li>Buy and create a request</li></ul></article>
-      <article class="box"><h3>BEEC</h3><ul><li>Project introduction</li><li>Coming soon state</li><li>Fourth tab in the bottom bar</li></ul></article>
-    </div>
-  </section>
-
-  <section>
-    <div class="sec-head"><span class="num" aria-hidden="true">03</span><h2>Design challenge</h2></div>
-    <div class="two flip">
-      <div class="statements">
-        <article class="statement">
-          <span class="tab warn">Challenge</span>
-          <p>A wallet is for looking after money: check balances, send, receive. An exchange is for comparing prices and placing orders. Putting both in one phone app risks a screen that reads like a spreadsheet, where a person cannot tell where their money is.</p>
-        </article>
-        <article class="statement">
-          <span class="tab ok">Response</span>
-          <p>Keep the wallet side calm and card-based. Keep the exchange side dense but ordered: find a pair, read the market, place a request. Use one color language for assets and for buy and sell on every screen.</p>
-        </article>
-      </div>
-      <div class="pair">
-        <figure class="phone"><picture><source type="image/avif" srcset="/images/optimized/case-study-neeo-wallet-img-exchange-list-320.avif 320w, /images/optimized/case-study-neeo-wallet-img-exchange-list-640.avif 640w, /images/optimized/case-study-neeo-wallet-img-exchange-list-675.avif 675w" sizes="(max-width: 640px) 80vw, 320px"><source type="image/webp" srcset="/images/optimized/case-study-neeo-wallet-img-exchange-list-320.webp 320w, /images/optimized/case-study-neeo-wallet-img-exchange-list-640.webp 640w, /images/optimized/case-study-neeo-wallet-img-exchange-list-675.webp 675w" sizes="(max-width: 640px) 80vw, 320px"><img src="/images/optimized/case-study-neeo-wallet-img-exchange-list.jpg" width="675" height="1462" alt="Exchange platform with filters and a list of pairs" loading="lazy" decoding="async"></picture></figure>
-        <figure class="phone"><picture><source type="image/avif" srcset="/images/optimized/case-study-neeo-wallet-img-pair-chart-320.avif 320w, /images/optimized/case-study-neeo-wallet-img-pair-chart-640.avif 640w, /images/optimized/case-study-neeo-wallet-img-pair-chart-675.avif 675w" sizes="(max-width: 640px) 80vw, 320px"><source type="image/webp" srcset="/images/optimized/case-study-neeo-wallet-img-pair-chart-320.webp 320w, /images/optimized/case-study-neeo-wallet-img-pair-chart-640.webp 640w, /images/optimized/case-study-neeo-wallet-img-pair-chart-675.webp 675w" sizes="(max-width: 640px) 80vw, 320px"><img src="/images/optimized/case-study-neeo-wallet-img-pair-chart.jpg" width="675" height="1462" alt="ETH to NEEO pair with a price chart and order lists" loading="lazy" decoding="async"></picture></figure>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="sec-head"><span class="num" aria-hidden="true">04</span><h2>User flow</h2></div>
-    <div class="flow">
-      <ul class="legend" aria-label="Flow legend">
-        <li><i style="background: var(--accent-ink)"></i>Starting point</li>
-        <li><i style="background: var(--warn)"></i>Decision point</li>
-        <li><i style="background: var(--node)"></i>User flow path</li>
-      </ul>
-      <div class="spine">
-        <span class="node start">Open the app</span><span class="arrow" aria-hidden="true">↓</span>
-        <span class="node">Welcome screen</span><span class="arrow" aria-hidden="true">↓</span>
-        <span class="node decision">New or returning?</span><span class="arrow" aria-hidden="true">↓</span>
-        <div class="row"><span class="node">Next</span><span class="node">I have a wallet already</span></div><span class="arrow" aria-hidden="true">↓</span>
-        <span class="node">Wallets overview</span><span class="arrow" aria-hidden="true">↓</span>
-      </div>
-      <div class="lanes">
-        <div class="lane"><span class="label">Tokens</span>
-          <span class="node">Add new token</span><span class="arrow" aria-hidden="true">↓</span>
-          <span class="node">Search the token list</span><span class="arrow" aria-hidden="true">↓</span>
-          <span class="node">Add Ethereum, ERC20, Waves or Bitcoin</span>
-        </div>
-        <div class="lane"><span class="label">Exchange</span>
-          <span class="node">Exchange platform</span><span class="arrow" aria-hidden="true">↓</span>
-          <span class="node">Filter pairs, favorite a pair</span><span class="arrow" aria-hidden="true">↓</span>
-          <span class="node">Pair chart with order lists</span><span class="arrow" aria-hidden="true">↓</span>
-          <span class="node">Buy tab or Create New</span><span class="arrow" aria-hidden="true">↓</span>
-          <span class="node decision">Set amounts, place request</span>
-        </div>
-        <div class="lane"><span class="label">BEEC</span>
-          <span class="node">BEEC tab</span><span class="arrow" aria-hidden="true">↓</span>
-          <span class="node">Read about the coin</span><span class="arrow" aria-hidden="true">↓</span>
-          <span class="node">Coming soon</span>
+        <div class="header-actions">
+          <a class="btn btn-ghost btn-sm" href="https://wa.me/923218876265" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 1a7 7 0 0 0-6.06 10.5L1 15l3.6-.93A7 7 0 1 0 8 1Zm0 12.7a5.7 5.7 0 0 1-2.9-.8l-.2-.12-2.13.55.57-2.07-.14-.21A5.7 5.7 0 1 1 8 13.7Zm3.13-4.27c-.17-.09-1.02-.5-1.18-.56-.16-.06-.27-.09-.39.09-.11.17-.44.56-.54.67-.1.11-.2.13-.37.04a4.66 4.66 0 0 1-2.33-2.04c-.18-.3.18-.28.5-.93.06-.11.03-.21-.01-.3l-.53-1.28c-.14-.34-.28-.29-.39-.3h-.33a.64.64 0 0 0-.46.21 1.94 1.94 0 0 0-.6 1.44 3.36 3.36 0 0 0 .71 1.79 7.7 7.7 0 0 0 2.95 2.6c1.1.47 1.53.51 2.08.43.34-.05 1.02-.42 1.17-.82.14-.4.14-.75.1-.82-.05-.08-.16-.12-.34-.21Z"/></svg>
+            <span class="label">WhatsApp</span>
+          </a>
+          <button class="btn btn-ghost btn-sm motion-toggle" id="motion-toggle" type="button" aria-pressed="false">
+            <svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 3h3v10H4zM9 3h3v10H9z"/></svg>
+            <svg class="i-play" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 2.5v11l9-5.5z"/></svg>
+            <span class="label">Pause all motion</span>
+          </button>
         </div>
       </div>
-      <p class="note">Built from the screens in this study. Steps between them, such as the rest of onboarding, are not shown.</p>
-      <div class="path-title"><span class="label">The main path</span><p>From first launch to the BEEC teaser, in seven screens.</p></div>
-      <ol class="path" tabindex="0" aria-label="Main path through the app, seven screens">
-        <li class="step"><picture><source type="image/avif" srcset="/images/optimized/case-study-neeo-wallet-img-start-320.avif 320w, /images/optimized/case-study-neeo-wallet-img-start-640.avif 640w, /images/optimized/case-study-neeo-wallet-img-start-675.avif 675w" sizes="(max-width: 640px) 80vw, 320px"><source type="image/webp" srcset="/images/optimized/case-study-neeo-wallet-img-start-320.webp 320w, /images/optimized/case-study-neeo-wallet-img-start-640.webp 640w, /images/optimized/case-study-neeo-wallet-img-start-675.webp 675w" sizes="(max-width: 640px) 80vw, 320px"><img src="/images/optimized/case-study-neeo-wallet-img-start.jpg" width="675" height="1462" alt="Welcome screen" loading="lazy" decoding="async"></picture><span class="label">1 · Start</span><p>Choose a new or existing wallet</p></li>
-        <li class="step"><picture><source type="image/avif" srcset="/images/optimized/case-study-neeo-wallet-img-wallets-320.avif 320w, /images/optimized/case-study-neeo-wallet-img-wallets-640.avif 640w, /images/optimized/case-study-neeo-wallet-img-wallets-675.avif 675w" sizes="(max-width: 640px) 80vw, 320px"><source type="image/webp" srcset="/images/optimized/case-study-neeo-wallet-img-wallets-320.webp 320w, /images/optimized/case-study-neeo-wallet-img-wallets-640.webp 640w, /images/optimized/case-study-neeo-wallet-img-wallets-675.webp 675w" sizes="(max-width: 640px) 80vw, 320px"><img src="/images/optimized/case-study-neeo-wallet-img-wallets.jpg" width="675" height="1462" alt="Wallets screen" loading="lazy" decoding="async"></picture><span class="label">2 · Wallets</span><p>See every wallet and its balances</p></li>
-        <li class="step"><picture><source type="image/avif" srcset="/images/optimized/case-study-neeo-wallet-img-add-token-320.avif 320w, /images/optimized/case-study-neeo-wallet-img-add-token-640.avif 640w, /images/optimized/case-study-neeo-wallet-img-add-token-675.avif 675w" sizes="(max-width: 640px) 80vw, 320px"><source type="image/webp" srcset="/images/optimized/case-study-neeo-wallet-img-add-token-320.webp 320w, /images/optimized/case-study-neeo-wallet-img-add-token-640.webp 640w, /images/optimized/case-study-neeo-wallet-img-add-token-675.webp 675w" sizes="(max-width: 640px) 80vw, 320px"><img src="/images/optimized/case-study-neeo-wallet-img-add-token.jpg" width="675" height="1462" alt="Add new token screen" loading="lazy" decoding="async"></picture><span class="label">3 · Add token</span><p>Search for an asset and add it</p></li>
-        <li class="step"><picture><source type="image/avif" srcset="/images/optimized/case-study-neeo-wallet-img-exchange-list-320.avif 320w, /images/optimized/case-study-neeo-wallet-img-exchange-list-640.avif 640w, /images/optimized/case-study-neeo-wallet-img-exchange-list-675.avif 675w" sizes="(max-width: 640px) 80vw, 320px"><source type="image/webp" srcset="/images/optimized/case-study-neeo-wallet-img-exchange-list-320.webp 320w, /images/optimized/case-study-neeo-wallet-img-exchange-list-640.webp 640w, /images/optimized/case-study-neeo-wallet-img-exchange-list-675.webp 675w" sizes="(max-width: 640px) 80vw, 320px"><img src="/images/optimized/case-study-neeo-wallet-img-exchange-list.jpg" width="675" height="1462" alt="Exchange platform pair list" loading="lazy" decoding="async"></picture><span class="label">4 · Exchange</span><p>Filter and pick a pair to trade</p></li>
-        <li class="step"><picture><source type="image/avif" srcset="/images/optimized/case-study-neeo-wallet-img-pair-chart-320.avif 320w, /images/optimized/case-study-neeo-wallet-img-pair-chart-640.avif 640w, /images/optimized/case-study-neeo-wallet-img-pair-chart-675.avif 675w" sizes="(max-width: 640px) 80vw, 320px"><source type="image/webp" srcset="/images/optimized/case-study-neeo-wallet-img-pair-chart-320.webp 320w, /images/optimized/case-study-neeo-wallet-img-pair-chart-640.webp 640w, /images/optimized/case-study-neeo-wallet-img-pair-chart-675.webp 675w" sizes="(max-width: 640px) 80vw, 320px"><img src="/images/optimized/case-study-neeo-wallet-img-pair-chart.jpg" width="675" height="1462" alt="ETH to NEEO pair chart" loading="lazy" decoding="async"></picture><span class="label">5 · Pair</span><p>Read the price and the open orders</p></li>
-        <li class="step"><picture><source type="image/avif" srcset="/images/optimized/case-study-neeo-wallet-img-new-request-320.avif 320w, /images/optimized/case-study-neeo-wallet-img-new-request-640.avif 640w, /images/optimized/case-study-neeo-wallet-img-new-request-675.avif 675w" sizes="(max-width: 640px) 80vw, 320px"><source type="image/webp" srcset="/images/optimized/case-study-neeo-wallet-img-new-request-320.webp 320w, /images/optimized/case-study-neeo-wallet-img-new-request-640.webp 640w, /images/optimized/case-study-neeo-wallet-img-new-request-675.webp 675w" sizes="(max-width: 640px) 80vw, 320px"><img src="/images/optimized/case-study-neeo-wallet-img-new-request.jpg" width="675" height="1462" alt="ETH to NEEO buy view with Create New and sliders" loading="lazy" decoding="async"></picture><span class="label">6 · Buy</span><p>Set the range, create a request</p></li>
-        <li class="step"><picture><source type="image/avif" srcset="/images/optimized/case-study-neeo-wallet-img-beec-320.avif 320w, /images/optimized/case-study-neeo-wallet-img-beec-640.avif 640w, /images/optimized/case-study-neeo-wallet-img-beec-675.avif 675w" sizes="(max-width: 640px) 80vw, 320px"><source type="image/webp" srcset="/images/optimized/case-study-neeo-wallet-img-beec-320.webp 320w, /images/optimized/case-study-neeo-wallet-img-beec-640.webp 640w, /images/optimized/case-study-neeo-wallet-img-beec-675.webp 675w" sizes="(max-width: 640px) 80vw, 320px"><img src="/images/optimized/case-study-neeo-wallet-img-beec.jpg" width="675" height="1462" alt="BEEC screen with Coming soon" loading="lazy" decoding="async"></picture><span class="label">7 · BEEC</span><p>Learn about the upcoming coin</p></li>
-      </ol>
-    </div>
-  </section>
+      <div class="scroll-progress" aria-hidden="true"></div>
+    </header>
 
-  <section>
-    <div class="sec-head"><span class="num" aria-hidden="true">05</span><h2>Style guide</h2></div>
-    <div class="swatches">
-      <div class="swatch canvas"><div class="ring" style="--c: #0F1A19"></div><h3>Dark canvas</h3><p>Quiet ground for every screen</p></div>
-      <div class="swatch"><div class="ring" style="--c: #1FA58B"></div><h3>Brand teal</h3><p>Titles, active tabs, primary actions</p></div>
-      <div class="swatch"><div class="ring" style="--c: #6EE79A"></div><h3>Buy and price up</h3><p>Chart line and buy orders</p></div>
-      <div class="swatch"><div class="ring" style="--c: #F06B6B"></div><h3>Sell and price down</h3><p>Chart line and sell orders</p></div>
-      <div class="swatch"><div class="ring" style="--c: #6E86B8"></div><h3>Ethereum</h3><p>Wallet card and token row</p></div>
-      <div class="swatch"><div class="ring" style="--c: #B07CCB"></div><h3>ERC20</h3><p>Wallet card and token row</p></div>
-      <div class="swatch"><div class="ring" style="--c: #F0A850"></div><h3>Bitcoin</h3><p>Wallet card and token row</p></div>
-    </div>
-    <div class="rules">
-      <article><h3>Color carries state</h3><p>Green and red mark direction in order lists and on the price chart, so the same color always means the same thing.</p></article>
-      <article><h3>Color identifies assets</h3><p>Each asset keeps one color from the wallet card to the token list.</p></article>
-      <article><h3>Cards for holding, rows for trading</h3><p>Rounded cards give wallets weight. Compact rows keep long order lists easy to scan.</p></article>
-    </div>
-  </section>
-
-  <section>
-    <div class="sec-head"><span class="num" aria-hidden="true">06</span><h2>Final screens</h2></div>
-
-    <div class="group">
-      <div class="copy">
-        <span class="label">Onboarding, wallets and tokens</span>
-        <h3>One promise, then wallets you can tell apart</h3>
-        <p class="intro">The welcome screen says one thing: private keys and transactions stay safe. After that, each wallet is a card with its own color.</p>
-        <ul class="points">
-          <li><strong>New users</strong> continue with Next, a neutral button.</li>
-          <li><strong>Returning users</strong> get the filled brand-color button: "I have a wallet already".</li>
-          <li><strong>Security first.</strong> The product's promise is stated before any form appears.</li>
-          <li><strong>Cards fold detail.</strong> Each card shows name, short address and the main balances, then folds the rest into "... and 5 more".</li>
-          <li><strong>Add with context.</strong> Token search shows price and a trend arrow before anything is added.</li>
-          <li><strong>Bottom navigation</strong> keeps four destinations one tap away: Wallets, Exchange, BEEC and Settings.</li>
+    <main id="main">
+      <div class="cs">
+        <div class="cs-wrap">
+    <header class="cs-hero">
+      <svg class="cs-arcs" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1"><circle cx="100" cy="100" r="40"/><circle cx="100" cy="100" r="60"/><circle cx="100" cy="100" r="80"/><circle cx="100" cy="100" r="100"/></g></svg>
+      <h1 class="cs-mark">Neeo Wallet</h1>
+      <p class="cs-pill-label">UI/UX Case Study</p>
+      <div class="cs-hero-grid">
+        <p class="cs-tag cs-tag-l">More than a place to <em>store</em> crypto: one app to <em>hold</em> and <em>trade</em>.</p>
+        <figure class="cs-phone cs-hero-phone"><picture><source type="image/avif" srcset="/images/optimized/case-study-neeo-wallet-img-wallets-320.avif 320w, /images/optimized/case-study-neeo-wallet-img-wallets-640.avif 640w, /images/optimized/case-study-neeo-wallet-img-wallets-675.avif 675w" sizes="(max-width: 640px) 80vw, 320px"><source type="image/webp" srcset="/images/optimized/case-study-neeo-wallet-img-wallets-320.webp 320w, /images/optimized/case-study-neeo-wallet-img-wallets-640.webp 640w, /images/optimized/case-study-neeo-wallet-img-wallets-675.webp 675w" sizes="(max-width: 640px) 80vw, 320px"><img src="/images/optimized/case-study-neeo-wallet-img-wallets.jpg" width="675" height="1462" alt="Neeo Wallet wallets screen with stacked, color-coded wallet cards" loading="eager" decoding="async" fetchpriority="high"></picture></figure>
+        <p class="cs-tag cs-tag-r">Several <em>wallets</em>, each with its own balances, and an <em>exchange</em> built into the same mobile app.</p>
+      </div>
+      <ul class="cs-chips" aria-label="Project details"><li>Mobile app</li><li>iOS and Android</li><li>Designed in Figma</li></ul>
+  
+      <!-- Impact box -->
+      <div class="cs-impact">
+        <div class="cs-label">Impact &amp; Scope</div>
+        <p>iOS &amp; Android · 7 core screens · Wallet + exchange in one app</p>
+      </div>
+    </header>
+  
+    <section>
+      <div class="cs-sec-head"><span class="cs-num" aria-hidden="true">01</span><h2>Project overview</h2></div>
+      <div class="cs-two">
+        <div class="cs-copy">
+          <span class="cs-label">Description</span>
+          <p>Neeo Wallet is a mobile crypto wallet with an exchange inside it. People can keep several wallets, add tokens, and trade pairs such as ETH/NEEO without leaving the app.</p>
+          <p>This case study covers seven screens: the welcome screen, the wallets overview, token search, the exchange pair list, a pair chart, the buy and create-request view, and BEEC, the project's upcoming coin.</p>
+          <dl class="cs-facts">
+            <div><dt>Product</dt><dd>Neeo Wallet</dd></div>
+            <div><dt>Platform</dt><dd>iOS and Android</dd></div>
+            <div><dt>Discipline</dt><dd>UX and UI design</dd></div>
+            <div><dt>Tool</dt><dd>Figma</dd></div>
+          </dl>
+        </div>
+        <div class="cs-tilt" aria-hidden="false">
+          <figure class="cs-phone"><picture><source type="image/avif" srcset="/images/optimized/case-study-neeo-wallet-img-start-320.avif 320w, /images/optimized/case-study-neeo-wallet-img-start-640.avif 640w, /images/optimized/case-study-neeo-wallet-img-start-675.avif 675w" sizes="(max-width: 640px) 80vw, 320px"><source type="image/webp" srcset="/images/optimized/case-study-neeo-wallet-img-start-320.webp 320w, /images/optimized/case-study-neeo-wallet-img-start-640.webp 640w, /images/optimized/case-study-neeo-wallet-img-start-675.webp 675w" sizes="(max-width: 640px) 80vw, 320px"><img src="/images/optimized/case-study-neeo-wallet-img-start.jpg" width="675" height="1462" alt="Welcome screen with Next and I have a wallet already buttons" loading="lazy" decoding="async"></picture></figure>
+          <figure class="cs-phone"><picture><source type="image/avif" srcset="/images/optimized/case-study-neeo-wallet-img-wallets-320.avif 320w, /images/optimized/case-study-neeo-wallet-img-wallets-640.avif 640w, /images/optimized/case-study-neeo-wallet-img-wallets-675.avif 675w" sizes="(max-width: 640px) 80vw, 320px"><source type="image/webp" srcset="/images/optimized/case-study-neeo-wallet-img-wallets-320.webp 320w, /images/optimized/case-study-neeo-wallet-img-wallets-640.webp 640w, /images/optimized/case-study-neeo-wallet-img-wallets-675.webp 675w" sizes="(max-width: 640px) 80vw, 320px"><img src="/images/optimized/case-study-neeo-wallet-img-wallets.jpg" width="675" height="1462" alt="Wallets overview" loading="lazy" decoding="async"></picture></figure>
+        </div>
+      </div>
+    </section>
+  
+    <section>
+      <div class="cs-sec-head"><span class="cs-num" aria-hidden="true">02</span><h2>Scope</h2></div>
+      <div class="cs-boxes">
+        <article class="cs-box"><h3>Account</h3><ul><li>Welcome and entry</li><li>Wallets overview</li><li>Add a new token</li></ul></article>
+        <article class="cs-box"><h3>Exchange</h3><ul><li>Pair list with filters</li><li>Pair chart and order lists</li><li>Buy and create a request</li></ul></article>
+        <article class="cs-box"><h3>BEEC</h3><ul><li>Project introduction</li><li>Coming soon state</li><li>Fourth tab in the bottom bar</li></ul></article>
+      </div>
+    </section>
+  
+    <section>
+      <div class="cs-sec-head"><span class="cs-num" aria-hidden="true">03</span><h2>Design challenge</h2></div>
+      <div class="cs-two cs-flip">
+        <div class="cs-statements">
+          <article class="cs-statement">
+            <span class="cs-tab cs-warn">Challenge</span>
+            <p>A wallet is for looking after money: check balances, send, receive. An exchange is for comparing prices and placing orders. Putting both in one phone app risks a screen that reads like a spreadsheet, where a person cannot tell where their money is.</p>
+          </article>
+          <article class="cs-statement">
+            <span class="cs-tab cs-ok">Response</span>
+            <p>Keep the wallet side calm and card-based. Keep the exchange side dense but ordered: find a pair, read the market, place a request. Use one color language for assets and for buy and sell on every screen.</p>
+          </article>
+        </div>
+        <div class="cs-pair">
+          <figure class="cs-phone"><picture><source type="image/avif" srcset="/images/optimized/case-study-neeo-wallet-img-exchange-list-320.avif 320w, /images/optimized/case-study-neeo-wallet-img-exchange-list-640.avif 640w, /images/optimized/case-study-neeo-wallet-img-exchange-list-675.avif 675w" sizes="(max-width: 640px) 80vw, 320px"><source type="image/webp" srcset="/images/optimized/case-study-neeo-wallet-img-exchange-list-320.webp 320w, /images/optimized/case-study-neeo-wallet-img-exchange-list-640.webp 640w, /images/optimized/case-study-neeo-wallet-img-exchange-list-675.webp 675w" sizes="(max-width: 640px) 80vw, 320px"><img src="/images/optimized/case-study-neeo-wallet-img-exchange-list.jpg" width="675" height="1462" alt="Exchange platform with filters and a list of pairs" loading="lazy" decoding="async"></picture></figure>
+          <figure class="cs-phone"><picture><source type="image/avif" srcset="/images/optimized/case-study-neeo-wallet-img-pair-chart-320.avif 320w, /images/optimized/case-study-neeo-wallet-img-pair-chart-640.avif 640w, /images/optimized/case-study-neeo-wallet-img-pair-chart-675.avif 675w" sizes="(max-width: 640px) 80vw, 320px"><source type="image/webp" srcset="/images/optimized/case-study-neeo-wallet-img-pair-chart-320.webp 320w, /images/optimized/case-study-neeo-wallet-img-pair-chart-640.webp 640w, /images/optimized/case-study-neeo-wallet-img-pair-chart-675.webp 675w" sizes="(max-width: 640px) 80vw, 320px"><img src="/images/optimized/case-study-neeo-wallet-img-pair-chart.jpg" width="675" height="1462" alt="ETH to NEEO pair with a price chart and order lists" loading="lazy" decoding="async"></picture></figure>
+        </div>
+      </div>
+    </section>
+  
+    <section>
+      <div class="cs-sec-head"><span class="cs-num" aria-hidden="true">04</span><h2>User flow</h2></div>
+      <div class="cs-flow">
+        <ul class="cs-legend" aria-label="Flow legend">
+          <li><i style="background: var(--accent-ink)"></i>Starting point</li>
+          <li><i style="background: var(--warn)"></i>Decision point</li>
+          <li><i style="background: var(--node)"></i>User flow path</li>
         </ul>
+        <div class="cs-spine">
+          <span class="cs-node cs-start">Open the app</span><span class="cs-arrow" aria-hidden="true">↓</span>
+          <span class="cs-node">Welcome screen</span><span class="cs-arrow" aria-hidden="true">↓</span>
+          <span class="cs-node cs-decision">New or returning?</span><span class="cs-arrow" aria-hidden="true">↓</span>
+          <div class="cs-row"><span class="cs-node">Next</span><span class="cs-node">I have a wallet already</span></div><span class="cs-arrow" aria-hidden="true">↓</span>
+          <span class="cs-node">Wallets overview</span><span class="cs-arrow" aria-hidden="true">↓</span>
+        </div>
+        <div class="cs-lanes">
+          <div class="cs-lane"><span class="cs-label">Tokens</span>
+            <span class="cs-node">Add new token</span><span class="cs-arrow" aria-hidden="true">↓</span>
+            <span class="cs-node">Search the token list</span><span class="cs-arrow" aria-hidden="true">↓</span>
+            <span class="cs-node">Add Ethereum, ERC20, Waves or Bitcoin</span>
+          </div>
+          <div class="cs-lane"><span class="cs-label">Exchange</span>
+            <span class="cs-node">Exchange platform</span><span class="cs-arrow" aria-hidden="true">↓</span>
+            <span class="cs-node">Filter pairs, favorite a pair</span><span class="cs-arrow" aria-hidden="true">↓</span>
+            <span class="cs-node">Pair chart with order lists</span><span class="cs-arrow" aria-hidden="true">↓</span>
+            <span class="cs-node">Buy tab or Create New</span><span class="cs-arrow" aria-hidden="true">↓</span>
+            <span class="cs-node cs-decision">Set amounts, place request</span>
+          </div>
+          <div class="cs-lane"><span class="cs-label">BEEC</span>
+            <span class="cs-node">BEEC tab</span><span class="cs-arrow" aria-hidden="true">↓</span>
+            <span class="cs-node">Read about the coin</span><span class="cs-arrow" aria-hidden="true">↓</span>
+            <span class="cs-node">Coming soon</span>
+          </div>
+        </div>
+        <p class="cs-note">Built from the screens in this study. Steps between them, such as the rest of onboarding, are not shown.</p>
+        <div class="cs-path-title"><span class="cs-label">The main path</span><p>From first launch to the BEEC teaser, in seven screens.</p></div>
+        <ol class="cs-path" tabindex="0" aria-label="Main path through the app, seven screens">
+          <li class="cs-step"><picture><source type="image/avif" srcset="/images/optimized/case-study-neeo-wallet-img-start-320.avif 320w, /images/optimized/case-study-neeo-wallet-img-start-640.avif 640w, /images/optimized/case-study-neeo-wallet-img-start-675.avif 675w" sizes="(max-width: 640px) 80vw, 320px"><source type="image/webp" srcset="/images/optimized/case-study-neeo-wallet-img-start-320.webp 320w, /images/optimized/case-study-neeo-wallet-img-start-640.webp 640w, /images/optimized/case-study-neeo-wallet-img-start-675.webp 675w" sizes="(max-width: 640px) 80vw, 320px"><img src="/images/optimized/case-study-neeo-wallet-img-start.jpg" width="675" height="1462" alt="Welcome screen" loading="lazy" decoding="async"></picture><span class="cs-label">1 · Start</span><p>Choose a new or existing wallet</p></li>
+          <li class="cs-step"><picture><source type="image/avif" srcset="/images/optimized/case-study-neeo-wallet-img-wallets-320.avif 320w, /images/optimized/case-study-neeo-wallet-img-wallets-640.avif 640w, /images/optimized/case-study-neeo-wallet-img-wallets-675.avif 675w" sizes="(max-width: 640px) 80vw, 320px"><source type="image/webp" srcset="/images/optimized/case-study-neeo-wallet-img-wallets-320.webp 320w, /images/optimized/case-study-neeo-wallet-img-wallets-640.webp 640w, /images/optimized/case-study-neeo-wallet-img-wallets-675.webp 675w" sizes="(max-width: 640px) 80vw, 320px"><img src="/images/optimized/case-study-neeo-wallet-img-wallets.jpg" width="675" height="1462" alt="Wallets screen" loading="lazy" decoding="async"></picture><span class="cs-label">2 · Wallets</span><p>See every wallet and its balances</p></li>
+          <li class="cs-step"><picture><source type="image/avif" srcset="/images/optimized/case-study-neeo-wallet-img-add-token-320.avif 320w, /images/optimized/case-study-neeo-wallet-img-add-token-640.avif 640w, /images/optimized/case-study-neeo-wallet-img-add-token-675.avif 675w" sizes="(max-width: 640px) 80vw, 320px"><source type="image/webp" srcset="/images/optimized/case-study-neeo-wallet-img-add-token-320.webp 320w, /images/optimized/case-study-neeo-wallet-img-add-token-640.webp 640w, /images/optimized/case-study-neeo-wallet-img-add-token-675.webp 675w" sizes="(max-width: 640px) 80vw, 320px"><img src="/images/optimized/case-study-neeo-wallet-img-add-token.jpg" width="675" height="1462" alt="Add new token screen" loading="lazy" decoding="async"></picture><span class="cs-label">3 · Add token</span><p>Search for an asset and add it</p></li>
+          <li class="cs-step"><picture><source type="image/avif" srcset="/images/optimized/case-study-neeo-wallet-img-exchange-list-320.avif 320w, /images/optimized/case-study-neeo-wallet-img-exchange-list-640.avif 640w, /images/optimized/case-study-neeo-wallet-img-exchange-list-675.avif 675w" sizes="(max-width: 640px) 80vw, 320px"><source type="image/webp" srcset="/images/optimized/case-study-neeo-wallet-img-exchange-list-320.webp 320w, /images/optimized/case-study-neeo-wallet-img-exchange-list-640.webp 640w, /images/optimized/case-study-neeo-wallet-img-exchange-list-675.webp 675w" sizes="(max-width: 640px) 80vw, 320px"><img src="/images/optimized/case-study-neeo-wallet-img-exchange-list.jpg" width="675" height="1462" alt="Exchange platform pair list" loading="lazy" decoding="async"></picture><span class="cs-label">4 · Exchange</span><p>Filter and pick a pair to trade</p></li>
+          <li class="cs-step"><picture><source type="image/avif" srcset="/images/optimized/case-study-neeo-wallet-img-pair-chart-320.avif 320w, /images/optimized/case-study-neeo-wallet-img-pair-chart-640.avif 640w, /images/optimized/case-study-neeo-wallet-img-pair-chart-675.avif 675w" sizes="(max-width: 640px) 80vw, 320px"><source type="image/webp" srcset="/images/optimized/case-study-neeo-wallet-img-pair-chart-320.webp 320w, /images/optimized/case-study-neeo-wallet-img-pair-chart-640.webp 640w, /images/optimized/case-study-neeo-wallet-img-pair-chart-675.webp 675w" sizes="(max-width: 640px) 80vw, 320px"><img src="/images/optimized/case-study-neeo-wallet-img-pair-chart.jpg" width="675" height="1462" alt="ETH to NEEO pair chart" loading="lazy" decoding="async"></picture><span class="cs-label">5 · Pair</span><p>Read the price and the open orders</p></li>
+          <li class="cs-step"><picture><source type="image/avif" srcset="/images/optimized/case-study-neeo-wallet-img-new-request-320.avif 320w, /images/optimized/case-study-neeo-wallet-img-new-request-640.avif 640w, /images/optimized/case-study-neeo-wallet-img-new-request-675.avif 675w" sizes="(max-width: 640px) 80vw, 320px"><source type="image/webp" srcset="/images/optimized/case-study-neeo-wallet-img-new-request-320.webp 320w, /images/optimized/case-study-neeo-wallet-img-new-request-640.webp 640w, /images/optimized/case-study-neeo-wallet-img-new-request-675.webp 675w" sizes="(max-width: 640px) 80vw, 320px"><img src="/images/optimized/case-study-neeo-wallet-img-new-request.jpg" width="675" height="1462" alt="ETH to NEEO buy view with Create New and sliders" loading="lazy" decoding="async"></picture><span class="cs-label">6 · Buy</span><p>Set the range, create a request</p></li>
+          <li class="cs-step"><picture><source type="image/avif" srcset="/images/optimized/case-study-neeo-wallet-img-beec-320.avif 320w, /images/optimized/case-study-neeo-wallet-img-beec-640.avif 640w, /images/optimized/case-study-neeo-wallet-img-beec-675.avif 675w" sizes="(max-width: 640px) 80vw, 320px"><source type="image/webp" srcset="/images/optimized/case-study-neeo-wallet-img-beec-320.webp 320w, /images/optimized/case-study-neeo-wallet-img-beec-640.webp 640w, /images/optimized/case-study-neeo-wallet-img-beec-675.webp 675w" sizes="(max-width: 640px) 80vw, 320px"><img src="/images/optimized/case-study-neeo-wallet-img-beec.jpg" width="675" height="1462" alt="BEEC screen with Coming soon" loading="lazy" decoding="async"></picture><span class="cs-label">7 · BEEC</span><p>Learn about the upcoming coin</p></li>
+        </ol>
       </div>
-      <div class="shelf">
-        <figure class="phone"><picture><source type="image/avif" srcset="/images/optimized/case-study-neeo-wallet-img-start-320.avif 320w, /images/optimized/case-study-neeo-wallet-img-start-640.avif 640w, /images/optimized/case-study-neeo-wallet-img-start-675.avif 675w" sizes="(max-width: 640px) 80vw, 320px"><source type="image/webp" srcset="/images/optimized/case-study-neeo-wallet-img-start-320.webp 320w, /images/optimized/case-study-neeo-wallet-img-start-640.webp 640w, /images/optimized/case-study-neeo-wallet-img-start-675.webp 675w" sizes="(max-width: 640px) 80vw, 320px"><img src="/images/optimized/case-study-neeo-wallet-img-start.jpg" width="675" height="1462" alt="Welcome screen" loading="lazy" decoding="async"></picture><figcaption>Welcome</figcaption></figure>
-        <figure class="phone"><picture><source type="image/avif" srcset="/images/optimized/case-study-neeo-wallet-img-wallets-320.avif 320w, /images/optimized/case-study-neeo-wallet-img-wallets-640.avif 640w, /images/optimized/case-study-neeo-wallet-img-wallets-675.avif 675w" sizes="(max-width: 640px) 80vw, 320px"><source type="image/webp" srcset="/images/optimized/case-study-neeo-wallet-img-wallets-320.webp 320w, /images/optimized/case-study-neeo-wallet-img-wallets-640.webp 640w, /images/optimized/case-study-neeo-wallet-img-wallets-675.webp 675w" sizes="(max-width: 640px) 80vw, 320px"><img src="/images/optimized/case-study-neeo-wallet-img-wallets.jpg" width="675" height="1462" alt="Wallets overview" loading="lazy" decoding="async"></picture><figcaption>Wallets</figcaption></figure>
-        <figure class="phone"><picture><source type="image/avif" srcset="/images/optimized/case-study-neeo-wallet-img-add-token-320.avif 320w, /images/optimized/case-study-neeo-wallet-img-add-token-640.avif 640w, /images/optimized/case-study-neeo-wallet-img-add-token-675.avif 675w" sizes="(max-width: 640px) 80vw, 320px"><source type="image/webp" srcset="/images/optimized/case-study-neeo-wallet-img-add-token-320.webp 320w, /images/optimized/case-study-neeo-wallet-img-add-token-640.webp 640w, /images/optimized/case-study-neeo-wallet-img-add-token-675.webp 675w" sizes="(max-width: 640px) 80vw, 320px"><img src="/images/optimized/case-study-neeo-wallet-img-add-token.jpg" width="675" height="1462" alt="Add new token" loading="lazy" decoding="async"></picture><figcaption>Add token</figcaption></figure>
+    </section>
+  
+    <section>
+      <div class="cs-sec-head"><span class="cs-num" aria-hidden="true">05</span><h2>Style guide</h2></div>
+      <div class="cs-swatches">
+        <div class="cs-swatch cs-canvas"><div class="cs-ring" style="--c: #0F1A19"></div><h3>Dark canvas</h3><p>Quiet ground for every screen</p></div>
+        <div class="cs-swatch"><div class="cs-ring" style="--c: #1FA58B"></div><h3>Brand teal</h3><p>Titles, active tabs, primary actions</p></div>
+        <div class="cs-swatch"><div class="cs-ring" style="--c: #6EE79A"></div><h3>Buy and price up</h3><p>Chart line and buy orders</p></div>
+        <div class="cs-swatch"><div class="cs-ring" style="--c: #F06B6B"></div><h3>Sell and price down</h3><p>Chart line and sell orders</p></div>
+        <div class="cs-swatch"><div class="cs-ring" style="--c: #6E86B8"></div><h3>Ethereum</h3><p>Wallet card and token row</p></div>
+        <div class="cs-swatch"><div class="cs-ring" style="--c: #B07CCB"></div><h3>ERC20</h3><p>Wallet card and token row</p></div>
+        <div class="cs-swatch"><div class="cs-ring" style="--c: #F0A850"></div><h3>Bitcoin</h3><p>Wallet card and token row</p></div>
       </div>
-    </div>
+      <div class="cs-rules">
+        <article><h3>Color carries state</h3><p>Green and red mark direction in order lists and on the price chart, so the same color always means the same thing.</p></article>
+        <article><h3>Color identifies assets</h3><p>Each asset keeps one color from the wallet card to the token list.</p></article>
+        <article><h3>Cards for holding, rows for trading</h3><p>Rounded cards give wallets weight. Compact rows keep long order lists easy to scan.</p></article>
+      </div>
+    </section>
+  
+    <section>
+      <div class="cs-sec-head"><span class="cs-num" aria-hidden="true">06</span><h2>Final screens</h2></div>
+  
+      <div class="cs-group">
+        <div class="cs-copy">
+          <span class="cs-label">Onboarding, wallets and tokens</span>
+          <h3>One promise, then wallets you can tell apart</h3>
+          <p class="cs-intro">The welcome screen says one thing: private keys and transactions stay safe. After that, each wallet is a card with its own color.</p>
+          <ul class="cs-points">
+            <li><strong>New users</strong> continue with Next, a neutral button.</li>
+            <li><strong>Returning users</strong> get the filled brand-color button: "I have a wallet already".</li>
+            <li><strong>Security first.</strong> The product's promise is stated before any form appears.</li>
+            <li><strong>Cards fold detail.</strong> Each card shows name, short address and the main balances, then folds the rest into "... and 5 more".</li>
+            <li><strong>Add with context.</strong> Token search shows price and a trend arrow before anything is added.</li>
+            <li><strong>Bottom navigation</strong> keeps four destinations one tap away: Wallets, Exchange, BEEC and Settings.</li>
+          </ul>
+        </div>
+        <div class="cs-shelf">
+          <figure class="cs-phone"><picture><source type="image/avif" srcset="/images/optimized/case-study-neeo-wallet-img-start-320.avif 320w, /images/optimized/case-study-neeo-wallet-img-start-640.avif 640w, /images/optimized/case-study-neeo-wallet-img-start-675.avif 675w" sizes="(max-width: 640px) 80vw, 320px"><source type="image/webp" srcset="/images/optimized/case-study-neeo-wallet-img-start-320.webp 320w, /images/optimized/case-study-neeo-wallet-img-start-640.webp 640w, /images/optimized/case-study-neeo-wallet-img-start-675.webp 675w" sizes="(max-width: 640px) 80vw, 320px"><img src="/images/optimized/case-study-neeo-wallet-img-start.jpg" width="675" height="1462" alt="Welcome screen" loading="lazy" decoding="async"></picture><figcaption>Welcome</figcaption></figure>
+          <figure class="cs-phone"><picture><source type="image/avif" srcset="/images/optimized/case-study-neeo-wallet-img-wallets-320.avif 320w, /images/optimized/case-study-neeo-wallet-img-wallets-640.avif 640w, /images/optimized/case-study-neeo-wallet-img-wallets-675.avif 675w" sizes="(max-width: 640px) 80vw, 320px"><source type="image/webp" srcset="/images/optimized/case-study-neeo-wallet-img-wallets-320.webp 320w, /images/optimized/case-study-neeo-wallet-img-wallets-640.webp 640w, /images/optimized/case-study-neeo-wallet-img-wallets-675.webp 675w" sizes="(max-width: 640px) 80vw, 320px"><img src="/images/optimized/case-study-neeo-wallet-img-wallets.jpg" width="675" height="1462" alt="Wallets overview" loading="lazy" decoding="async"></picture><figcaption>Wallets</figcaption></figure>
+          <figure class="cs-phone"><picture><source type="image/avif" srcset="/images/optimized/case-study-neeo-wallet-img-add-token-320.avif 320w, /images/optimized/case-study-neeo-wallet-img-add-token-640.avif 640w, /images/optimized/case-study-neeo-wallet-img-add-token-675.avif 675w" sizes="(max-width: 640px) 80vw, 320px"><source type="image/webp" srcset="/images/optimized/case-study-neeo-wallet-img-add-token-320.webp 320w, /images/optimized/case-study-neeo-wallet-img-add-token-640.webp 640w, /images/optimized/case-study-neeo-wallet-img-add-token-675.webp 675w" sizes="(max-width: 640px) 80vw, 320px"><img src="/images/optimized/case-study-neeo-wallet-img-add-token.jpg" width="675" height="1462" alt="Add new token" loading="lazy" decoding="async"></picture><figcaption>Add token</figcaption></figure>
+        </div>
+      </div>
+  
+      <div class="cs-group">
+        <div class="cs-copy">
+          <span class="cs-label">Exchange</span>
+          <h3>Trading without leaving the wallet</h3>
+          <p class="cs-intro">The flow gets narrower at each step: find a pair, read the market, place a request.</p>
+          <ul class="cs-points">
+            <li><strong>Find.</strong> Filter chips for All, ETH, BTC and USDT, a custom token-to-token filter, favorite stars and a 24h volume column. "My requests" is one tab away.</li>
+            <li><strong>Read.</strong> A two-line price chart with a 1d and 1w switch sits above order lists in the same green and red as the chart.</li>
+            <li><strong>Place.</strong> The Buy tab adds range sliders for ETH and NEEO above the order list, with Create New beside it.</li>
+          </ul>
+        </div>
+        <div class="cs-shelf">
+          <figure class="cs-phone"><picture><source type="image/avif" srcset="/images/optimized/case-study-neeo-wallet-img-exchange-list-320.avif 320w, /images/optimized/case-study-neeo-wallet-img-exchange-list-640.avif 640w, /images/optimized/case-study-neeo-wallet-img-exchange-list-675.avif 675w" sizes="(max-width: 640px) 80vw, 320px"><source type="image/webp" srcset="/images/optimized/case-study-neeo-wallet-img-exchange-list-320.webp 320w, /images/optimized/case-study-neeo-wallet-img-exchange-list-640.webp 640w, /images/optimized/case-study-neeo-wallet-img-exchange-list-675.webp 675w" sizes="(max-width: 640px) 80vw, 320px"><img src="/images/optimized/case-study-neeo-wallet-img-exchange-list.jpg" width="675" height="1462" alt="Exchange platform pair list" loading="lazy" decoding="async"></picture><figcaption>Find a pair</figcaption></figure>
+          <figure class="cs-phone"><picture><source type="image/avif" srcset="/images/optimized/case-study-neeo-wallet-img-pair-chart-320.avif 320w, /images/optimized/case-study-neeo-wallet-img-pair-chart-640.avif 640w, /images/optimized/case-study-neeo-wallet-img-pair-chart-675.avif 675w" sizes="(max-width: 640px) 80vw, 320px"><source type="image/webp" srcset="/images/optimized/case-study-neeo-wallet-img-pair-chart-320.webp 320w, /images/optimized/case-study-neeo-wallet-img-pair-chart-640.webp 640w, /images/optimized/case-study-neeo-wallet-img-pair-chart-675.webp 675w" sizes="(max-width: 640px) 80vw, 320px"><img src="/images/optimized/case-study-neeo-wallet-img-pair-chart.jpg" width="675" height="1462" alt="Pair chart with buy and sell lists" loading="lazy" decoding="async"></picture><figcaption>Read the market</figcaption></figure>
+          <figure class="cs-phone"><picture><source type="image/avif" srcset="/images/optimized/case-study-neeo-wallet-img-new-request-320.avif 320w, /images/optimized/case-study-neeo-wallet-img-new-request-640.avif 640w, /images/optimized/case-study-neeo-wallet-img-new-request-675.avif 675w" sizes="(max-width: 640px) 80vw, 320px"><source type="image/webp" srcset="/images/optimized/case-study-neeo-wallet-img-new-request-320.webp 320w, /images/optimized/case-study-neeo-wallet-img-new-request-640.webp 640w, /images/optimized/case-study-neeo-wallet-img-new-request-675.webp 675w" sizes="(max-width: 640px) 80vw, 320px"><img src="/images/optimized/case-study-neeo-wallet-img-new-request.jpg" width="675" height="1462" alt="Buy view with sliders and Create New" loading="lazy" decoding="async"></picture><figcaption>Place a request</figcaption></figure>
+        </div>
+      </div>
+  
+      <div class="cs-group">
+        <div class="cs-copy">
+          <span class="cs-label">BEEC</span>
+          <h3>A teaser that explains itself</h3>
+          <p class="cs-intro">BEEC gets its own tab. The screen says what the coin is, in two short paragraphs, and marks it as coming soon.</p>
+          <ul class="cs-points">
+            <li><strong>One logo, one idea.</strong> The multicolor mark sits above a plain description of a coin that combines Bitcoin, Ethereum and your favorite ERC 20 token.</li>
+            <li><strong>Honest status.</strong> "Coming soon!" tells people the feature is not live yet.</li>
+            <li><strong>Same shell.</strong> The bottom bar and dark canvas stay the same, so the tab feels part of the app.</li>
+          </ul>
+        </div>
+        <div class="cs-shelf">
+          <figure class="cs-phone" style="max-width: 250px"><picture><source type="image/avif" srcset="/images/optimized/case-study-neeo-wallet-img-beec-320.avif 320w, /images/optimized/case-study-neeo-wallet-img-beec-640.avif 640w, /images/optimized/case-study-neeo-wallet-img-beec-675.avif 675w" sizes="(max-width: 640px) 80vw, 320px"><source type="image/webp" srcset="/images/optimized/case-study-neeo-wallet-img-beec-320.webp 320w, /images/optimized/case-study-neeo-wallet-img-beec-640.webp 640w, /images/optimized/case-study-neeo-wallet-img-beec-675.webp 675w" sizes="(max-width: 640px) 80vw, 320px"><img src="/images/optimized/case-study-neeo-wallet-img-beec.jpg" width="675" height="1462" alt="BEEC screen with logo, description and Coming soon" loading="lazy" decoding="async"></picture><figcaption>BEEC</figcaption></figure>
+        </div>
+      </div>
+    </section>
+  
+    <section>
+      <div class="cs-sec-head"><span class="cs-num" aria-hidden="true">07</span><h2>What I would refine</h2></div>
+      <div class="cs-refine">
+        <article><h3>Lift the dim text</h3><p>Inactive tabs, filter chips and the "Coming soon!" label sit close to the background, and light text on the brightest wallet cards is hard to read. I would raise them to at least 4.5:1 contrast.</p></article>
+        <article><h3>Never rely on color alone</h3><p>Buy and sell columns and price trends are separated mostly by green and red. I would add a sign or label for color-blind users.</p></article>
+        <article><h3>Review before money moves</h3><p>Create New is a quiet text link with no visible summary of what will happen. I would add a review step with both amounts, fees and the resulting balance before an order is placed.</p></article>
+        <article><h3>Rebalance the first screen</h3><p>The filled button serves people who already have a wallet, while new users get the neutral one. I would test which path most people take and give it the stronger emphasis.</p></article>
+        <article><h3>Design the real states</h3><p>The lists repeat sample rows. I would design the empty, loading and error states for each list.</p></article>
+      </div>
+    </section>
+  
+    <section>
+      <div class="cs-thanks-block">
+        <svg class="cs-arcs" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1"><circle cx="100" cy="100" r="40"/><circle cx="100" cy="100" r="60"/><circle cx="100" cy="100" r="80"/><circle cx="100" cy="100" r="100"/></g></svg>
+        <div class="cs-thanks-copy">
+          <h2>Thank you for reading</h2>
+          <p>Questions and feedback on the Neeo Wallet screens are welcome.</p>
+          <dl class="cs-thanks-meta">
+            <div><dt>Designer</dt><dd>Muhammad Dawood Usman Farooq, UX/UI Designer</dd></div>
+            <div><dt>Email</dt><dd>dawoodusman07@gmail.com</dd></div>
+            <div><dt>Based in</dt><dd>Lahore, Pakistan · Remote for UAE teams</dd></div>
+          </dl>
+        </div>
+        <figure class="cs-phone cs-thanks-phone"><picture><source type="image/avif" srcset="/images/optimized/case-study-neeo-wallet-img-start-320.avif 320w, /images/optimized/case-study-neeo-wallet-img-start-640.avif 640w, /images/optimized/case-study-neeo-wallet-img-start-675.avif 675w" sizes="(max-width: 640px) 80vw, 320px"><source type="image/webp" srcset="/images/optimized/case-study-neeo-wallet-img-start-320.webp 320w, /images/optimized/case-study-neeo-wallet-img-start-640.webp 640w, /images/optimized/case-study-neeo-wallet-img-start-675.webp 675w" sizes="(max-width: 640px) 80vw, 320px"><img src="/images/optimized/case-study-neeo-wallet-img-start.jpg" width="675" height="1462" alt="Neeo Wallet welcome screen" loading="lazy" decoding="async"></picture></figure>
+      </div>
+    </section>
+  
+        </div>
+      </div>
+    </main>
 
-    <div class="group">
-      <div class="copy">
-        <span class="label">Exchange</span>
-        <h3>Trading without leaving the wallet</h3>
-        <p class="intro">The flow gets narrower at each step: find a pair, read the market, place a request.</p>
-        <ul class="points">
-          <li><strong>Find.</strong> Filter chips for All, ETH, BTC and USDT, a custom token-to-token filter, favorite stars and a 24h volume column. "My requests" is one tab away.</li>
-          <li><strong>Read.</strong> A two-line price chart with a 1d and 1w switch sits above order lists in the same green and red as the chart.</li>
-          <li><strong>Place.</strong> The Buy tab adds range sliders for ETH and NEEO above the order list, with Create New beside it.</li>
-        </ul>
+    <footer class="site-footer on-navy">
+      <svg class="footer-mark" viewBox="0 0 256 256" aria-hidden="true" focusable="false">
+        <g transform="translate(28,10)" fill="none" stroke="currentColor">
+          <rect x="34" y="20" width="132" height="196" rx="1.5" stroke-width="3" />
+          <text x="100" y="103" text-anchor="middle" fill="currentColor" stroke="none" font-family="Georgia, serif" font-size="58" font-weight="700">D</text>
+          <line x1="56" y1="120" x2="92" y2="120" stroke-width="2" /><line x1="108" y1="120" x2="144" y2="120" stroke-width="2" />
+          <polygon points="100,113 107,120 100,127 93,120" fill="currentColor" stroke="none" />
+          <text x="76" y="190" text-anchor="middle" fill="currentColor" stroke="none" font-family="Georgia, serif" font-size="40" font-weight="700">U</text>
+          <text x="124" y="190" text-anchor="middle" fill="currentColor" stroke="none" font-family="Georgia, serif" font-size="40" font-weight="700">F</text>
+        </g>
+      </svg>
+      <div class="container footer-inner">
+        <nav aria-label="Footer">
+          <ul class="footer-links" role="list">
+            <li><a href="/work/">Work</a></li>
+            <li><a href="/process/">Process</a></li>
+            <li><a href="/services/product-design/">Product design</a></li>
+            <li><a href="/cv/">CV</a></li>
+            <li><a href="/#contact">Contact</a></li>
+          </ul>
+        </nav>
+        <p class="footer-line">✱ Lahore — working worldwide ✱</p>
+        <p class="footer-copy">© 2026 Muhammad Dawood Usman Farooq. All rights reserved.</p>
       </div>
-      <div class="shelf">
-        <figure class="phone"><picture><source type="image/avif" srcset="/images/optimized/case-study-neeo-wallet-img-exchange-list-320.avif 320w, /images/optimized/case-study-neeo-wallet-img-exchange-list-640.avif 640w, /images/optimized/case-study-neeo-wallet-img-exchange-list-675.avif 675w" sizes="(max-width: 640px) 80vw, 320px"><source type="image/webp" srcset="/images/optimized/case-study-neeo-wallet-img-exchange-list-320.webp 320w, /images/optimized/case-study-neeo-wallet-img-exchange-list-640.webp 640w, /images/optimized/case-study-neeo-wallet-img-exchange-list-675.webp 675w" sizes="(max-width: 640px) 80vw, 320px"><img src="/images/optimized/case-study-neeo-wallet-img-exchange-list.jpg" width="675" height="1462" alt="Exchange platform pair list" loading="lazy" decoding="async"></picture><figcaption>Find a pair</figcaption></figure>
-        <figure class="phone"><picture><source type="image/avif" srcset="/images/optimized/case-study-neeo-wallet-img-pair-chart-320.avif 320w, /images/optimized/case-study-neeo-wallet-img-pair-chart-640.avif 640w, /images/optimized/case-study-neeo-wallet-img-pair-chart-675.avif 675w" sizes="(max-width: 640px) 80vw, 320px"><source type="image/webp" srcset="/images/optimized/case-study-neeo-wallet-img-pair-chart-320.webp 320w, /images/optimized/case-study-neeo-wallet-img-pair-chart-640.webp 640w, /images/optimized/case-study-neeo-wallet-img-pair-chart-675.webp 675w" sizes="(max-width: 640px) 80vw, 320px"><img src="/images/optimized/case-study-neeo-wallet-img-pair-chart.jpg" width="675" height="1462" alt="Pair chart with buy and sell lists" loading="lazy" decoding="async"></picture><figcaption>Read the market</figcaption></figure>
-        <figure class="phone"><picture><source type="image/avif" srcset="/images/optimized/case-study-neeo-wallet-img-new-request-320.avif 320w, /images/optimized/case-study-neeo-wallet-img-new-request-640.avif 640w, /images/optimized/case-study-neeo-wallet-img-new-request-675.avif 675w" sizes="(max-width: 640px) 80vw, 320px"><source type="image/webp" srcset="/images/optimized/case-study-neeo-wallet-img-new-request-320.webp 320w, /images/optimized/case-study-neeo-wallet-img-new-request-640.webp 640w, /images/optimized/case-study-neeo-wallet-img-new-request-675.webp 675w" sizes="(max-width: 640px) 80vw, 320px"><img src="/images/optimized/case-study-neeo-wallet-img-new-request.jpg" width="675" height="1462" alt="Buy view with sliders and Create New" loading="lazy" decoding="async"></picture><figcaption>Place a request</figcaption></figure>
-      </div>
-    </div>
+    </footer>
 
-    <div class="group">
-      <div class="copy">
-        <span class="label">BEEC</span>
-        <h3>A teaser that explains itself</h3>
-        <p class="intro">BEEC gets its own tab. The screen says what the coin is, in two short paragraphs, and marks it as coming soon.</p>
-        <ul class="points">
-          <li><strong>One logo, one idea.</strong> The multicolor mark sits above a plain description of a coin that combines Bitcoin, Ethereum and your favorite ERC 20 token.</li>
-          <li><strong>Honest status.</strong> "Coming soon!" tells people the feature is not live yet.</li>
-          <li><strong>Same shell.</strong> The bottom bar and dark canvas stay the same, so the tab feels part of the app.</li>
-        </ul>
-      </div>
-      <div class="shelf">
-        <figure class="phone" style="max-width: 250px"><picture><source type="image/avif" srcset="/images/optimized/case-study-neeo-wallet-img-beec-320.avif 320w, /images/optimized/case-study-neeo-wallet-img-beec-640.avif 640w, /images/optimized/case-study-neeo-wallet-img-beec-675.avif 675w" sizes="(max-width: 640px) 80vw, 320px"><source type="image/webp" srcset="/images/optimized/case-study-neeo-wallet-img-beec-320.webp 320w, /images/optimized/case-study-neeo-wallet-img-beec-640.webp 640w, /images/optimized/case-study-neeo-wallet-img-beec-675.webp 675w" sizes="(max-width: 640px) 80vw, 320px"><img src="/images/optimized/case-study-neeo-wallet-img-beec.jpg" width="675" height="1462" alt="BEEC screen with logo, description and Coming soon" loading="lazy" decoding="async"></picture><figcaption>BEEC</figcaption></figure>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="sec-head"><span class="num" aria-hidden="true">07</span><h2>What I would refine</h2></div>
-    <div class="refine">
-      <article><h3>Lift the dim text</h3><p>Inactive tabs, filter chips and the "Coming soon!" label sit close to the background, and light text on the brightest wallet cards is hard to read. I would raise them to at least 4.5:1 contrast.</p></article>
-      <article><h3>Never rely on color alone</h3><p>Buy and sell columns and price trends are separated mostly by green and red. I would add a sign or label for color-blind users.</p></article>
-      <article><h3>Review before money moves</h3><p>Create New is a quiet text link with no visible summary of what will happen. I would add a review step with both amounts, fees and the resulting balance before an order is placed.</p></article>
-      <article><h3>Rebalance the first screen</h3><p>The filled button serves people who already have a wallet, while new users get the neutral one. I would test which path most people take and give it the stronger emphasis.</p></article>
-      <article><h3>Design the real states</h3><p>The lists repeat sample rows. I would design the empty, loading and error states for each list.</p></article>
-    </div>
-  </section>
-
-  <section>
-    <div class="thanks-block">
-      <svg class="arcs" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1"><circle cx="100" cy="100" r="40"/><circle cx="100" cy="100" r="60"/><circle cx="100" cy="100" r="80"/><circle cx="100" cy="100" r="100"/></g></svg>
-      <div class="thanks-copy">
-        <h2>Thank you for reading</h2>
-        <p>Questions and feedback on the Neeo Wallet screens are welcome.</p>
-        <dl class="thanks-meta">
-          <div><dt>Designer</dt><dd>Muhammad Dawood Usman Farooq, UX/UI Designer</dd></div>
-          <div><dt>Email</dt><dd>dawoodusman07@gmail.com</dd></div>
-          <div><dt>Based in</dt><dd>Lahore, Pakistan · Remote for UAE teams</dd></div>
-        </dl>
-      </div>
-      <figure class="phone thanks-phone"><picture><source type="image/avif" srcset="/images/optimized/case-study-neeo-wallet-img-start-320.avif 320w, /images/optimized/case-study-neeo-wallet-img-start-640.avif 640w, /images/optimized/case-study-neeo-wallet-img-start-675.avif 675w" sizes="(max-width: 640px) 80vw, 320px"><source type="image/webp" srcset="/images/optimized/case-study-neeo-wallet-img-start-320.webp 320w, /images/optimized/case-study-neeo-wallet-img-start-640.webp 640w, /images/optimized/case-study-neeo-wallet-img-start-675.webp 675w" sizes="(max-width: 640px) 80vw, 320px"><img src="/images/optimized/case-study-neeo-wallet-img-start.jpg" width="675" height="1462" alt="Neeo Wallet welcome screen" loading="lazy" decoding="async"></picture></figure>
-    </div>
-  </section>
-
-</main>
-
-</body></html>
+    <div class="cursor-label" aria-hidden="true" data-cursor-label></div>
+    <div class="grid-inspector" aria-hidden="true"></div>
+  </body>
+</html>
