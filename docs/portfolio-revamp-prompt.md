@@ -12,8 +12,8 @@ I want to completely redesign my portfolio website into a premium, modern, visua
 What we already know about the old site: the live site is a single-page app, so every URL, including the service pages, returns the same home page shell. There are no real Privacy, Terms or 404 pages. There are /faq/ and /motion/ pages. The old `_redirects` ends with a catch-all `/* /index.html 200`. The new site replaces the single-page app with real static HTML pages, one per URL.
 
 ## Before anything else (setup, no design work)
-1. Clone the new repository to D:\dawood\Dawood_Portfolio (or tell me if you'd prefer another path) and read CLAUDE.md.
-2. Import the old site without its git history:
+1. Work on my computer, in the folder "D:\Dawood 04dec2026 portfolio". If it is empty, clone the new repository into it; if it already holds this repository, pull the latest main. If it holds anything else, stop and tell me. Then read CLAUDE.md.
+2. Import the old site without its git history. Read the old repo's branches with git (for example `git -C "<old folder>" archive <branch>`), never by checking them out in the old folder, and don't change the old folder in any way:
    - On main, copy the files of the old repo's main branch into a `public/` folder and commit them as "Import live Netlify site as baseline", and push main. That is the only time you push to main. Everything that gets served lives in `public/`; docs/, CLAUDE.md and config files stay outside it so they are never published.
    - Create the branch portfolio-revamp from main. Copy the files of the old repo's portfolio-revamp branch into `public/`, and its docs/redesign-proposal.md into docs/, and commit them as "Import earlier revamp work".
    - Don't change the old repo or the old folder in any way.
@@ -23,7 +23,7 @@ What we already know about the old site: the live site is a single-page app, so 
    - Rewrite `_redirects` in Cloudflare's format. Never use a `/* /index.html 200` catch-all; missing pages must return the 404 page.
    - Add a `.gitignore` for node_modules, .wrangler and .dev.vars.
    - Check that the site runs locally with `npx wrangler dev`, and tell me the local URL.
-4. Run a mobile Lighthouse report on the live Netlify home page and keep the scores. You'll compare against them later.
+4. The mobile Lighthouse baseline of the live Netlify home page is already done: it's in docs/lighthouse-baseline.md. Don't run it again; use those scores for every comparison.
 5. Tell me what you did, and stop. Wait for my "go ahead" before Phase 0.
 
 ## Cloudflare rules
