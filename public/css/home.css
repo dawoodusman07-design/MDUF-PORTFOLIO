@@ -211,14 +211,12 @@ html[data-motion="paused"] .marquee-list[aria-hidden="true"]{display:none}
 }
 
 /* ---------- 7. Devices ---------- */
+.resp-note{margin:var(--space-2) 0 0;font:500 .8125rem/1.4 var(--font-mono);color:var(--ink-muted)}
 .devices{--p:1;display:flex;justify-content:center;align-items:flex-end;gap:var(--space-2);margin:0;perspective:1600px}
 .device{margin:0}
 .device figcaption{margin-top:12px;text-align:center;font:500 .8125rem/1 var(--font-mono);color:var(--ink-muted)}
 .device-screen{overflow:hidden;background:#0B1424;border:6px solid #12161F;box-shadow:0 24px 48px -28px rgba(10,22,40,.55)}
 .device-screen img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
-.device-screen > picture{display:block;height:100%}
-.app-frame{height:100%;display:flex;justify-content:center;background:linear-gradient(160deg,#E9E5DA,#D9D3C4)}
-.app-frame picture{display:block;height:100%;aspect-ratio:675/1462}
 .device--phone .device-screen{width:96px;aspect-ratio:9/19.5;border-radius:18px}
 .device--tablet .device-screen{width:150px;aspect-ratio:3/4;border-radius:14px}
 .device--laptop{display:none}
