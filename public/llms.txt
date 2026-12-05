@@ -9,14 +9,14 @@
 - Conversion optimisation (CRO): heatmaps in Microsoft Clarity, behaviour data in Google Analytics and page variants built in VWO.
 
 ## Pages
-- [Home](https://mdawoodportfolio.netlify.app/)
-- [Work](https://mdawoodportfolio.netlify.app/work/): live products of the Alfred Holdings group I have designed for through myAlfred L.L.C.
-- [Product design](https://mdawoodportfolio.netlify.app/services/product-design/)
-- [Process](https://mdawoodportfolio.netlify.app/process/): 14 steps from brief to a live, improving product.
-- [Neeo Wallet case study](https://mdawoodportfolio.netlify.app/case-study/neeo-wallet/): end-to-end UX/UI for multi-chain wallet, token transfers, and decentralized exchange.
-- [Motion & video](https://mdawoodportfolio.netlify.app/motion/)
-- [FAQ](https://mdawoodportfolio.netlify.app/faq/)
-- [CV](https://mdawoodportfolio.netlify.app/cv/)
+- [Home](https://dawood-portfolio.dawoodusman07.workers.dev/)
+- [Work](https://dawood-portfolio.dawoodusman07.workers.dev/work/): live products of the Alfred Holdings group I have designed for through myAlfred L.L.C.
+- [Product design](https://dawood-portfolio.dawoodusman07.workers.dev/services/product-design/)
+- [Process](https://dawood-portfolio.dawoodusman07.workers.dev/process/): 14 steps from brief to a live, improving product.
+- [Neeo Wallet case study](https://dawood-portfolio.dawoodusman07.workers.dev/case-study/neeo-wallet/): end-to-end UX/UI for multi-chain wallet, token transfers, and decentralized exchange.
+- [Motion & video](https://dawood-portfolio.dawoodusman07.workers.dev/motion/)
+- [FAQ](https://dawood-portfolio.dawoodusman07.workers.dev/faq/)
+- [CV](https://dawood-portfolio.dawoodusman07.workers.dev/cv/)
 
 ## Experience
 - myAlfred L.L.C. · From 2024 · Remote (UAE) — UI/UX Designer. InsuranceMarket.ae, InvestmentMarket.ae, myAlfred, HolidayMarket.ae and CreditMarket.ae.

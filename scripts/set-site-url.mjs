@@ -5,7 +5,7 @@
 import { readFileSync, writeFileSync, readdirSync, statSync, existsSync } from "node:fs";
 import { join } from "node:path";
 
-const SITE_URL = "https://mdawoodportfolio.netlify.app"; // [TODO: final address]
+const SITE_URL = "https://dawood-portfolio.dawoodusman07.workers.dev"; // workers.dev for now; change when a custom domain is added
 
 const root = new URL("../public/", import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1");
 const stateFile = new URL("./.site-url", import.meta.url);
