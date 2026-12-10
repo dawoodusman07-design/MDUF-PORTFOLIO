@@ -109,33 +109,7 @@
 .faq-item summary h2{margin:0;font:700 1.125rem/1.35 var(--font-display)}
 
 /* ---------- /cv/ ---------- */
-.cv-sheet{max-width:880px;margin:0 auto;padding:var(--space-4) var(--space-3);border:1px solid var(--line);border-radius:var(--radius-lg);background:var(--surface);box-shadow:0 32px 64px -48px rgba(10,22,40,.5)}
-@media (min-width:768px){.cv-sheet{padding:var(--space-6)}}
-.cv-sheet h1{margin:0;font:800 clamp(1.75rem,1.4rem + 1.4vw,2.25rem)/1.1 var(--font-display);letter-spacing:-.02em}
-.cv-sheet .role{margin:var(--space-1) 0 0;font-weight:700;color:var(--accent-ink)}
-.cv-sheet .meta{margin:var(--space-2) 0 0;color:var(--ink-muted);font-size:.9375rem}
-.cv-sheet .meta a{color:var(--ink)}
-.cv-sheet h2{margin:var(--space-5) 0 var(--space-2);padding-bottom:var(--space-1);border-bottom:1px solid var(--line);font:700 .875rem/1.3 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--accent-ink)}
-.cv-sheet p{margin:0 0 var(--space-1);max-width:72ch}
-.cv-sheet ul{margin:var(--space-1) 0 0;padding-left:20px;color:var(--ink-muted)}
-.cv-sheet li + li{margin-top:4px}
-.cv-sheet .exp-item{margin-bottom:var(--space-3)}
-.cv-sheet .exp-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--space-1);font-weight:700}
-.cv-sheet .exp-period{font:600 .875rem/1.6 var(--font-mono);color:var(--accent-ink)}
-.cv-sheet .skills-list{display:flex;flex-wrap:wrap;gap:var(--space-1);padding:0;list-style:none;color:var(--ink)}
-.cv-sheet .skills-list li{margin:0;padding:6px 14px;border:1px solid var(--line);border-radius:999px;font-size:.875rem;font-weight:600}
-.cv-actions{display:flex;flex-wrap:wrap;gap:var(--space-2)}
-@page{size:A4;margin:14mm 15mm}
-@media print{
-  .exp-item,.cv-sheet li{break-inside:avoid}
-  .cv-sheet h2,.exp-head{break-after:avoid}
-  .site-header,.site-footer,.page-hero,.cta-band,.skip-link,.grid-inspector,.cursor-label,.cv-actions,[data-print]{display:none!important}
-  body{background:#fff}
-  main{padding:0!important}
-  .cv-section{padding:0!important;background:#fff!important}
-  .cv-sheet{max-width:none;border:0;padding:0;box-shadow:none}
-  .cv-sheet a{color:inherit;text-decoration:none}
-}
+/* Moved to /css/cv.css (shared with the PDF build). */
 
 /* ---------- 404 ---------- */
 .nf{min-height:100vh;display:grid;place-items:center;padding:calc(var(--header-h) + var(--space-6)) var(--gutter) var(--space-8);text-align:center}

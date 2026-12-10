@@ -10,8 +10,9 @@
 /work/ai-prototyping-claude    /  302
 
 # Old CV addresses now serve the updated CV
-/Dawood-Usman-Farooq-CV.pdf  /dawood-usman-farooq-cv-2026.pdf  301
-/dawood-usman-farooq-cv.pdf  /dawood-usman-farooq-cv-2026.pdf  301
+/Dawood-Usman-Farooq-CV.pdf  /cv/Muhammad-Dawood-Usman-Farooq-CV.pdf  301
+/dawood-usman-farooq-cv.pdf  /cv/Muhammad-Dawood-Usman-Farooq-CV.pdf  301
+/dawood-usman-farooq-cv-2026.pdf  /cv/Muhammad-Dawood-Usman-Farooq-CV.pdf  301
 
 # Removed services
 /services/web-development     /services/product-design/  301
