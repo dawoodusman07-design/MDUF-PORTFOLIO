@@ -127,6 +127,14 @@
     <script>document.documentElement.classList.add("js")</script>
     <script src="/js/site.js" defer></script>
     <script src="/js/home.js" defer></script>
+    <!-- Microsoft Clarity analytics (loads async) -->
+    <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zpuc56m7fd");
+</script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -802,7 +810,7 @@
             </header>
 
             <!-- Web3Forms: the access key is public by design (it only lets this form send to the owner's inbox). -->
-            <form class="contact-form" action="https://api.web3forms.com/submit" method="POST" data-contact-form novalidate>
+            <form class="contact-form" action="https://api.web3forms.com/submit" method="POST" data-contact-form data-clarity-mask="true" novalidate>
               <input type="hidden" name="access_key" value="1156e188-ba8e-4d42-905c-3f4de2565f3c" />
               <input type="hidden" name="subject" value="New message from the portfolio" />
               <input type="hidden" name="from_name" value="Portfolio contact form" />
@@ -815,11 +823,11 @@
               <div class="form-row">
                 <div class="field">
                   <label for="contact-name">Name</label>
-                  <input id="contact-name" name="name" type="text" required autocomplete="name" />
+                  <input id="contact-name" data-clarity-mask="true" name="name" type="text" required autocomplete="name" />
                 </div>
                 <div class="field">
                   <label for="contact-email">Email</label>
-                  <input id="contact-email" name="email" type="email" required autocomplete="email" inputmode="email" />
+                  <input id="contact-email" data-clarity-mask="true" name="email" type="email" required autocomplete="email" inputmode="email" />
                 </div>
               </div>
               <div class="form-row">
@@ -843,7 +851,7 @@
               </div>
               <div class="field">
                 <label for="contact-message">Message</label>
-                <textarea id="contact-message" name="message" rows="5" required></textarea>
+                <textarea id="contact-message" data-clarity-mask="true" name="message" rows="5" required></textarea>
               </div>
               <div class="form-foot">
                 <button class="btn btn-primary" type="submit"><span>Send message</span><span class="btn-arrow" aria-hidden="true">↗</span></button>
@@ -892,6 +900,7 @@
           </ul>
         </nav>
         <p class="footer-line">✱ Lahore — working worldwide ✱</p>
+        <p class="footer-privacy">This site uses Microsoft Clarity to understand how visitors use it. Form inputs are masked.</p>
         <p class="footer-copy">© 2026 Muhammad Dawood Usman Farooq. All rights reserved.</p>
       </div>
     </footer>

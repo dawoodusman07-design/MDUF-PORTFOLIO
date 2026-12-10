@@ -330,6 +330,7 @@ html[data-motion="paused"] .marquee-list[aria-hidden="true"]{display:none}
 .footer-links a:hover{color:#fff;background:rgba(255,255,255,.06)}
 .footer-line{margin:0;font:700 clamp(1.25rem,1rem + 1.2vw,2rem)/1.2 var(--font-display);color:var(--on-navy)}
 .footer-copy{margin:0;font-size:.875rem;color:var(--slate-300)}
+.footer-privacy{margin:0;font-size:.8125rem;line-height:1.5;color:var(--slate-300)}
 
 /* ---------- Motion off ---------- */
 html[data-motion="paused"] .cursor-label{display:none}
