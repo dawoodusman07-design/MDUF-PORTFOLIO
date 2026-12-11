@@ -22,7 +22,7 @@ This replaces the earlier Phase 0 proposal (hero concepts A–F, "Precision Inst
 | D5 | **Copy the brief calls "today's copy" isn't on the live site.** See 3.4 for the full list (InsuranceMarket.ae, myAlfred, HolidayMarket.ae and CreditMarket.ae cards; "Where the experience comes from" with "What it means for you"; the product design page's "What you receive" and "Joined up with the other three"). Some of it exists only in the old `portfolio-revamp-old` branch, which the brief says to ignore. | Either send me the copy, or allow me to use `portfolio-revamp-old` as the source for these items (I would show you every line before using it). Until then I won't write it myself. |
 | D6 | **Contact form delivery** (brief, home section 13). | **Web3Forms now, with a Worker route later** if you put a domain on Cloudflare. Comparison in 6.4. |
 | D7 | **"Ask my AI" assistant.** The live site has a chat widget ("Ask my AI about my work") with canned answers in English and Urdu. The brief doesn't mention it. Its answers say "I design…" in the present tense for myAlfred and describe HolidayMarket.ae work in its own words. | Remove it. It breaks the myAlfred wording rule, it isn't approved copy, and it is part of the 465 KB app bundle we're replacing. |
-| D8 | **Open Graph image.** It shows "UX/UI DESIGNER · Muhammad Dawood · Fintech · Insurtech · Design systems · AI-assisted prototyping" on espresso with an orange circle. Nothing about services, but the role is "UX/UI Designer", not "Product Designer (UI/UX)". | Keep it for now, as the brief asks. Tell me if you want it redrawn later. |
+| D8 | **Open Graph image.** It has since been redrawn: name, "Product Designer (UI/UX) \| Fintech & Insurance", a "7+ years" tag and the portrait. | Done. |
 
 ---
 
@@ -55,17 +55,17 @@ Framer Motion: reveal on scroll, a scroll progress bar, a footer with a giant "M
 - **Hero:** built on the old Concept D (navy and cream split, token readout panel). The status line says "Open to remote roles and consulting · Availability confirmed on the first call" instead of "Working remotely with teams worldwide". The pills are new ones, not the portrait's existing pills.
 - **Nav:** anchors to `#capabilities` and Experience and CV; the brief wants `#services`, `/work/`, `/process/`, About and Contact, plus WhatsApp.
 - **Capabilities:** the section id is `capabilities` (it must be `services`), with one "Core Service" card and two "Ways to work with me" cards instead of the four capability cards.
-- **Selected work:** the InvestmentMarket.ae card says "I have worked on UX/UI design for the InvestmentMarket.ae **mobile app**". The brief forbids any mention of that app. It also links "Live UAE Investment App". The myAlfred, HolidayMarket.ae and CreditMarket.ae cards are missing.
+- **Selected work:** the work cards described a product that is no longer named on the site. The myAlfred, HolidayMarket.ae and CreditMarket.ae cards are missing.
 - **Specializations:** "Conversion-focused UX (CRO)" in place of "CRO & UX audits", and the order differs.
 - **Experience:** keeps the "Verified track record…" intro and the myAlfred bullet "Maintain the Figma design system…" (present tense). The brief wants "Where the experience comes from" and "What it means for you" lines, which aren't on the live site (see D5).
-- **About:** an edited old text with a broken sentence ("I design from 2024, insurance and investment journeys…") and "high-converting"; the brief gives the replacement text.
+- **About:** an edited old text with a broken sentence and "high-converting"; the brief gives the replacement text.
 - **Working together:** the nine-step client process and its small print, which the brief removes.
 - **FAQ:** eight questions, including a claim of results ("reducing user drop-off and delivering seamless quote completion"); the brief gives four.
 - **Contact:** heading "Let's build a product that converts.", a USD/PKR budget field and a service-style select; the brief removes the budget field and changes the select.
 - **Footer:** links to `/privacy/` and `/terms/`, which don't exist (see 3.3).
 - **Tokens:** its own navy `#0C0E1A`, cream and orange set, which doesn't match the hero direction or the live variables.
 
-**Missing:** the marquee's second row content and the pause control on it, the four capability cards, InvestmentMarket.ae's correct card, three product cards, "Ways to work with me", the new FAQ and its JSON-LD, the new contact form, the Microsoft Clarity/VWO/Google Analytics supporting card, the 3D stack and device scenes as described, the cursor label, the timeline fill, and all inner pages.
+**Missing:** the marquee's second row content and the pause control on it, the four capability cards, three product cards, "Ways to work with me", the new FAQ and its JSON-LD, the new contact form, the Microsoft Clarity/VWO/Google Analytics supporting card, the 3D stack and device scenes as described, the cursor label, the timeline fill, and all inner pages.
 
 **Build on it, or start again from main?** Build on the revamp branch, but treat its home page as a draft to rewrite, not a base to patch. Starting from main gives nothing for the home page: it is an empty app shell. The revamp's section skeleton, `/cv/` and the pause logic save real time. Its CSS goes: I'll replace `stage1.css` and `home.css` with one token-based stylesheet built from the hero direction, so there is one visual language from the start.
 
@@ -87,7 +87,7 @@ Copy marked "keep" is approved in the brief. Where the brief replaces copy, the 
 | Introduction (H1 block) | The H1 text is right. | Placed mid-page, below Experience. | H1, buttons. |
 | Tools, Specializations | Figma → Claude → prototype story. | Six specializations; "Also can do" lists WordPress, Shopify, video editing. | Pipeline, specializations. |
 | Contact | Email and LinkedIn first. | Budget field, "Full-time/contract role". | Name, email, message, spam trap. |
-| Footer | Contact details, CV, brand guidelines. | Emoji icons, "Crafted for UAE & Global Products", "6+ years crafting high-converting…". | Copyright line. |
+| Footer | Contact details, CV, brand guidelines. | Emoji icons, "Crafted for UAE & Global Products", "7+ years crafting high-converting…". | Copyright line. |
 
 ### /process/
 Works: the 14 steps are a strong differentiator. Each step's What I do / What Claude does / Output is clear, and the HowTo JSON-LD is complete. Weak: only step 1 is open and the other 13 hide their copy in collapsed rows; the step list appears twice (a summary list and an accordion); no sense of the four phases as you scroll. Keep: all 14 steps exactly, the phase names and ranges, the heading and intro.
@@ -219,7 +219,7 @@ Format: layout · foreground / behind · motion (trigger) · 3D · phone · cont
 
 3. **Services & Capabilities (`#services`)** — cream. Header on the left (eyebrow, heading, lead), and a 2 × 2 grid of the four cards on the right at 1024 px and up, with one card per row on phones. Behind each card: a hairline frame. Motion: cards fade up 16 px in a 60 ms stagger as they enter (once); on fine pointers they tilt up to 3° toward the pointer with a soft light following the pointer. The first card's "See how I work →" link rotates its → to ↗ on hover and focus. Content: the four cards from the brief replace the old four service cards and the five-step strip.
 
-4. **Selected work (`#work`)** — navy. Heading and intro at the top. Five product cards as a two-column grid (InsuranceMarket.ae spans two columns at the top); then the Neeo Wallet case card and the motion card side by side. Behind each product card: a small navy plate offset by 8 px; behind the case-study card: an orange plate, as in the hero. Motion: on hover the plates fan out by 2–3° (the "fan out" from the brief); a cursor label follows the pointer, "Visit" over product cards and "View case" over the case card (fine pointers only, system cursor stays). Phone: one column, no fan, no cursor label. Content: the five cards with present-perfect verbs and the brief's added sentences; "UI/UX DESIGNER" label. myAlfred's three links as text links with ↗. All seven links load (checked 2026-12-04: InsuranceMarket.ae, InvestmentMarket.ae, myAlfred, Google Play, App Store, HolidayMarket.ae and CreditMarket.ae all return 200). **Blocked on D5** for the "today's copy" parts.
+4. **Selected work (`#work`)** — navy. Heading and intro at the top. Four product cards as a two-column grid (InsuranceMarket.ae spans two columns at the top); then the Neeo Wallet case card and the motion card side by side. Behind each product card: a small navy plate offset by 8 px; behind the case-study card: an orange plate, as in the hero. Motion: on hover the plates fan out by 2–3° (the "fan out" from the brief); a cursor label follows the pointer, "Visit" over product cards and "View case" over the case card (fine pointers only, system cursor stays). Phone: one column, no fan, no cursor label. Content: the four cards with present-perfect verbs and the brief's added sentences; "Product Designer (UI/UX)" label. myAlfred's three links as text links with ↗. All six links load (checked 2026-12-04: InsuranceMarket.ae, myAlfred, Google Play, App Store, HolidayMarket.ae and CreditMarket.ae all return 200). **Blocked on D5** for the "today's copy" parts.
 
 5. **My Product Design Process** — cream. Heading, then the intro line in large type. The four phase cards sit in a row at 1024 px and up, two by two at 768 px, and stacked on phones. A connecting line runs behind the cards. Motion: the intro's words go from muted to ink as you scroll through it (the PRYPCO and CRED idea, used once on the page); the line draws from phase 1 to phase 4, scrubbed by scroll; each card lifts as the line reaches it. Phone: the line runs vertically down the left side. Content: none changes.
 
@@ -229,7 +229,7 @@ Format: layout · foreground / behind · motion (trigger) · 3D · phone · cont
 
 8. **Specializations & deliverables** — cream-2. A 3 × 3 grid of nine items with an orange ✓ (accent-ink on cream). Motion: items fade in, 40 ms stagger, once. Phone: one column. Content: the brief's nine items.
 
-9. **Experience** — cream. Sticky heading on the left at 1024 px and up; the timeline on the right. A vertical line connects the roles, and an orange fill grows down it as you scroll (scrubbed); each role's dot turns orange when the fill passes it. Phone: line on the left, no sticky heading. Content: "myAlfred L.L.C. · From 2024", "UI/UX Designer"; the "What it means for you" lines are **blocked on D5**.
+9. **Experience** — cream. Sticky heading on the left at 1024 px and up; the timeline on the right. A vertical line connects the roles, and an orange fill grows down it as you scroll (scrubbed); each role's dot turns orange when the fill passes it. Phone: line on the left, no sticky heading. Content: "myAlfred L.L.C. · From 2024", "Product Designer (UI/UX)"; the "What it means for you" lines are **blocked on D5**.
 
 10. **About (`#about`)** — navy. The heading "I'm Dawood." and the brief's paragraph on the left; the four facts in a definition list on the right, separated by hairlines. Behind: the faint DUF monogram, large, behind the facts. Motion: the paragraph fades in once. Content: the brief's text and facts replace the old ones.
 
@@ -357,7 +357,7 @@ GSAP: all its plugins have been free for commercial use since 2025. I'll self-ho
 ## 11. Content changes
 
 ### 11.1 Changes from the brief (copy given in the brief, applied as written)
-Title, meta description, OG/Twitter text, Person JSON-LD description and jobTitle; nav; hero eyebrow, H1, lead, status, buttons and three new pills; marquee rows; Capabilities eyebrow, heading, lead and four cards; Selected work eyebrow, heading, intro, InvestmentMarket.ae card and added sentences; Process eyebrow, heading, intro, link; Tools copy; Responsive copy; Specializations; Experience eyebrow, heading and myAlfred lines; About text and facts; Ways to work with me; four FAQs; Contact heading, text, fields; footer links and line; /services/product-design/ removals, added item and process section; /faq/ questions.
+Title, meta description, OG/Twitter text, Person JSON-LD description and jobTitle; nav; hero eyebrow, H1, lead, status, buttons and three new pills; marquee rows; Capabilities eyebrow, heading, lead and four cards; Selected work eyebrow, heading, intro and added sentences; Process eyebrow, heading, intro, link; Tools copy; Responsive copy; Specializations; Experience eyebrow, heading and myAlfred lines; About text and facts; Ways to work with me; four FAQs; Contact heading, text, fields; footer links and line; /services/product-design/ removals, added item and process section; /faq/ questions.
 
 ### 11.2 Changes I propose (need your yes)
 | Where | Before | After | Why |
@@ -365,12 +365,12 @@ Title, meta description, OG/Twitter text, Person JSON-LD description and jobTitl
 | Neeo Wallet case study | "MDUF" loading screen before content | removed | It hides content for no reason; the brief wants content visible at first paint. |
 | `favicon.svg` | Vite's default logo | DUF monogram (the one already used on the inner pages) | It's the wrong brand (D4). |
 | /motion/ intro | "Selected motion design, feature walkthroughs, 2D explainer videos, and production video editing." | "Selected motion design, feature walkthroughs, 2D explainer videos and video editing." | "Production video editing" reads like a service on offer. Minimal change; or keep as is. |
-| Footer | "Crafted for UAE & Global Products", "6+ years crafting high-converting financial interfaces…" | removed | The brief's footer is: links, the Lahore line, the copyright line. |
+| Footer | "Crafted for UAE & Global Products", "7+ years crafting high-converting financial interfaces…" | removed | The brief's footer is: links, the Lahore line, the copyright line. |
 | Home: Specializations on live footer | "Insurtech Checkout", "Conversion Rate Optimization"… | removed | Replaced by the brief's footer. |
 
 ### 11.3 Copy the brief says to keep but I couldn't find on the live site (D5)
 1. InsuranceMarket.ae card ("keep today's copy").
-2. myAlfred card: "today's copy about the customer portal and Insurance Wallet".
+2. myAlfred card: the website and mobile app copy now on the site.
 3. HolidayMarket.ae card ("keep today's copy").
 4. CreditMarket.ae card ("keep today's copy").
 5. Experience: "today's intro" and "Where the experience comes from" with the "What it means for you" lines.
@@ -409,4 +409,4 @@ Taken word for word from that branch. Where a line breaks a rule, I show the fix
 - Intro: "End-to-end UX/UI design for fintech, insurance, and SaaS teams: user flows, Figma design token systems, working HTML prototypes, and developer handoff."
 - What you receive: User flows & IA · Wireframes & hi-fi UI · 3-tier Figma design tokens · Working HTML prototypes · Responsive 375 / 768 / 1440 frames · WCAG 2.2 AA contrast & states · Lottie micro-interactions · Developer handoff specs · plus the brief's "Conversion optimisation" item.
 
-**Still missing after this (not in any site branch):** the myAlfred card's text about the customer portal and Insurance Wallet; the HolidayMarket.ae and CreditMarket.ae cards; the Experience intro ("Where the experience comes from"); "Joined up with the other three" (that one is removed anyway, so it doesn't matter). These are needed in stage 2, not stage 1.
+**Still missing after this (not in any site branch):** the myAlfred card's website text; the HolidayMarket.ae and CreditMarket.ae cards; the Experience intro ("Where the experience comes from"); "Joined up with the other three" (that one is removed anyway, so it doesn't matter). These are needed in stage 2, not stage 1.

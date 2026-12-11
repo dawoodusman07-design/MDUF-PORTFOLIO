@@ -1,6 +1,6 @@
 # Lighthouse baseline (before the redesign)
 
-Mobile Lighthouse 12.8.2 report on the live Netlify home page, https://mdawoodportfolio.netlify.app/, run on 2026-12-04 from a cloud container with headless Chromium and the default mobile throttling. Three runs.
+Mobile Lighthouse 12.8.2 report on the home page as it was then hosted on Netlify (historical baseline; the site now lives at https://dawood-portfolio.dawoodusman07.workers.dev/), run on 2026-12-04 from a cloud container with headless Chromium and the default mobile throttling. Three runs.
 
 | Run | Performance | Accessibility | Best Practices | SEO | FCP | LCP | TBT | CLS |
 |---|---|---|---|---|---|---|---|---|
