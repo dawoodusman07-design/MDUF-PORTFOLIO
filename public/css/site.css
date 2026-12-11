@@ -217,3 +217,22 @@ html.show-grid .grid-inspector{display:block}
   .has-menu .nav-links a{display:flex;min-height:48px;border-radius:12px}
 }
 @media (max-width:767.98px){.has-menu .nav-toggle{order:2}}
+
+/* ---------- Hero chips: entrance, hover lift and border shimmer ----------
+   Opacity and the separate translate/scale properties only, so no layout shift and no clash with the
+   parallax transform. Everything sits behind no-preference + not paused; the pause rule above also stops it. */
+.pill{position:relative;isolation:isolate}
+@media (min-width:768px){.pill{position:absolute}}
+.pill::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;opacity:0;
+  background:linear-gradient(110deg,transparent 30%,rgba(255,211,168,.95) 50%,transparent 70%) 0 0/300% 100% no-repeat;
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+@media (prefers-reduced-motion:no-preference){
+  html:not([data-motion="paused"]) .pill{animation:pill-in .6s var(--ease-out) backwards;animation-delay:calc(300ms + var(--k,0) * 80ms);
+    transition:translate .25s var(--ease-out),box-shadow .25s var(--ease-out)}
+  html:not([data-motion="paused"]) .pill::after{opacity:1;animation:pill-shimmer 7s linear infinite;animation-delay:calc(1.5s + var(--k,0) * .6s)}
+  @media (hover:hover){
+    html:not([data-motion="paused"]) .pill:hover{translate:0 -3px;box-shadow:inset 0 0 0 1px rgba(247,148,29,.7),0 12px 28px -8px rgba(247,148,29,.55)}
+  }
+}
+@keyframes pill-in{from{opacity:0;translate:0 10px}}
+@keyframes pill-shimmer{from{background-position:120% 0}to{background-position:-120% 0}}

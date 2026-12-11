@@ -9,7 +9,7 @@ const SITE_URL = "https://dawood-portfolio.dawoodusman07.workers.dev"; // worker
 
 const root = new URL("../public/", import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1");
 const stateFile = new URL("./.site-url", import.meta.url);
-const current = existsSync(stateFile) ? readFileSync(stateFile, "utf8").trim() : "https://mdawoodportfolio.netlify.app";
+const current = existsSync(stateFile) ? readFileSync(stateFile, "utf8").trim() : "https://dawood-portfolio.dawoodusman07.workers.dev";
 const next = SITE_URL.replace(/\/$/, "");
 if (current === next) { console.log("Already set to", next); process.exit(0); }
 
