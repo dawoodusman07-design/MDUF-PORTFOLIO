@@ -90,7 +90,8 @@ button{font:inherit}
 .btn-ghost:hover,.btn-secondary:hover{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.55);transform:translateY(-2px)}
 /* secondary buttons on cream sections (home.css areas) */
 .sec--cream .btn-secondary,.sec--warm .btn-secondary{color:var(--ink);background:transparent;border-color:rgba(22,21,19,.28)}
-.btn:focus-visible{outline:3px solid var(--orange-200);outline-offset:3px}
+.btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.on-navy .btn:focus-visible,.site-header .btn:focus-visible{outline-color:var(--orange-200)}
 .btn svg{width:16px;height:16px;flex:none}
 /* arrow micro-interaction: ↗ nudges diagonally */
 .btn-arrow{display:inline-block;transition:transform .2s var(--ease-out)}
@@ -201,3 +202,18 @@ html[data-motion="paused"] .scroll-progress{display:none}
 .grid-inspector{position:fixed;inset:0;z-index:200;pointer-events:none;display:none;
   background:linear-gradient(rgba(247,148,29,.18) 1px,transparent 1px) 0 0/8px 8px,linear-gradient(90deg,rgba(247,148,29,.18) 1px,transparent 1px) 0 0/8px 8px}
 html.show-grid .grid-inspector{display:block}
+
+/* ---------- Mobile menu (below 768px, only once site.js has enhanced the header) ---------- */
+.nav-toggle{display:none}
+@media (max-width:767.98px){
+  .has-menu .nav-toggle{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border-radius:999px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.03);color:var(--on-navy);cursor:pointer}
+  .has-menu .nav-toggle:hover{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.55)}
+  .has-menu .nav-toggle svg{width:18px;height:18px}
+  .nav-toggle .i-close,.menu-open .nav-toggle .i-menu{display:none}
+  .menu-open .nav-toggle .i-close{display:block}
+  .has-menu .site-nav{display:none}
+  .has-menu.menu-open .site-nav{display:block;border-top:1px solid var(--line-navy)}
+  .has-menu .nav-links{flex-direction:column;gap:0;margin:0;padding:8px 0;overflow:visible;-webkit-mask-image:none;mask-image:none}
+  .has-menu .nav-links a{display:flex;min-height:48px;border-radius:12px}
+}
+@media (max-width:767.98px){.has-menu .nav-toggle{order:2}}

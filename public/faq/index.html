@@ -169,7 +169,13 @@
           <span>Dawood<span class="brand-dot">.</span><span class="sr-only"> Home</span></span>
         </a>
 
-        <nav class="site-nav" aria-label="Primary">
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+          <svg class="i-menu" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M2 3.5h12V5H2zM2 7.25h12v1.5H2zM2 11h12v1.5H2z"/></svg>
+          <svg class="i-close" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="m3.7 2.6 4.3 4.3 4.3-4.3 1.1 1.1L9.1 8l4.3 4.3-1.1 1.1L8 9.1l-4.3 4.3-1.1-1.1L6.9 8 2.6 3.7z"/></svg>
+          <span class="sr-only">Menu</span>
+        </button>
+
+        <nav class="site-nav" id="site-nav" aria-label="Primary">
           <ul class="nav-links">
             <li><a href="/#services">Capabilities</a></li>
             <li><a href="/work/">Work</a></li>

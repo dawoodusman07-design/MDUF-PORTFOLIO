@@ -342,3 +342,16 @@ html[data-motion="paused"] .cursor-label{display:none}
 .work-card::after,.case-card::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:var(--radius-lg);background:linear-gradient(180deg,var(--navy-800),#0F1D33);border:1px solid rgba(255,255,255,.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 48px 80px -40px rgba(0,0,0,.85)}
 .phase::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:var(--radius-lg);background:var(--surface);border:1px solid var(--line);box-shadow:0 24px 48px -32px rgba(10,22,40,.4)}
 .phase::before{z-index:1}
+/* Case study button: the whole card stays clickable through it */
+.card-cta{position:static}
+.card-cta::after{content:"";position:absolute;inset:0;border-radius:var(--radius-lg);z-index:1}
+.card-cta:hover{transform:none}
+.card-cta:hover .btn-arrow{transform:translateX(3px)}
+.ext-icon{display:block;width:14px;height:14px}
+.arrow-link--out .arrow-out{display:inline-flex;align-items:center}
+/* Process as a single line */
+.sec-line{padding:var(--space-5) 0;border-top:1px solid rgba(22,21,19,.1)}
+.process-line{margin:0}
+/* Certification and training under the timeline */
+.training{margin-top:var(--space-6)}
+.training .role-list{margin:0}

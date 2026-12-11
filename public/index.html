@@ -169,7 +169,13 @@
           <span>Dawood<span class="brand-dot">.</span><span class="sr-only"> Home</span></span>
         </a>
 
-        <nav class="site-nav" aria-label="Primary">
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+          <svg class="i-menu" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M2 3.5h12V5H2zM2 7.25h12v1.5H2zM2 11h12v1.5H2z"/></svg>
+          <svg class="i-close" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="m3.7 2.6 4.3 4.3 4.3-4.3 1.1 1.1L9.1 8l4.3 4.3-1.1 1.1L8 9.1l-4.3 4.3-1.1-1.1L6.9 8 2.6 3.7z"/></svg>
+          <span class="sr-only">Menu</span>
+        </button>
+
+        <nav class="site-nav" id="site-nav" aria-label="Primary">
           <ul class="nav-links">
             <li><a href="#services">Capabilities</a></li>
             <li><a href="/work/">Work</a></li>
@@ -226,45 +232,104 @@
                   <img src="/images/portrait.jpg" width="880" height="1160" alt="Portrait of Muhammad Dawood Usman Farooq in a navy jacket and mustard jumper, under orange and blue neon lights" fetchpriority="high" decoding="async" />
                 </picture>
               </figure>
-              <ul class="pills" aria-label="Skills">
-                <li class="pill">Design System</li>
-                <li class="pill o">Claude AI</li>
-                <li class="pill n">Fintech &amp; Insurtech</li>
-                <li class="pill">Design Tokens</li>
-                <li class="pill n">Lottie Motion</li>
-                <li class="pill o">AI-assisted workflow</li>
-                <li class="pill">Working HTML prototypes</li>
-                <li class="pill o">CRO</li>
-              </ul>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- 2. Marquee strip -->
-      <section class="marquee-band on-navy" aria-label="What I design and the tools I use">
-        <div class="marquee-row" data-marquee>
-          <div class="marquee-track">
-            <ul class="marquee-list">
-              <li>Dashboards &amp; admin panels</li>
-              <li>Fintech &amp; insurtech apps</li>
-              <li>SaaS platforms</li>
-              <li>Design systems</li>
-              <li>Mobile apps</li>
-              <li>Clickable prototypes</li>
-              <li>Conversion optimisation</li>
-            </ul>
-            <ul class="marquee-list" aria-hidden="true">
-              <li>Dashboards &amp; admin panels</li>
-              <li>Fintech &amp; insurtech apps</li>
-              <li>SaaS platforms</li>
-              <li>Design systems</li>
-              <li>Mobile apps</li>
-              <li>Clickable prototypes</li>
-              <li>Conversion optimisation</li>
-            </ul>
-          </div>
+      <!-- 2. Selected work -->
+      <section class="sec sec--navy on-navy" id="work" aria-labelledby="work-heading">
+        <div class="container">
+          <header class="sec-head sec-head--wide" data-reveal>
+            <p class="eyebrow">Selected work</p>
+            <h2 id="work-heading" class="sec-title">Live products I have designed for</h2>
+            <p class="sec-lead">These are live products of the Alfred Holdings group. I have designed for them through myAlfred L.L.C. They are shown here as experience, not as client projects.</p>
+          </header>
+
+          <ul class="work-grid" role="list">
+            <li class="work-card work-card--wide" data-reveal style="--i:0" data-cursor="Visit">
+              <span class="plate-fan" aria-hidden="true"><i></i><i></i></span>
+              <div class="work-body">
+                <p class="work-label">Product Designer (UI/UX)</p>
+                <h3>InsuranceMarket.ae</h3>
+                <p>I have designed business, car, travel, savings and cyber insurance quote-to-checkout journeys across web and mobile, and I have maintained the shared Figma design system and style guide. I have also worked on conversion for its landing pages: heatmap analysis in Microsoft Clarity, behaviour data in Google Analytics, and page variants in VWO.</p>
+              </div>
+              <p class="work-links"><a class="arrow-link arrow-link--out" href="https://insurancemarket.ae/" target="_blank" rel="noopener noreferrer"><span>Visit InsuranceMarket.ae</span><span class="arrow-out" aria-hidden="true"><svg class="ext-icon" viewBox="0 0 16 16" width="14" height="14" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M9 2.5h4.5V7M13.5 2.5 7 9M11.5 9.5v3a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3"/></svg></span><span class="sr-only"> (opens in new tab)</span></a></p>
+            </li>
+
+
+            <li class="work-card work-card--wide" data-reveal style="--i:1" data-cursor="Visit">
+              <span class="plate-fan" aria-hidden="true"><i></i><i></i></span>
+              <div class="work-body">
+                <p class="work-label">Product Designer (UI/UX)</p>
+                <h3>myAlfred: website and mobile app</h3>
+                <p>On the myAlfred website, I have designed the home page, the insurance product pages, and the Rewards and AlfredCoins pages.</p>
+                <p>On the myAlfred mobile app, I have designed the whole app: a full revamp, splash, sign-up and login, home screens for different types of user, Rewards and AlfredCoins, Credit Market, Events with RSVP and QR check-in, Refer &amp; Earn, and profile.</p>
+              </div>
+              <ul class="work-links work-links--row" role="list">
+                <li><a class="arrow-link arrow-link--out" href="https://www.myalfred.com/" target="_blank" rel="noopener noreferrer"><span>Visit myAlfred</span><span class="arrow-out" aria-hidden="true"><svg class="ext-icon" viewBox="0 0 16 16" width="14" height="14" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M9 2.5h4.5V7M13.5 2.5 7 9M11.5 9.5v3a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3"/></svg></span><span class="sr-only"> (opens in new tab)</span></a></li>
+                <li><a class="arrow-link arrow-link--out" href="https://play.google.com/store/apps/details?id=com.myalfred.app" target="_blank" rel="noopener noreferrer"><span>Google Play</span><span class="arrow-out" aria-hidden="true"><svg class="ext-icon" viewBox="0 0 16 16" width="14" height="14" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M9 2.5h4.5V7M13.5 2.5 7 9M11.5 9.5v3a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3"/></svg></span><span class="sr-only"> (myAlfred app, opens in new tab)</span></a></li>
+                <li><a class="arrow-link arrow-link--out" href="https://apps.apple.com/ae/app/myalfred-insurance-rewards/id6443714956" target="_blank" rel="noopener noreferrer"><span>App Store</span><span class="arrow-out" aria-hidden="true"><svg class="ext-icon" viewBox="0 0 16 16" width="14" height="14" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M9 2.5h4.5V7M13.5 2.5 7 9M11.5 9.5v3a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3"/></svg></span><span class="sr-only"> (myAlfred app, opens in new tab)</span></a></li>
+              </ul>
+            </li>
+
+            <li class="work-card" data-reveal style="--i:2" data-cursor="Visit">
+              <span class="plate-fan" aria-hidden="true"><i></i><i></i></span>
+              <div class="work-body">
+                <p class="work-label">Product Designer (UI/UX)</p>
+                <h3>HolidayMarket.ae</h3>
+                <p>A UAE travel platform. I have designed its home page and the journeys for Trending now, holiday packages, UAE staycations and visa services.</p>
+              </div>
+              <p class="work-links"><a class="arrow-link arrow-link--out" href="https://www.holidaymarket.ae/" target="_blank" rel="noopener noreferrer"><span>Visit HolidayMarket.ae</span><span class="arrow-out" aria-hidden="true"><svg class="ext-icon" viewBox="0 0 16 16" width="14" height="14" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M9 2.5h4.5V7M13.5 2.5 7 9M11.5 9.5v3a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3"/></svg></span><span class="sr-only"> (opens in new tab)</span></a></p>
+            </li>
+
+            <li class="work-card" data-reveal style="--i:3" data-cursor="Visit">
+              <span class="plate-fan" aria-hidden="true"><i></i><i></i></span>
+              <div class="work-body">
+                <p class="work-label">Product Designer (UI/UX)</p>
+                <h3>CreditMarket.ae</h3>
+                <p>A UAE platform for comparing credit cards and loans. I have designed its home page and the credit card, car loan and personal loan journeys.</p>
+              </div>
+              <p class="work-links"><a class="arrow-link arrow-link--out" href="https://www.creditmarket.ae/" target="_blank" rel="noopener noreferrer"><span>Visit CreditMarket.ae</span><span class="arrow-out" aria-hidden="true"><svg class="ext-icon" viewBox="0 0 16 16" width="14" height="14" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M9 2.5h4.5V7M13.5 2.5 7 9M11.5 9.5v3a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3"/></svg></span><span class="sr-only"> (opens in new tab)</span></a></p>
+            </li>
+          </ul>
+
+          <ul class="case-grid" role="list">
+            <li class="case-card case-card--neeo" data-reveal style="--i:0" data-cursor="View case">
+              <span class="plate-fan plate-fan--orange" aria-hidden="true"><i></i><i></i></span>
+              <picture class="case-thumb">
+                <source type="image/avif" srcset="/images/optimized/images-neeo-wallet-cover-320.avif 320w, /images/optimized/images-neeo-wallet-cover-640.avif 640w, /images/optimized/images-neeo-wallet-cover-960.avif 960w" sizes="(max-width: 1023px) calc(100vw - 32px), 600px" />
+                <source type="image/webp" srcset="/images/optimized/images-neeo-wallet-cover-320.webp 320w, /images/optimized/images-neeo-wallet-cover-640.webp 640w, /images/optimized/images-neeo-wallet-cover-960.webp 960w" sizes="(max-width: 1023px) calc(100vw - 32px), 600px" />
+                <img src="/images/neeo-wallet-cover.webp" width="960" height="480" loading="lazy" decoding="async" alt="Neeo Wallet portfolio and asset balance screen in a phone frame" />
+              </picture>
+              <div class="work-body">
+                <p class="work-label">Neeo Messenger &amp; Crypto Ecosystem (NeeoPal) · Case study</p>
+                <h3>Neeo Wallet Multi-Currency Crypto App</h3>
+                <p>End-to-end UX/UI for multi-chain wallet, token transfers, and decentralized exchange</p>
+                <p class="case-scope">Scope: User Research, Wireframing, Visual UI, Wallet Flow Architecture, Micro-interactions</p>
+              </div>
+              <p class="work-links"><a class="btn btn-primary card-cta" href="/case-study/neeo-wallet/"><span>Read case study</span><span class="sr-only">: Neeo Wallet</span><span class="btn-arrow" aria-hidden="true">→</span></a></p>
+            </li>
+
+            <li class="case-card case-card--motion" data-reveal style="--i:1" data-cursor="View">
+              <span class="plate-fan" aria-hidden="true"><i></i><i></i></span>
+              <div class="motion-art" aria-hidden="true">
+                <span class="motion-frame"></span><span class="motion-frame"></span><span class="motion-frame"></span>
+                <span class="motion-play"><svg viewBox="0 0 16 16"><path fill="currentColor" d="M5 3v10l8-5z"/></svg></span>
+              </div>
+              <div class="work-body">
+                <p class="work-label">Motion &amp; video</p>
+                <h3><a class="card-link" href="/motion/">Also: motion design &amp; product videos</a></h3>
+                <p>Commercial animations, 3D product cycles, and documentary video projects.</p>
+              </div>
+              <p class="work-links"><span class="arrow-link" aria-hidden="true"><span>View motion work</span><span class="arrow-rot">→</span></span></p>
+            </li>
+          </ul>
         </div>
+      </section>
+
+      <!-- 3. Tools strip -->
+      <section class="marquee-band on-navy" aria-label="Tools I use">
         <div class="marquee-row marquee-row--reverse marquee-row--tools" data-marquee>
           <div class="marquee-track">
             <ul class="marquee-list">
@@ -312,11 +377,11 @@
         <button class="marquee-toggle" type="button" aria-pressed="false" data-marquee-toggle>
           <svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 3h3v10H4zM9 3h3v10H9z"/></svg>
           <svg class="i-play" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 2.5v11l9-5.5z"/></svg>
-          <span class="sr-only">Pause the moving lists</span>
+          <span class="sr-only">Pause the moving list</span>
         </button>
       </section>
 
-      <!-- 3. Services & Capabilities -->
+      <!-- 4. Services &amp; Capabilities -->
       <section class="sec sec--cream" id="services" aria-labelledby="cap-heading">
         <div class="container cap-layout">
           <header class="sec-head" data-reveal>
@@ -355,155 +420,10 @@
         </div>
       </section>
 
-      <!-- 4. Selected work -->
-      <section class="sec sec--navy on-navy" id="work" aria-labelledby="work-heading">
+      <!-- 5. Process -->
+      <section class="sec-line sec--cream" id="process" aria-label="Process">
         <div class="container">
-          <header class="sec-head sec-head--wide" data-reveal>
-            <p class="eyebrow">Selected work</p>
-            <h2 id="work-heading" class="sec-title">Live products I have designed for</h2>
-            <p class="sec-lead">These are live products of the Alfred Holdings group. I have designed for them through myAlfred L.L.C. They are shown here as experience, not as client projects.</p>
-          </header>
-
-          <ul class="work-grid" role="list">
-            <li class="work-card work-card--wide" data-reveal style="--i:0" data-cursor="Visit">
-              <span class="plate-fan" aria-hidden="true"><i></i><i></i></span>
-              <div class="work-body">
-                <p class="work-label">UI/UX DESIGNER</p>
-                <h3>InsuranceMarket.ae</h3>
-                <p>I have designed car, savings, and cyber insurance quote-to-checkout journeys across web and mobile, and I have maintained the shared Figma design system and style guide. I have also worked on conversion for its landing pages: heatmap analysis in Microsoft Clarity, behaviour data in Google Analytics, and page variants in VWO.</p>
-              </div>
-              <p class="work-links"><a class="arrow-link arrow-link--out" href="https://insurancemarket.ae/" target="_blank" rel="noopener noreferrer"><span>Visit InsuranceMarket.ae</span><span class="arrow-out" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></p>
-            </li>
-
-
-            <li class="work-card work-card--wide" data-reveal style="--i:1" data-cursor="Visit">
-              <span class="plate-fan" aria-hidden="true"><i></i><i></i></span>
-              <div class="work-body">
-                <p class="work-label">UI/UX DESIGNER</p>
-                <h3>myAlfred: website and mobile app</h3>
-                <p>On the myAlfred website, I have designed the home page, the insurance product pages, and the Rewards and AlfredCoins pages.</p>
-                <p>On the myAlfred mobile app, I have designed the whole app: a full revamp, splash, sign-up and login, home screens for different types of user, Rewards and AlfredCoins, Credit Market, Events with RSVP and QR check-in, Refer &amp; Earn, and profile.</p>
-              </div>
-              <ul class="work-links work-links--row" role="list">
-                <li><a class="arrow-link arrow-link--out" href="https://www.myalfred.com/" target="_blank" rel="noopener noreferrer"><span>Visit myAlfred</span><span class="arrow-out" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></li>
-                <li><a class="arrow-link arrow-link--out" href="https://play.google.com/store/apps/details?id=com.myalfred.app" target="_blank" rel="noopener noreferrer"><span>Google Play</span><span class="arrow-out" aria-hidden="true">↗</span><span class="sr-only"> (myAlfred app, opens in a new tab)</span></a></li>
-                <li><a class="arrow-link arrow-link--out" href="https://apps.apple.com/ae/app/myalfred-insurance-rewards/id6443714956" target="_blank" rel="noopener noreferrer"><span>App Store</span><span class="arrow-out" aria-hidden="true">↗</span><span class="sr-only"> (myAlfred app, opens in a new tab)</span></a></li>
-              </ul>
-            </li>
-
-            <li class="work-card" data-reveal style="--i:2" data-cursor="Visit">
-              <span class="plate-fan" aria-hidden="true"><i></i><i></i></span>
-              <div class="work-body">
-                <p class="work-label">UI/UX DESIGNER</p>
-                <h3>HolidayMarket.ae</h3>
-                <p>A UAE travel platform. I have designed its home page and the journeys for Trending now, holiday packages, UAE staycations and visa services.</p>
-              </div>
-              <p class="work-links"><a class="arrow-link arrow-link--out" href="https://www.holidaymarket.ae/" target="_blank" rel="noopener noreferrer"><span>Visit HolidayMarket.ae</span><span class="arrow-out" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></p>
-            </li>
-
-            <li class="work-card" data-reveal style="--i:3" data-cursor="Visit">
-              <span class="plate-fan" aria-hidden="true"><i></i><i></i></span>
-              <div class="work-body">
-                <p class="work-label">UI/UX DESIGNER</p>
-                <h3>CreditMarket.ae</h3>
-                <p>A UAE platform for comparing credit cards and loans. I have designed its home page and the credit card, car loan and personal loan journeys.</p>
-              </div>
-              <p class="work-links"><a class="arrow-link arrow-link--out" href="https://www.creditmarket.ae/" target="_blank" rel="noopener noreferrer"><span>Visit CreditMarket.ae</span><span class="arrow-out" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></p>
-            </li>
-          </ul>
-
-          <ul class="case-grid" role="list">
-            <li class="case-card case-card--neeo" data-reveal style="--i:0" data-cursor="View case">
-              <span class="plate-fan plate-fan--orange" aria-hidden="true"><i></i><i></i></span>
-              <picture class="case-thumb">
-                <source type="image/avif" srcset="/images/optimized/images-neeo-wallet-cover-320.avif 320w, /images/optimized/images-neeo-wallet-cover-640.avif 640w, /images/optimized/images-neeo-wallet-cover-960.avif 960w" sizes="(max-width: 1023px) calc(100vw - 32px), 600px" />
-                <source type="image/webp" srcset="/images/optimized/images-neeo-wallet-cover-320.webp 320w, /images/optimized/images-neeo-wallet-cover-640.webp 640w, /images/optimized/images-neeo-wallet-cover-960.webp 960w" sizes="(max-width: 1023px) calc(100vw - 32px), 600px" />
-                <img src="/images/neeo-wallet-cover.webp" width="960" height="480" loading="lazy" decoding="async" alt="Neeo Wallet portfolio and asset balance screen in a phone frame" />
-              </picture>
-              <div class="work-body">
-                <p class="work-label">Neeo Messenger &amp; Crypto Ecosystem (NeeoPal) · Case study</p>
-                <h3><a class="card-link" href="/case-study/neeo-wallet/">Neeo Wallet Multi-Currency Crypto App</a></h3>
-                <p>End-to-end UX/UI for multi-chain wallet, token transfers, and decentralized exchange</p>
-                <p class="case-scope">Scope: User Research, Wireframing, Visual UI, Wallet Flow Architecture, Micro-interactions</p>
-              </div>
-              <p class="work-links"><span class="arrow-link" aria-hidden="true"><span>Read Case Study</span><span class="arrow-rot">→</span></span></p>
-            </li>
-
-            <li class="case-card case-card--motion" data-reveal style="--i:1" data-cursor="View">
-              <span class="plate-fan" aria-hidden="true"><i></i><i></i></span>
-              <div class="motion-art" aria-hidden="true">
-                <span class="motion-frame"></span><span class="motion-frame"></span><span class="motion-frame"></span>
-                <span class="motion-play"><svg viewBox="0 0 16 16"><path fill="currentColor" d="M5 3v10l8-5z"/></svg></span>
-              </div>
-              <div class="work-body">
-                <p class="work-label">Motion &amp; video</p>
-                <h3><a class="card-link" href="/motion/">Also: motion design &amp; product videos</a></h3>
-                <p>Commercial animations, 3D product cycles, and documentary video projects.</p>
-              </div>
-              <p class="work-links"><span class="arrow-link" aria-hidden="true"><span>View motion work</span><span class="arrow-rot">→</span></span></p>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <!-- 5. My Product Design Process -->
-      <section class="sec sec--cream" id="process" aria-labelledby="proc-heading">
-        <div class="container">
-          <header class="sec-head sec-head--wide" data-reveal>
-            <p class="eyebrow">Process</p>
-            <h2 id="proc-heading" class="sec-title">My Product Design Process.</h2>
-          </header>
-          <p class="proc-intro" data-words data-scene>AI speeds up the repetitive parts. The design decisions, research judgement and stakeholder alignment stay with me.</p>
-
-          <div class="proc" data-scene>
-            <div class="proc-line" aria-hidden="true"><span class="proc-line-fill"></span></div>
-            <ol class="proc-grid" role="list">
-              <li class="phase" style="--k:0">
-                <span class="plate--small" aria-hidden="true"></span>
-                <p class="phase-range">01–03</p>
-                <h3>Discover</h3>
-                <ol class="phase-steps" role="list">
-                  <li><span>01</span> Brief &amp; goals</li>
-                  <li><span>02</span> Research</li>
-                  <li><span>03</span> User flows &amp; IA</li>
-                </ol>
-              </li>
-              <li class="phase" style="--k:.25">
-                <span class="plate--small" aria-hidden="true"></span>
-                <p class="phase-range">04–08</p>
-                <h3>Design in Figma</h3>
-                <ol class="phase-steps" role="list">
-                  <li><span>04</span> Wireframes in Figma</li>
-                  <li><span>05</span> Design tokens</li>
-                  <li><span>06</span> Components</li>
-                  <li><span>07</span> Hi-fi UI</li>
-                  <li><span>08</span> Responsive layouts in Figma</li>
-                </ol>
-              </li>
-              <li class="phase" style="--k:.5">
-                <span class="plate--small" aria-hidden="true"></span>
-                <p class="phase-range">09–12</p>
-                <h3>Build with Claude</h3>
-                <ol class="phase-steps" role="list">
-                  <li><span>09</span> Figma → Claude</li>
-                  <li><span>10</span> Claude → HTML prototype</li>
-                  <li><span>11</span> Responsive build &amp; device testing</li>
-                  <li><span>12</span> Review &amp; iterate</li>
-                </ol>
-              </li>
-              <li class="phase" style="--k:.75">
-                <span class="plate--small" aria-hidden="true"></span>
-                <p class="phase-range">13–14</p>
-                <h3>Ship</h3>
-                <ol class="phase-steps" role="list">
-                  <li><span>13</span> Dev handoff</li>
-                  <li><span>14</span> QA &amp; iterate</li>
-                </ol>
-              </li>
-            </ol>
-          </div>
-
-          <p class="sec-cta"><a class="arrow-link" href="/process/"><span>See all 14 steps</span><span class="arrow-rot" aria-hidden="true">→</span></a></p>
+          <p class="process-line"><a class="arrow-link" href="/process/"><span>See my 14-step product design process</span><span class="arrow-rot" aria-hidden="true">→</span></a></p>
         </div>
       </section>
 
@@ -638,28 +558,7 @@
         </div>
       </section>
 
-      <!-- 8. Specializations & deliverables -->
-      <section class="sec sec--cream2" id="specializations" aria-labelledby="spec-heading">
-        <div class="container">
-          <header class="sec-head sec-head--wide" data-reveal>
-            <p class="eyebrow">Specializations &amp; deliverables</p>
-            <h2 id="spec-heading" class="sec-title">Interfaces, systems and interaction.</h2>
-          </header>
-          <ul class="spec-grid" role="list">
-            <li data-reveal style="--i:0"><span class="tick" aria-hidden="true">✓</span>Dashboards &amp; admin panels</li>
-            <li data-reveal style="--i:1"><span class="tick" aria-hidden="true">✓</span>Fintech &amp; insurtech apps</li>
-            <li data-reveal style="--i:2"><span class="tick" aria-hidden="true">✓</span>SaaS platforms</li>
-            <li data-reveal style="--i:3"><span class="tick" aria-hidden="true">✓</span>Design systems</li>
-            <li data-reveal style="--i:4"><span class="tick" aria-hidden="true">✓</span>Mobile apps</li>
-            <li data-reveal style="--i:5"><span class="tick" aria-hidden="true">✓</span>Clickable prototypes</li>
-            <li data-reveal style="--i:6"><span class="tick" aria-hidden="true">✓</span>Working HTML prototypes</li>
-            <li data-reveal style="--i:7"><span class="tick" aria-hidden="true">✓</span>CRO &amp; UX audits</li>
-            <li data-reveal style="--i:8"><span class="tick" aria-hidden="true">✓</span>Lottie &amp; motion</li>
-          </ul>
-        </div>
-      </section>
-
-      <!-- 9. Experience -->
+      <!-- 8. Experience -->
       <section class="sec sec--cream" id="experience" aria-labelledby="exp-heading">
         <div class="container exp-layout">
           <header class="sec-head exp-head" data-reveal>
@@ -675,7 +574,7 @@
               <li class="role" style="--k:0">
                 <span class="role-dot" aria-hidden="true"></span>
                 <p class="role-meta">myAlfred L.L.C. · From 2024 <span>· Remote (UAE)</span></p>
-                <h4>UI/UX Designer</h4>
+                <h4>Product Designer (UI/UX)</h4>
                 <p class="role-org">InsuranceMarket.ae, HolidayMarket.ae, CreditMarket.ae, myAlfred app</p>
                 <p>UI/UX design for the Alfred Holdings group's online marketplaces in the UAE (insurance, travel, and loans and credit cards) and the myAlfred mobile app, working remotely with the product, marketing and technology leads.</p>
                 <ul class="role-list">
@@ -687,7 +586,6 @@
                   <li>Take new features from idea to developer handoff: user flows, wireframes, high-fidelity mockups and working HTML prototypes built with Claude to test interactions before development.</li>
                   <li>Delivered Lottie animations, micro-interactions and email templates integrated into live product builds and insurance workflows.</li>
                 </ul>
-                <p>Also completed further myAlfred internal product and compliance courses (Apr–Jul 2026).</p>
                 <p class="role-means"><span>What it means for you</span> Battle-tested judgment on regulated multi-step financial checkouts and enterprise design tokens.</p>
               </li>
               <li class="role" style="--k:.2">
@@ -733,11 +631,19 @@
                 <p class="role-means"><span>What it means for you</span> Experience simplifying high-anxiety crypto and cross-border messaging workflows.</p>
               </li>
             </ol>
+
+            <div class="training">
+              <h3 class="timeline-title" id="training-heading">Certification and training</h3>
+              <ul class="role-list" aria-labelledby="training-heading">
+                <li>Certified AI Practitioner, VJAL Institute, Sep 2025.</li>
+                <li>myAlfred internal product and compliance courses, Apr–Jul 2026.</li>
+              </ul>
+            </div>
           </div>
         </div>
       </section>
 
-      <!-- 10. About -->
+      <!-- 9. About -->
       <section class="sec sec--navy on-navy" id="about" aria-labelledby="about-heading">
         <svg class="about-mark" viewBox="0 0 256 256" aria-hidden="true" focusable="false">
           <g transform="translate(28,10)" fill="none" stroke="currentColor">
@@ -762,7 +668,7 @@
         </div>
       </section>
 
-      <!-- 11. Ways to work with me -->
+      <!-- 10. Ways to work with me -->
       <section class="sec sec--cream" id="working-together" aria-labelledby="wt-heading">
         <div class="container">
           <header class="sec-head sec-head--wide" data-reveal>
@@ -778,7 +684,7 @@
         </div>
       </section>
 
-      <!-- 12. FAQ -->
+      <!-- 11. FAQ -->
       <section class="sec sec--cream2" id="faq" aria-labelledby="faq-heading">
         <div class="container faq-layout">
           <header class="sec-head faq-head" data-reveal>
@@ -806,7 +712,7 @@
         </div>
       </section>
 
-      <!-- 13. Contact -->
+      <!-- 12. Contact -->
       <section class="sec sec--navy on-navy" id="contact" aria-labelledby="contact-heading">
         <div class="container contact-layout">
           <div class="contact-main">
