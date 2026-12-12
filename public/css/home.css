@@ -342,3 +342,29 @@ html[data-motion="paused"] .cursor-label{display:none}
 .work-card::after,.case-card::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:var(--radius-lg);background:linear-gradient(180deg,var(--navy-800),#0F1D33);border:1px solid rgba(255,255,255,.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 48px 80px -40px rgba(0,0,0,.85)}
 .phase::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:var(--radius-lg);background:var(--surface);border:1px solid var(--line);box-shadow:0 24px 48px -32px rgba(10,22,40,.4)}
 .phase::before{z-index:1}
+/* Case study button: the whole card stays clickable through it */
+.card-cta{position:static}
+.card-cta::after{content:"";position:absolute;inset:0;border-radius:var(--radius-lg);z-index:1}
+.card-cta:hover{transform:none}
+.card-cta:hover .btn-arrow{transform:translateX(3px)}
+.ext-icon{display:block;width:14px;height:14px}
+.arrow-link--out .arrow-out{display:inline-flex;align-items:center}
+/* Process as a single line */
+.sec-line{padding:var(--space-5) 0;border-top:1px solid rgba(22,21,19,.1)}
+.process-line{margin:0}
+/* Certification and training under the timeline */
+.training{margin-top:var(--space-6)}
+.training .role-list{margin:0}
+
+/* ---------- Tools: choosing the prototype stack ---------- */
+.stack-choice{margin-top:var(--space-8);max-width:880px}
+.stack-choice-title{margin:0 0 var(--space-1);font:700 clamp(1.25rem,1.1rem + .6vw,1.5rem)/1.25 var(--font-display);color:var(--on-navy)}
+.stack-choice-lead{margin:0 0 var(--space-3);max-width:60ch;color:var(--slate-300);font-size:1.0625rem;line-height:1.75}
+.stack-table{width:100%;border-collapse:separate;border-spacing:0;border:1px solid rgba(255,255,255,.12);border-radius:var(--radius-md);background:var(--navy-800);overflow:hidden;font-size:1rem;line-height:1.5}
+.stack-table th,.stack-table td{padding:var(--space-2);text-align:left;vertical-align:top;overflow-wrap:anywhere}
+.stack-table thead th{font:700 .75rem/1.3 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);background:var(--navy-900)}
+.stack-table tbody th{font-weight:600;color:var(--on-navy);width:46%}
+.stack-table tbody td{color:#E6EBF2}
+.stack-table tbody tr+tr>*,.stack-table tbody tr:first-child>*{border-top:1px solid rgba(255,255,255,.1)}
+@media (min-width:768px){.stack-table th,.stack-table td{padding:var(--space-2) var(--space-3)}}
+.stack-choice-ai{margin:var(--space-3) 0 0;font-weight:700;color:var(--on-navy)}

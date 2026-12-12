@@ -89,6 +89,24 @@
   addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 
+  /* ---------- Mobile menu: button with aria-expanded, Esc closes and returns focus ---------- */
+  const navToggle = header && header.querySelector(".nav-toggle");
+  const nav = navToggle && document.getElementById(navToggle.getAttribute("aria-controls"));
+  if (navToggle && nav) {
+    header.classList.add("has-menu");
+    const isOpen = () => navToggle.getAttribute("aria-expanded") === "true";
+    const setOpen = (open, refocus) => {
+      header.classList.toggle("menu-open", open);
+      navToggle.setAttribute("aria-expanded", String(open));
+      if (!open && refocus) navToggle.focus();
+    };
+    navToggle.addEventListener("click", () => setOpen(!isOpen()));
+    addEventListener("keydown", (e) => { if (e.key === "Escape" && isOpen()) setOpen(false, true); });
+    nav.addEventListener("click", (e) => { if (e.target.closest("a")) setOpen(false); });
+    document.addEventListener("click", (e) => { if (isOpen() && !header.contains(e.target)) setOpen(false); });
+    matchMedia("(min-width: 768px)").addEventListener("change", () => setOpen(false));
+  }
+
   /* ---------- Alt+G: 8 pt grid overlay ---------- */
   addEventListener("keydown", (e) => {
     if (e.altKey && (e.key === "g" || e.key === "G")) {

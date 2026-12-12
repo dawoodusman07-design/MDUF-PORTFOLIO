@@ -22,5 +22,5 @@ This repository holds the redesign of Muhammad Dawood Usman Farooq's portfolio w
 - Professional English, first person, plain and short sentences. Never "passionate". Rare em dashes.
 - Never invent numbers, clients, testimonials, awards or results.
 - myAlfred: no start or end beyond "From 2024"; never "present", "currently", "contract" or "2026" near it.
-- Alfred Holdings products: only what is public on their live sites and released apps. No screenshots, analytics data, colleagues' names, internal project names, or staging/preview links. Never mention the InvestmentMarket.ae app.
+- Alfred Holdings products: only what is public on their live sites and released apps. No screenshots, analytics data, colleagues' names, internal project names, or staging/preview links. Name only InsuranceMarket.ae, HolidayMarket.ae, CreditMarket.ae and myAlfred (website and app); no other Alfred Holdings product.
 - WCAG 2.2 AA, mobile-first, 8 pt grid, breakpoints 390/768/1024/1440/1536 (desktop designed at 1536). Respect prefers-reduced-motion and keep a "Pause all motion" button.
