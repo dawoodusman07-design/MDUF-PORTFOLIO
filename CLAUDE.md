@@ -7,14 +7,27 @@ This repository holds the redesign of Muhammad Dawood Usman Farooq's portfolio w
 - The approved hero direction is docs/hero-direction.html. Some parts of it are placeholders; the brief says which.
 - Work in stages and stop for approval after each one, as the brief describes. Don't start the next stage until Dawood replies "go ahead".
 
+## Stack (React migration, from the hero-orbit stage on)
+- The new site is built in React: Next.js (App Router) + TypeScript + Tailwind CSS v4 + shadcn/ui structure, animated with `motion`, icons from `lucide-react`. This overrides the "static HTML in public/" rule in docs/portfolio-revamp-prompt.md for new and rebuilt pages.
+- `output: "export"` + `trailingSlash: true`: `npm run build` writes one real HTML file per URL into out/, which the Worker serves. No server code, no Next.js image optimisation.
+- Migrate page by page without losing any. Pages not yet rebuilt stay as the old static files in public/ (Next copies them into out/ unchanged). React owns `/`, `/work/`, `/process/` and `/motion/` so far (Stage 3.3). When a page moves to app/, remove its old public/<page>/index.html in the same commit. Inner pages use components/site/page-parts.tsx (PageHero, CtaBand), lib/page-meta.ts (metadata kept from the old heads in legacy/pages/*.json) and components/site/json-ld.tsx.
+- The home page is fully React (components/home/). Its styles are app/globals.css (Tailwind), app/site-base.css (tokens, header, buttons, motion off, the parts of site.css it uses) and components/home/home.css; it no longer loads public/css/*.
+- Every React page uses the shared shell, components/site/site-shell.tsx (skip link, header, main, footer, Alt+G grid), with `home` on "/" and `current` for the page's nav link. It replaces public/js/site.js, which only the old static pages still load. "Pause all motion" is lib/motion.ts: the state lives on <html data-motion>, set before first paint by the inline script in app/layout.tsx; components read it with components/site/use-motion.ts.
+- Tailwind runs with Preflight (since Step 2.5). Old pages in public/ keep their own public/css/site.css and home.css; don't delete those.
+- scripts/postbuild.mjs restores public/404.html as out/404.html after each build.
+- Preview: `npm run build && npx wrangler dev`.
+
 ## Repository layout
-- public/ is everything that gets served. Nothing outside it is published.
+- app/ holds the Next.js routes, layout, fonts (next/font/local from public/fonts) and global CSS.
+- components/ui/ holds UI components (shadcn and 21st.dev installs land here); lib/utils.ts has `cn()`.
+- legacy/ holds the home page's Person and WebSite JSON-LD (the FAQPage is built from components/home/faq-data.ts). Not served directly.
+- public/ is static files copied as they are into out/: old pages, images, fonts, CSS, JS, _redirects. out/ is the build output and is everything that gets served; it is not committed.
 - docs/ holds the brief, the hero direction and the redesign proposal. Never copy these into public/.
-- wrangler.jsonc configures the Worker "dawood-portfolio".
+- wrangler.jsonc configures the Worker "dawood-portfolio" (assets directory ./out).
 
 ## Branches and deploys
 - main is production. Don't push to it, merge into it or run `wrangler deploy`, except the one baseline push the brief describes.
-- All work happens on portfolio-revamp, committed per stage and pushed to GitHub.
+- All work happens on a work branch (portfolio-revamp; the Orbit hero stage uses hero-orbit), committed per step and pushed to GitHub.
 - Previews: a pushed branch (once Workers Builds is connected), `npx wrangler versions upload`, or `npx wrangler dev` locally.
 - Never commit secrets. Use `wrangler secret put` or .dev.vars.
 
@@ -22,5 +35,5 @@ This repository holds the redesign of Muhammad Dawood Usman Farooq's portfolio w
 - Professional English, first person, plain and short sentences. Never "passionate". Rare em dashes.
 - Never invent numbers, clients, testimonials, awards or results.
 - myAlfred: no start or end beyond "From 2024"; never "present", "currently", "contract" or "2026" near it.
-- Alfred Holdings products: only what is public on their live sites and released apps. No screenshots, analytics data, colleagues' names, internal project names, or staging/preview links. Name only InsuranceMarket.ae, HolidayMarket.ae, CreditMarket.ae and myAlfred (website and app); no other Alfred Holdings product.
+- Alfred Holdings products: only what is public on their live sites and released apps. Screenshots only of public live pages (logged out) and the public App Store / Google Play listings. Never logged-in screens, staging, internal tools or analytics. No analytics data, colleagues' names, internal project names, or staging/preview links. Name only InsuranceMarket.ae, HolidayMarket.ae, CreditMarket.ae and myAlfred (website and app); no other Alfred Holdings product.
 - WCAG 2.2 AA, mobile-first, 8 pt grid, breakpoints 390/768/1024/1440/1536 (desktop designed at 1536). Respect prefers-reduced-motion and keep a "Pause all motion" button.

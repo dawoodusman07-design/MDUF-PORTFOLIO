@@ -1,0 +1,154 @@
+/*
+  The parts of the old public/css/site.css that the React home page still uses:
+  tokens, base, focus, skip link, buttons (hero), header, mobile menu, the
+  Pause all motion / reduced-motion switch-off, and the Alt+G grid. Moved here in
+  Step 2.5 so "/" no longer loads site.css or home.css (old pages still do).
+  Fonts come from next/font (app/layout.tsx), so no @font-face here.
+*/
+
+/* ---------- Tokens ---------- */
+:root{
+  /* Navy scale (hero direction) */
+  --navy-950:#060E1A;
+  --navy-900:#0A1628;
+  --navy-800:#12223B;
+  --navy-700:#1C3356;
+  /* Orange (live variables kept) */
+  --accent:#F7941D;
+  --accent-hover:#E08212;
+  --accent-ink:#A35200;          /* orange text on cream: 5.29:1 */
+  --accent-soft:rgba(247,148,29,.14);
+  --orange-200:#FFD3A8;          /* focus ring on navy */
+  /* Cream and ink (live variables kept) */
+  --bg:#FBF9F1;
+  --bg-2:#F6F3EB;
+  --bg-outer:#F4EFE6;
+  --surface:#FFFFFF;
+  --ink:#161513;
+  --ink-muted:#6B655F;
+  --line:#E5DFC9;
+  --line-subtle:#EDE8DC;
+  /* On navy */
+  --slate-300:#B6C1D2;
+  --on-navy:#FFFFFF;
+  --line-navy:rgba(255,255,255,.08);
+  --signal:#3DDC97;
+
+  /* Type */
+  --font-mono:ui-monospace,"Cascadia Mono","Segoe UI Mono",Menlo,monospace;
+
+  /* 8 pt spacing */
+  --space-1:8px;--space-2:16px;--space-3:24px;--space-4:32px;--space-5:40px;
+  --space-6:48px;--space-8:64px;--space-10:80px;--space-12:96px;--space-16:128px;
+
+  --maxw:1312px;
+  --gutter:16px;
+  --radius-sm:8px;--radius-md:16px;--radius-lg:24px;--radius-xl:28px;
+  --ease-out:cubic-bezier(.23,1,.32,1);
+  --header-h:112px;
+
+}
+@media (min-width:768px){:root{--gutter:32px;--header-h:72px}}
+@media (min-width:1440px){:root{--gutter:48px}}
+
+
+/* ---------- Base ---------- */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--header-h) + 16px)}
+@media (prefers-reduced-motion:no-preference){html:not([data-motion="paused"]){scroll-behavior:smooth}}
+body{margin:0;font:400 1rem/1.6 var(--font-body);color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+main{display:block;overflow-x:clip}
+h1,h2,h3,p,ul,ol,figure{margin:0}
+img,svg,picture{display:block;max-width:100%}
+img{height:auto}
+a{color:inherit}
+button{font:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.on-navy :focus-visible,.site-header :focus-visible{outline-color:var(--orange-200)}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+.skip-link{position:absolute;left:16px;top:-80px;z-index:100;padding:12px 16px;border-radius:var(--radius-sm);background:var(--accent);color:var(--navy-950);font-weight:700;text-decoration:none}
+.skip-link:focus{top:16px}
+
+.container{width:min(100% - 2*var(--gutter),var(--maxw));margin-inline:auto}
+
+
+/* ---------- Buttons ---------- */
+.btn{--h:48px;position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:var(--h);padding:0 24px;border-radius:999px;border:1px solid transparent;
+  font:600 .9375rem/1 var(--font-body);text-decoration:none;white-space:nowrap;cursor:pointer;
+  transition:transform .2s var(--ease-out),background-color .2s var(--ease-out),border-color .2s var(--ease-out),color .2s var(--ease-out)}
+.btn-sm{--h:44px;padding:0 16px}
+.btn-primary{background:var(--accent);color:var(--navy-950);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 12px 24px -12px rgba(247,148,29,.8)}
+.btn-primary:hover{background:#FFA23A;transform:translateY(-2px)}
+.btn-ghost,.btn-secondary{color:var(--on-navy);background:rgba(255,255,255,.03);border-color:rgba(255,255,255,.28)}
+.btn-ghost:hover,.btn-secondary:hover{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.55);transform:translateY(-2px)}
+.btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.on-navy .btn:focus-visible,.site-header .btn:focus-visible{outline-color:var(--orange-200)}
+.btn svg{width:16px;height:16px;flex:none}
+/* arrow micro-interaction: ↗ nudges diagonally */
+.btn-arrow{display:inline-block;transition:transform .2s var(--ease-out)}
+.btn:hover .btn-arrow,.btn:focus-visible .btn-arrow{transform:translate(2px,-2px)}
+
+
+/* ---------- Header ---------- */
+.site-header{position:sticky;top:0;z-index:50;color:var(--on-navy);background:var(--navy-950);border-bottom:1px solid transparent;transition:border-color .2s var(--ease-out),box-shadow .2s var(--ease-out)}
+.site-header.is-scrolled{border-bottom-color:var(--line-navy);box-shadow:0 16px 32px -24px rgba(0,0,0,.8)}
+.header-inner{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:8px 0}
+.brand-link{display:inline-flex;align-items:center;gap:12px;min-height:44px;margin-right:auto;text-decoration:none;font:800 1.25rem/1 var(--font-display);letter-spacing:.04em;text-transform:uppercase}
+.brand-monogram{width:36px;height:36px;flex:none}
+.brand-dot{color:var(--accent)}
+.site-nav{order:3;box-sizing:border-box;flex:0 0 calc(100% + 2*var(--gutter));min-width:0;margin:0 calc(-1*var(--gutter));padding:0 var(--gutter)}
+.nav-links{display:flex;gap:4px;margin:0 -12px;padding:0;list-style:none;overflow-x:auto;scrollbar-width:none}
+.nav-links::-webkit-scrollbar{display:none}
+@media (max-width:767.98px){.nav-links{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent)}}
+.nav-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:999px;color:var(--slate-300);font-weight:500;font-size:.9375rem;text-decoration:none;white-space:nowrap;transition:color .2s,background-color .2s}
+.nav-links a:hover{color:#fff;background:rgba(255,255,255,.06)}
+.header-actions{display:flex;gap:8px}
+.motion-toggle .i-play{display:none}
+.motion-toggle[aria-pressed="true"] .i-pause{display:none}
+.motion-toggle[aria-pressed="true"] .i-play{display:block}
+@media (max-width:639px){
+  .header-actions .btn{width:44px;padding:0}
+  .header-actions .btn .label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+}
+@media (min-width:1024px){
+  .header-inner{flex-wrap:nowrap;padding:12px 0}
+  .brand-link{margin-right:0}
+  .site-nav{order:0;flex:0 1 auto;margin:0 auto;padding:0}
+  .nav-links{margin:0}
+}
+
+/* Scroll progress bar */
+.scroll-progress{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--accent);transform-origin:0 50%;transform:scaleX(var(--progress,0));pointer-events:none}
+
+
+/* ---------- Motion off ---------- */
+html[data-motion="paused"] *,html[data-motion="paused"] *::before,html[data-motion="paused"] *::after{animation:none!important;transition:none!important}
+html[data-motion="paused"] .scroll-progress{display:none}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .scroll-progress{display:none}
+}
+
+
+/* ---------- 8 pt grid overlay (Alt+G) ---------- */
+.grid-inspector{position:fixed;inset:0;z-index:200;pointer-events:none;display:none;
+  background:linear-gradient(rgba(247,148,29,.18) 1px,transparent 1px) 0 0/8px 8px,linear-gradient(90deg,rgba(247,148,29,.18) 1px,transparent 1px) 0 0/8px 8px}
+html.show-grid .grid-inspector{display:block}
+
+
+/* ---------- Mobile menu ---------- */
+.nav-toggle{display:none}
+@media (max-width:767.98px){
+  .has-menu .nav-toggle{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border-radius:999px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.03);color:var(--on-navy);cursor:pointer}
+  .has-menu .nav-toggle:hover{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.55)}
+  .has-menu .nav-toggle svg{width:18px;height:18px}
+  .nav-toggle .i-close,.menu-open .nav-toggle .i-menu{display:none}
+  .menu-open .nav-toggle .i-close{display:block}
+  .has-menu .site-nav{display:none}
+  .has-menu.menu-open .site-nav{display:block;border-top:1px solid var(--line-navy)}
+  .has-menu .nav-links{flex-direction:column;gap:0;margin:0;padding:8px 0;overflow:visible;-webkit-mask-image:none;mask-image:none}
+  .has-menu .nav-links a{display:flex;min-height:48px;border-radius:12px}
+}
+@media (max-width:767.98px){.has-menu .nav-toggle{order:2}}
+

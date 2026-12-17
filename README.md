@@ -1,6 +1,6 @@
 # Dawood Portfolio
 
-Portfolio website of Muhammad Dawood Usman Farooq, Product Designer (UI/UX). Static site served by Cloudflare Workers (static assets).
+Portfolio website of Muhammad Dawood Usman Farooq, Product Designer (UI/UX). Next.js (static export) served by Cloudflare Workers (static assets).
 
 - Brief: docs/portfolio-revamp-prompt.md
 - Approved hero direction: docs/hero-direction.html
@@ -8,5 +8,8 @@ Portfolio website of Muhammad Dawood Usman Farooq, Product Designer (UI/UX). Sta
 
 ## Run locally
 ```
+npm install
+npm run build
 npx wrangler dev
 ```
+`npm run dev` starts the Next.js dev server for quick work on React pages.

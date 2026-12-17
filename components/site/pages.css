@@ -1,0 +1,38 @@
+/* Inner pages (Stage 3.3 on): page hero and closing band. Panels, type and cards come from home.css. */
+.pg-stage{padding-bottom:8px}
+@media (min-width:768px){.pg-stage{padding-bottom:16px}}
+
+.pg-hero.hp-panel{margin-top:0;padding:48px 0 56px}
+@media (min-width:768px){.pg-hero.hp-panel{margin-top:0;padding:72px 0 80px}}
+@media (min-width:1024px){.pg-hero.hp-panel{padding:96px 0 104px}}
+.pg-title{margin:0;max-width:18ch;font:800 clamp(2.25rem,1.4rem + 3.4vw,4.5rem)/1.04 var(--font-body);letter-spacing:-.035em;color:var(--on-navy);text-wrap:balance}
+.pg-lead{margin:24px 0 0;max-width:60ch;font-size:1.0625rem;line-height:1.65;color:var(--slate-300)}
+@media (min-width:768px){.pg-lead{font-size:1.125rem}}
+
+.pg-section.hp-panel{padding:56px 0}
+@media (min-width:768px){.pg-section.hp-panel{padding:80px 0}}
+@media (min-width:1024px){.pg-section.hp-panel{padding:96px 0}}
+
+.pg-cta.hp-panel{padding:64px 0}
+@media (min-width:1024px){.pg-cta.hp-panel{padding:80px 0}}
+.pg-cta-inner{display:grid;gap:32px}
+@media (min-width:1024px){.pg-cta-inner{grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:64px}}
+.pg-cta-text{margin-top:16px}
+.pg-cta-btns{display:flex;flex-wrap:wrap;gap:12px}
+.pg-btn{margin:0}
+.pg-cta .hp-btn svg{transition:transform .25s var(--ease-out)}
+.pg-cta .hp-btn:hover svg{transform:translateX(3px)}
+
+/* /work/: the home work cards in a grid. One column, two from 1024; cards in a row share a height. */
+.pg-work-grid{display:grid;gap:16px;margin-inline:auto;padding:0;list-style:none}
+@media (min-width:768px){.pg-work-grid{gap:24px}}
+@media (min-width:1024px){.pg-work-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pg-work-grid > li{display:flex}
+/* An odd last card (motion) spans both columns from 1024: art on the left, text and link on the right. */
+@media (min-width:1024px){
+  .pg-work-grid > li:last-child:nth-child(odd){grid-column:1 / -1}
+  .pg-work-grid > li:last-child:nth-child(odd) .hp-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:1fr auto}
+  .pg-work-grid > li:last-child:nth-child(odd) .hp-card-art{grid-row:1 / span 2;aspect-ratio:auto;min-height:320px}
+  .pg-work-grid > li:last-child:nth-child(odd) .hp-card-art::after{display:none}
+  .pg-work-grid > li:last-child:nth-child(odd) .hp-card-body{align-self:end;padding-top:48px}
+}
