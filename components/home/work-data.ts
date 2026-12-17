@@ -78,6 +78,10 @@ export type WorkCard =
 const ROLE = "Product Designer (UI/UX)";
 const ext = (name: string) => `${name} (opens in new tab)`;
 
+/* The Selected work intro, shared by the home section and the /work/ page. */
+export const WORK_INTRO =
+  "Live products from my roles at NeeoPal and the Alfred Holdings group. The Alfred Holdings products are shown as experience through myAlfred L.L.C., not as client projects.";
+
 export const WORK_CARDS: WorkCard[] = [
   {
     id: "insurancemarket",

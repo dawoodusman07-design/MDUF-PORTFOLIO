@@ -1,0 +1,42 @@
+import type { Metadata } from "next";
+import head from "@/legacy/pages/work.json";
+import { legacyMetadata, type LegacyHead } from "@/lib/page-meta";
+import { SiteShell } from "@/components/site/site-shell";
+import { JsonLd } from "@/components/site/json-ld";
+import { PageHero, CtaBand } from "@/components/site/page-parts";
+import { WorkCardView } from "@/components/home/work";
+import { WORK_CARDS, WORK_INTRO } from "@/components/home/work-data";
+import { HomeReveal } from "@/components/home/reveal";
+import "../site-base.css";
+import "@/components/home/home.css";
+
+/*
+  /work/ (Stage 3.3). The same cards and wording as the home Selected work
+  section (brief: "apply the same product cards and wording as home section 4"),
+  shown as a grid instead of a carousel. Head and JSON-LD: legacy/pages/work.json.
+*/
+export const metadata: Metadata = legacyMetadata(head as LegacyHead);
+
+export default function WorkPage() {
+  return (
+    <>
+      <JsonLd data={(head as LegacyHead).jsonld} />
+      <SiteShell current="/work/">
+        <div className="hp-stage pg-stage">
+          <PageHero eyebrow="Selected work" lead="Live products I have" accent="designed for" intro={WORK_INTRO} />
+          <section className="hp-panel hp-panel--navy900 pg-section on-navy" aria-label="Products and case studies">
+            <ul className="hp-wrap pg-work-grid" role="list">
+              {WORK_CARDS.map((c, i) => (
+                <li key={c.id} data-rv style={{ "--i": i % 2 } as React.CSSProperties}>
+                  <WorkCardView c={c} index={i} level={2} />
+                </li>
+              ))}
+            </ul>
+          </section>
+          <CtaBand />
+        </div>
+      </SiteShell>
+      <HomeReveal />
+    </>
+  );
+}

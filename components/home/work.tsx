@@ -3,6 +3,7 @@ import { SectionHead } from "./section-head";
 import { WorkCarousel } from "./work-carousel";
 import {
   WORK_CARDS,
+  WORK_INTRO,
   type PhoneImage,
   type Shots,
   type WorkCard,
@@ -148,7 +149,12 @@ function MotionArt() {
   );
 }
 
-function Card({ c, index }: { c: WorkCard; index: number }) {
+/*
+  One work card. Used by the home carousel (titles are h3 under the section's h2)
+  and the /work/ page grid (h2 under the page's h1): pass `level`.
+*/
+export function WorkCardView({ c, index, level = 3 }: { c: WorkCard; index: number; level?: 2 | 3 }) {
+  const H = level === 2 ? "h2" : "h3";
   if (c.kind === "product") {
     const [main, ...rest] = c.links;
     return (
@@ -158,7 +164,7 @@ function Card({ c, index }: { c: WorkCard; index: number }) {
         </div>
         <div className="hp-card-body">
           <p className="hp-card-label">{c.role}</p>
-          <h3 className="hp-card-title">{c.title}</h3>
+          <H className="hp-card-title">{c.title}</H>
           {c.body.map((p, i) => (
             <p key={i} className="hp-card-text">
               {p}
@@ -216,7 +222,7 @@ function Card({ c, index }: { c: WorkCard; index: number }) {
         )}
         <div className="hp-card-body">
           <p className="hp-card-label">{c.role}</p>
-          <h3 className="hp-card-title">{c.title}</h3>
+          <H className="hp-card-title">{c.title}</H>
           {c.body.map((p, i) => (
             <p key={i} className="hp-card-text">
               {p}
@@ -260,7 +266,7 @@ function Card({ c, index }: { c: WorkCard; index: number }) {
         </div>
         <div className="hp-card-body">
           <p className="hp-card-label">{c.label}</p>
-          <h3 className="hp-card-title">{c.title}</h3>
+          <H className="hp-card-title">{c.title}</H>
           <p className="hp-card-text">{c.body}</p>
           {c.scope && <p className="hp-card-scope">{c.scope}</p>}
         </div>
@@ -281,7 +287,7 @@ function Card({ c, index }: { c: WorkCard; index: number }) {
       </div>
       <div className="hp-card-body">
         <p className="hp-card-label">{c.label}</p>
-        <h3 className="hp-card-title">{c.title}</h3>
+        <H className="hp-card-title">{c.title}</H>
         <p className="hp-card-text">{c.body}</p>
       </div>
       <p className="hp-card-links">
@@ -307,7 +313,7 @@ export function Work() {
           eyebrow="Selected work"
           lead="Live products I have"
           accent="designed for"
-          intro="Live products from my roles at NeeoPal and the Alfred Holdings group. The Alfred Holdings products are shown as experience through myAlfred L.L.C., not as client projects."
+          intro={WORK_INTRO}
         />
       </div>
       <WorkCarousel
@@ -315,7 +321,7 @@ export function Work() {
         titles={WORK_CARDS.map((c) => c.title)}
       >
         {WORK_CARDS.map((c, i) => (
-          <Card key={c.id} c={c} index={i} />
+          <WorkCardView key={c.id} c={c} index={i} />
         ))}
       </WorkCarousel>
     </section>

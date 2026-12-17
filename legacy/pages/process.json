@@ -1,0 +1,145 @@
+{
+  "title": "Design Process — Muhammad Dawood, Product Designer (UI/UX)",
+  "description": "A 14-step end-to-end product design methodology combining Figma design systems and Claude AI prototyping workflows.",
+  "canonical": "https://dawood-portfolio.dawoodusman07.workers.dev/process/",
+  "robots": "index, follow, max-image-preview:large",
+  "ogTitle": "Design Process — Muhammad Dawood, Product Designer (UI/UX)",
+  "ogDescription": "A 14-step end-to-end product design methodology combining Figma design systems and Claude AI prototyping workflows.",
+  "ogUrl": "https://dawood-portfolio.dawoodusman07.workers.dev/process/",
+  "twitterTitle": "Design Process — Muhammad Dawood, Product Designer (UI/UX)",
+  "twitterDescription": "A 14-step end-to-end product design methodology combining Figma design systems and Claude AI prototyping workflows.",
+  "jsonld": [
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Muhammad Dawood Usman Farooq",
+      "alternateName": "Dawood",
+      "jobTitle": "Product Designer (UI/UX)",
+      "description": "Product designer (UI/UX) in Lahore, Pakistan, with 7+ years designing web and mobile journeys, design systems and conversion improvements for fintech and insurance. Working remotely with teams worldwide.",
+      "url": "https://dawood-portfolio.dawoodusman07.workers.dev/",
+      "image": "https://dawood-portfolio.dawoodusman07.workers.dev/images/og-image.png",
+      "email": "mailto:dawoodusman07@gmail.com",
+      "sameAs": [
+        "https://www.linkedin.com/in/muhammad-dawood-usman-farooq",
+        "https://www.behance.net/dawoodusman"
+      ],
+      "knowsAbout": [
+        "Product design",
+        "UX design",
+        "UI design",
+        "Fintech UX",
+        "Insurance UX",
+        "Design systems",
+        "Figma",
+        "Working HTML prototypes",
+        "AI-assisted design workflows",
+        "Conversion rate optimisation",
+        "Mobile app UX",
+        "Lottie animation"
+      ],
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Lahore",
+        "addressCountry": "PK"
+      }
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Muhammad Dawood Usman Farooq | Product Designer (UI/UX), Fintech & Insurance",
+      "url": "https://dawood-portfolio.dawoodusman07.workers.dev/"
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "HowTo",
+      "name": "Figma + Claude AI Design & Prototyping Process",
+      "description": "A 14-step end-to-end design methodology combining Figma design systems and Claude AI prototyping workflows.",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "01 Brief & goals",
+          "text": "What I do: Align with stakeholders on the problem, KPIs and constraints. What Claude does: Turns raw notes into a structured problem statement, success metrics and open questions. Output: 1-page brief."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "02 Research",
+          "text": "What I do: Collect user feedback, analytics and competitor flows. What Claude does: Clusters feedback into themes and compares competitor journeys. Output: Insights board."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "03 User flows & IA",
+          "text": "What I do: Decide the flow and key decision points. What Claude does: Suggests edge cases, empty and error states I might miss. Output: Flow diagram."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "name": "04 Wireframes in Figma",
+          "text": "What I do: Build lo-fi layouts in Figma. What Claude does: Drafts UX copy and field-label variations. Output: Lo-fi screens."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 5,
+          "name": "05 Design tokens",
+          "text": "What I do: Build Primitive → Semantic → Component tokens in Figma Variables. What Claude does: Checks naming consistency and WCAG contrast. Output: Token library."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 6,
+          "name": "06 Components",
+          "text": "What I do: Build components with variants and auto layout. What Claude does: Writes component docs and usage rules. Output: Figma component library."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 7,
+          "name": "07 Hi-fi UI",
+          "text": "What I do: Final visual design in light and dark, including micro-interactions and Lottie motion where needed. What Claude does: Polishes copy and reviews accessibility. Output: Hi-fi screens."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 8,
+          "name": "08 Responsive layouts in Figma",
+          "text": "What I do: Design every key screen at Desktop 1440, Tablet 768 and Mobile 375 using auto layout, layout grids and Figma Variables breakpoint modes for spacing and type. What Claude does: Suggests content priority per breakpoint — what stacks, collapses or hides. Output: Frames for all 3 breakpoints."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 9,
+          "name": "09 Figma → Claude",
+          "text": "What I do: Hand Claude the Figma frames and tokens. What Claude does: Reads the layout, tokens and components as structured context. Output: Design context."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 10,
+          "name": "10 Claude → HTML prototype",
+          "text": "What I do: Define prototype scope and interactions. What Claude does: Uses my custom skill rules (design tokens, components, accessibility constraints) to generate an on-brand, accessible, clickable HTML prototype. Output: Working prototype."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 11,
+          "name": "11 Responsive build & device testing",
+          "text": "What I do: Test the prototype on real phones, tablet and desktop. What Claude does: Generates mobile-first HTML with fluid type (clamp()), container queries and 44px tap targets, then fixes issues found at each breakpoint. Output: Prototype that works on every screen size."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 12,
+          "name": "12 Review & iterate",
+          "text": "What I do: Walk stakeholders through the live prototype and collect feedback. What Claude does: Applies feedback to the prototype quickly, so the next review happens on the updated version. Output: Approved flow."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 13,
+          "name": "13 Dev handoff",
+          "text": "What I do: Share Figma Dev Mode specs and a QA checklist. What Claude does: Writes handoff notes, component specs and acceptance criteria. Output: Handoff pack."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 14,
+          "name": "14 QA & iterate",
+          "text": "What I do: Compare the build against the design and review analytics. What Claude does: Produces a visual QA list and next-iteration ideas. Output: Live, improving product."
+        }
+      ]
+    }
+  ]
+}

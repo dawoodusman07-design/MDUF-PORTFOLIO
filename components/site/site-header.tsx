@@ -118,7 +118,7 @@ export function SiteHeader({ home = false, current }: Props) {
     };
   }, [open]);
 
-  const cls = ["site-header", "site-header--orbit", ready && "has-menu", open && "menu-open", scrolled && "is-scrolled", solid && "is-solid"].filter(Boolean).join(" ");
+  const cls = ["site-header", "site-header--orbit", !home && "site-header--page", ready && "has-menu", open && "menu-open", scrolled && "is-scrolled", solid && "is-solid"].filter(Boolean).join(" ");
   const href = (h: string) => (h.startsWith("#") && !home ? `/${h}` : h);
 
   return (
