@@ -49,7 +49,7 @@ export function About({ portrait = true }: { portrait?: boolean }) {
             I&apos;m <span className="hp-title-accent">Dawood.</span>
           </h2>
           <p className="hp-about-text">
-            I&apos;m Muhammad Dawood Usman Farooq, a product designer (UI/UX) based in Lahore, Pakistan, working remotely with teams worldwide. I have designed digital products since 2019: a crypto wallet at NeeoPal, live-streaming and social features at Gather Labs, and from 2024, insurance, travel and lending journeys for the Alfred Holdings group&apos;s online marketplaces.
+            I&apos;m Muhammad Dawood Usman Farooq, a product designer (UI/UX) based in Lahore, Pakistan, working remotely with teams worldwide. I have designed digital products since 2019: a crypto wallet and a translation messenger at NeeoPal, live-streaming and social features at Gather Labs, and from 2024, insurance, travel and lending journeys for the Alfred Holdings group&apos;s online marketplaces.
           </p>
           <p className="hp-about-text">
             I work best on products where a confusing step costs money or trust. I map the journey before drawing a screen, build on design systems, turn designs into working HTML prototypes so decisions get made on something real, and use heatmaps and analytics after launch to see what to improve next. I care about plain language, accessible design and interfaces that load fast on a phone.

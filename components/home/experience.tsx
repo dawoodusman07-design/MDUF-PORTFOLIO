@@ -1,3 +1,4 @@
+import { ExternalLink } from "lucide-react";
 import { EXP_INTRO, ROLES, TRAINING } from "./experience-data";
 
 /*
@@ -39,6 +40,20 @@ export function Experience() {
                       <li key={b}>{b}</li>
                     ))}
                   </ul>
+                  {r.links && (
+                    <ul className="hp-role-links" role="list">
+                      {r.links.map((l) => (
+                        <li key={l.href}>
+                          <a href={l.href} target="_blank" rel="noopener noreferrer">
+                            {l.sr ? <span aria-hidden="true">{l.label}</span> : l.label}
+                            {l.sr && <span className="sr-only">{l.sr}</span>}
+                            <span className="sr-only"> (opens in a new tab)</span>
+                            <ExternalLink aria-hidden="true" />
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                   <p className="hp-means">
                     <span>What it means for you</span> {r.means}
                   </p>

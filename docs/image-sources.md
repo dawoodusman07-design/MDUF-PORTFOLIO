@@ -22,3 +22,20 @@ Google Play listing (https://play.google.com/store/apps/details?id=com.myalfred.
 Neeo Wallet card: existing case-study images, unchanged:
 - public/images/optimized/case-study-neeo-wallet-img-wallets-320 / -640 (.avif, .webp)
 - public/images/optimized/case-study-neeo-wallet-img-pair-chart-320 / -640 (.avif, .webp)
+
+## Neeo Messenger (NeeoPal)
+
+Store listings (public, checked 17 December 2026):
+- App Store: https://apps.apple.com/us/app/neeo-messenger-with-translator/id629518300
+- Google Play: https://play.google.com/store/apps/details?id=com.neeo.chatmessenger.ui
+- NeeoPal website: https://neeopal.com/
+
+No image has been taken yet. The rule for this card: only public App Store listing screenshots, skipping any that shows a real person's name, photo or a phone number. All six iPhone screenshots on the App Store listing were reviewed (Playwright, logged out) and every one shows photos of people, and most show names, so none qualifies:
+1. LIVE Streaming: a streamer's photo and name
+2. Group Calls: video tiles with people's photos
+3. HD Audio and video calls: people's photos
+4. Social Feed: photos and names ("Cassie Donk", "Sara Smith", "Johan Smith")
+5. HD Video Streaming: a photo and a name
+6. Text Translation: profile photos and names in the chat ("David", "Jenny", "Jennifer Aniston")
+
+Until a screen is approved, the card shows a plain decorative chat visual (CSS only, no product UI).

@@ -6,7 +6,8 @@
   Alfred Holdings products show screenshots of their public live home pages
   (logged out) and the public App Store listing only, never logged-in screens,
   staging, internal tools or analytics. Sources: docs/image-sources.md.
-  Neeo Wallet uses its existing case-study screens.
+  Neeo Wallet uses its existing case-study screens. Neeo Messenger may only use
+  public App Store listing screens that show no real person's name, photo or number.
 */
 
 export type WorkLink = { label: string; href: string; srLabel: string };
@@ -51,6 +52,17 @@ export type WorkCard =
       href: string;
       cta: string;
       phones: [PhoneImage, PhoneImage];
+    }
+  | {
+      id: string;
+      kind: "app";
+      title: string;
+      role: string;
+      body: string[];
+      /* Screens from the app's public store listing, shown in phone frames. Until
+         approved screens exist, the card shows a plain decorative chat visual. */
+      listing?: { phones: PhoneImage[]; caption: string };
+      links: WorkLink[]; // the first is the card's main link
     }
   | {
       id: string;
@@ -142,6 +154,18 @@ export const WORK_CARDS: WorkCard[] = [
     phones: [
       { base: "/images/optimized/case-study-neeo-wallet-img-wallets", widths: [320, 640], width: 675, height: 1462, alt: "Neeo Wallet wallets screen with stacked, color-coded wallet cards" },
       { base: "/images/optimized/case-study-neeo-wallet-img-pair-chart", widths: [320, 640], width: 675, height: 1462, alt: "ETH to NEEO pair with a price chart and order lists" },
+    ],
+  },
+  {
+    id: "neeo-messenger",
+    kind: "app",
+    title: "Neeo Messenger",
+    role: "UI/UX Designer · NeeoPal",
+    body: ["Chat app with real-time translation, calls and nearby users. Designed from scratch at NeeoPal."],
+    // listing: { caption: "Public App Store listing", phones: [...] }  (see docs/image-sources.md)
+    links: [
+      { label: "App Store", href: "https://apps.apple.com/us/app/neeo-messenger-with-translator/id629518300", srLabel: ext("Neeo Messenger on the App Store") },
+      { label: "Google Play", href: "https://play.google.com/store/apps/details?id=com.neeo.chatmessenger.ui", srLabel: ext("Neeo Messenger on Google Play") },
     ],
   },
   {

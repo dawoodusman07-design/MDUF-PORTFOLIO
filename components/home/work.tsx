@@ -1,12 +1,19 @@
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { SectionHead } from "./section-head";
 import { WorkCarousel } from "./work-carousel";
-import { WORK_CARDS, type PhoneImage, type Shots, type WorkCard } from "./work-data";
+import {
+  WORK_CARDS,
+  type PhoneImage,
+  type Shots,
+  type WorkCard,
+} from "./work-data";
 
 const W = "/images/work/";
-const srcset = (base: string, a: number, b: number, ext: string) => `${base}-${a}.${ext} 1x, ${base}-${b}.${ext} 2x`;
+const srcset = (base: string, a: number, b: number, ext: string) =>
+  `${base}-${a}.${ext} 1x, ${base}-${b}.${ext} 2x`;
 /* Below 640 the phone is shown alone at about 60% of the card, so it gets a larger file. */
-const phoneSet = (base: string, ext: string) => `${base}-130.${ext} 130w, ${base}-260.${ext} 260w, ${base}-520.${ext} 520w`;
+const phoneSet = (base: string, ext: string) =>
+  `${base}-130.${ext} 130w, ${base}-260.${ext} 260w, ${base}-520.${ext} 520w`;
 const PHONE_SIZES = "(max-width: 639px) 60vw, 130px";
 
 /*
@@ -27,7 +34,10 @@ function Mockup({ s, eager }: { s: Shots; eager: boolean }) {
             <i />
           </span>
           <picture>
-            <source type="image/avif" srcSet={srcset(W + s.desktop, 400, 800, "avif")} />
+            <source
+              type="image/avif"
+              srcSet={srcset(W + s.desktop, 400, 800, "avif")}
+            />
             <img
               src={`${W}${s.desktop}-400.webp`}
               srcSet={srcset(W + s.desktop, 400, 800, "webp")}
@@ -40,9 +50,17 @@ function Mockup({ s, eager }: { s: Shots; eager: boolean }) {
             />
           </picture>
         </div>
-        <div className={s.phoneKind === "phone" ? "hp-mock-phone" : "hp-mock-listing"}>
+        <div
+          className={
+            s.phoneKind === "phone" ? "hp-mock-phone" : "hp-mock-listing"
+          }
+        >
           <picture>
-            <source type="image/avif" srcSet={phoneSet(W + s.phone, "avif")} sizes={PHONE_SIZES} />
+            <source
+              type="image/avif"
+              srcSet={phoneSet(W + s.phone, "avif")}
+              sizes={PHONE_SIZES}
+            />
             <img
               src={`${W}${s.phone}-130.webp`}
               srcSet={phoneSet(W + s.phone, "webp")}
@@ -61,28 +79,50 @@ function Mockup({ s, eager }: { s: Shots; eager: boolean }) {
   );
 }
 
-/* Neeo Wallet: two existing case-study screens in plain phone frames. */
-function Phones({ phones }: { phones: [PhoneImage, PhoneImage] }) {
+/* Two screens in plain phone frames (Neeo Wallet; Neeo Messenger once its listing screens are approved). */
+function Phones({
+  phones,
+  bare = false,
+}: {
+  phones: [PhoneImage, PhoneImage];
+  bare?: boolean;
+}) {
+  const stage = (
+    <div className="hp-mock-stage">
+      {phones.map((p, i) => (
+        <div
+          key={p.base}
+          className={`hp-mock-phone hp-mock-phone--${i ? "b" : "a"}`}
+        >
+          <picture>
+            <source
+              type="image/avif"
+              srcSet={`${p.base}-${p.widths[0]}.avif 1x, ${p.base}-${p.widths[1]}.avif 2x`}
+            />
+            <img
+              src={`${p.base}-${p.widths[0]}.webp`}
+              srcSet={`${p.base}-${p.widths[0]}.webp 1x, ${p.base}-${p.widths[1]}.webp 2x`}
+              width={p.width}
+              height={p.height}
+              alt={p.alt}
+              loading="lazy"
+              decoding="async"
+            />
+          </picture>
+        </div>
+      ))}
+    </div>
+  );
+  return bare ? stage : <div className="hp-mock hp-mock--phones">{stage}</div>;
+}
+
+/* Neeo Messenger until approved listing screens exist: three plain chat bubbles, decorative only. */
+function ChatArt() {
   return (
-    <div className="hp-mock hp-mock--phones">
-      <div className="hp-mock-stage">
-        {phones.map((p, i) => (
-          <div key={p.base} className={`hp-mock-phone hp-mock-phone--${i ? "b" : "a"}`}>
-            <picture>
-              <source type="image/avif" srcSet={`${p.base}-${p.widths[0]}.avif 1x, ${p.base}-${p.widths[1]}.avif 2x`} />
-              <img
-                src={`${p.base}-${p.widths[0]}.webp`}
-                srcSet={`${p.base}-${p.widths[0]}.webp 1x, ${p.base}-${p.widths[1]}.webp 2x`}
-                width={p.width}
-                height={p.height}
-                alt={p.alt}
-                loading="lazy"
-                decoding="async"
-              />
-            </picture>
-          </div>
-        ))}
-      </div>
+    <div className="hp-chat-art" aria-hidden="true">
+      <span className="hp-chat-bubble hp-chat-bubble--in" />
+      <span className="hp-chat-bubble hp-chat-bubble--out" />
+      <span className="hp-chat-bubble hp-chat-bubble--in hp-chat-bubble--short" />
     </div>
   );
 }
@@ -120,12 +160,83 @@ function Card({ c, index }: { c: WorkCard; index: number }) {
           ))}
         </div>
         <p className="hp-card-links">
-          <a className="hp-card-main hp-link" href={main.href} target="_blank" rel="noopener noreferrer" aria-label={main.srLabel}>
+          <a
+            className="hp-card-main hp-link"
+            href={main.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={main.srLabel}
+          >
             {main.label}
             <ArrowUpRight aria-hidden="true" />
           </a>
           {rest.map((l) => (
-            <a key={l.href} className="hp-link hp-link--quiet" href={l.href} target="_blank" rel="noopener noreferrer" aria-label={l.srLabel}>
+            <a
+              key={l.href}
+              className="hp-link hp-link--quiet"
+              href={l.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={l.srLabel}
+            >
+              {l.label}
+              <ArrowUpRight aria-hidden="true" />
+            </a>
+          ))}
+        </p>
+      </article>
+    );
+  }
+  if (c.kind === "app") {
+    const [main, ...rest] = c.links;
+    return (
+      <article className="hp-card hp-card--product" data-cursor="Visit">
+        {c.listing ? (
+          <div className="hp-card-art hp-card-art--shots">
+            <figure className="hp-mock hp-mock--phones">
+              <Phones
+                phones={c.listing.phones as [PhoneImage, PhoneImage]}
+                bare
+              />
+              <figcaption className="hp-mock-cap">
+                {c.listing.caption}
+              </figcaption>
+            </figure>
+          </div>
+        ) : (
+          <div className="hp-card-art">
+            <ChatArt />
+          </div>
+        )}
+        <div className="hp-card-body">
+          <p className="hp-card-label">{c.role}</p>
+          <h3 className="hp-card-title">{c.title}</h3>
+          {c.body.map((p, i) => (
+            <p key={i} className="hp-card-text">
+              {p}
+            </p>
+          ))}
+        </div>
+        <p className="hp-card-links">
+          <a
+            className="hp-card-main hp-link"
+            href={main.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={main.srLabel}
+          >
+            {main.label}
+            <ArrowUpRight aria-hidden="true" />
+          </a>
+          {rest.map((l) => (
+            <a
+              key={l.href}
+              className="hp-link hp-link--quiet"
+              href={l.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={l.srLabel}
+            >
               {l.label}
               <ArrowUpRight aria-hidden="true" />
             </a>
@@ -178,7 +289,11 @@ function Card({ c, index }: { c: WorkCard; index: number }) {
 
 export function Work() {
   return (
-    <section className="hp-panel hp-panel--navy900 hp-panel--work on-navy" id="work" aria-labelledby="work-heading">
+    <section
+      className="hp-panel hp-panel--navy900 hp-panel--work on-navy"
+      id="work"
+      aria-labelledby="work-heading"
+    >
       <div className="hp-wrap">
         <SectionHead
           id="work-heading"
@@ -188,7 +303,10 @@ export function Work() {
           intro="These are live products of the Alfred Holdings group. I have designed for them through myAlfred L.L.C. They are shown here as experience, not as client projects."
         />
       </div>
-      <WorkCarousel label="Selected work" titles={WORK_CARDS.map((c) => c.title)}>
+      <WorkCarousel
+        label="Selected work"
+        titles={WORK_CARDS.map((c) => c.title)}
+      >
         {WORK_CARDS.map((c, i) => (
           <Card key={c.id} c={c} index={i} />
         ))}

@@ -11,6 +11,7 @@ export type Role = {
   place: string;
   title: string;
   products?: string;
+  links?: { label: string; href: string; sr?: string }[];
   summary: string;
   bullets: string[];
   means: string;
@@ -78,6 +79,12 @@ export const ROLES: Role[] = [
     bullets: [
       "Owned end-to-end UX/UI for Neeo Wallet (crypto wallet) and Neeo Messenger (multilingual messaging with translation).",
       "Designed the company website and produced motion/video content, the foundation of the fintech and crypto work.",
+      "Designed Neeo Messenger from scratch: chat with real-time translation, voice and group calls, stickers and nearby users.",
+    ],
+    links: [
+      { label: "neeopal.com", href: "https://neeopal.com/" },
+      { label: "App Store", href: "https://apps.apple.com/us/app/neeo-messenger-with-translator/id629518300", sr: "Neeo Messenger on the App Store" },
+      { label: "Google Play", href: "https://play.google.com/store/apps/details?id=com.neeo.chatmessenger.ui", sr: "Neeo Messenger on Google Play" },
     ],
     means: "Experience simplifying high-anxiety crypto and cross-border messaging workflows.",
   },
