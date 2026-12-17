@@ -6,6 +6,10 @@ import path from "node:path";
 import jsonLd from "@/legacy/home-jsonld.json";
 import { OrbitHero } from "@/components/ui/orbit-cards-hero";
 import { SiteHeader } from "@/components/site-header";
+import { Marquee } from "@/components/home/marquee";
+import { Work } from "@/components/home/work";
+import { HomeReveal } from "@/components/home/reveal";
+import "@/components/home/home.css";
 
 const SITE = "https://dawood-portfolio.dawoodusman07.workers.dev";
 const TITLE = "Muhammad Dawood Usman Farooq | Product Designer (UI/UX), Fintech & Insurance";
@@ -31,8 +35,9 @@ export const metadata: Metadata = {
 };
 
 /*
-  The home page is moving to React section by section. The header and hero are React
-  (components/site-header.tsx, components/ui/orbit-cards-hero.tsx); everything else is still today's
+  The home page is moving to React section by section. The header, hero, marquee and
+  Selected work are React (components/site-header.tsx, components/ui/orbit-cards-hero.tsx,
+  components/home/); everything else is still today's
   markup, read at build time from legacy/home-body.html and styled by the old
   CSS/JS. The file is cut into the part before <main> (skip link),
   the sections inside <main> after the hero, and the part after </main>
@@ -69,9 +74,14 @@ export default function HomePage() {
       <SiteHeader />
       <main id="main">
         <OrbitHero />
+        <div className="hp-stage">
+          <Marquee />
+          <Work />
+        </div>
         <div style={{ display: "contents" }} dangerouslySetInnerHTML={{ __html: legacyMain }} />
       </main>
       <div style={{ display: "contents" }} dangerouslySetInnerHTML={{ __html: legacyBottom }} />
+      <HomeReveal />
       <Script src="/js/site.js" strategy="afterInteractive" />
       <Script src="/js/home.js" strategy="afterInteractive" />
     </>
