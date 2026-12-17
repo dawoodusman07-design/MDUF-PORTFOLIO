@@ -16,6 +16,7 @@ import { FAQ_JSONLD } from "@/components/home/faq-data";
 import { Contact } from "@/components/home/contact";
 import { SiteFooter } from "@/components/home/site-footer";
 import { ScrollVars } from "@/components/home/scroll-vars";
+import "./site-base.css";
 import "@/components/home/home.css";
 
 const SITE = "https://dawood-portfolio.dawoodusman07.workers.dev";
@@ -44,8 +45,9 @@ export const metadata: Metadata = {
 /*
   The home page is fully React: header, hero (components/ui/orbit-cards-hero.tsx) and
   every section after it (components/home/). site.js still runs Pause all motion,
-  the header state and the Alt+G grid; site.css and home.css still style parts of
-  the header and hero until Step 2.5.
+  the header state and the Alt+G grid (moves into React in Stage 3). Styles:
+  app/globals.css (Tailwind), app/site-base.css (tokens, header, buttons, motion
+  off) and components/home/home.css. "/" no longer loads public/css/*.
 */
 const CUTOUT_AVIF = "/images/dawood-cutout-420.avif 420w, /images/dawood-cutout-640.avif 640w, /images/dawood-cutout-1024.avif 1024w";
 
@@ -59,8 +61,6 @@ export default function HomePage() {
 
   return (
     <>
-      <link rel="stylesheet" href="/css/site.css" precedence="legacy" />
-      <link rel="stylesheet" href="/css/home.css" precedence="legacy" />
       {[...jsonLd, FAQ_JSONLD].map((obj, i) => (
         <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(obj) }} />
       ))}

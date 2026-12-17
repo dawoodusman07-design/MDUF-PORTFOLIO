@@ -35,10 +35,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         {children}
 
-        {/* Google tag (gtag.js) */}
-        <Script src="https://www.googletagmanager.com/gtag/js?id=G-NKSBVFQJKS" strategy="lazyOnload" />
+        {/* Google tag (GA4). The queue starts at once; gtag.js itself loads on the
+            first scroll, tap, click or key press, so it stays off the critical path
+            (Step 2.5, mobile Lighthouse). The queued page_view is sent when it loads. */}
         <Script id="gtag-init" strategy="lazyOnload">
-          {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-NKSBVFQJKS');`}
+          {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-NKSBVFQJKS');(function(){var ev=['scroll','pointerdown','keydown','touchstart'],done=false;function load(){if(done)return;done=true;ev.forEach(function(e){removeEventListener(e,load,true)});var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-NKSBVFQJKS';document.head.appendChild(s);}ev.forEach(function(e){addEventListener(e,load,{capture:true,passive:true,once:true})});})();`}
         </Script>
 
         {/* Microsoft Clarity (form inputs carry data-clarity-mask). Don't give this

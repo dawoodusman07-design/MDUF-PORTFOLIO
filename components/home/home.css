@@ -538,7 +538,7 @@ html[data-motion="paused"] .hp-tl-line span{transform:none}
 .hp-connect-list li+li{border-top:1px solid rgba(255,255,255,.1)}
 .hp-connect-list a{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:16px;min-height:64px;padding:10px 0;color:var(--on-navy);text-decoration:none}
 .hp-connect-label{grid-column:1;font:600 .8125rem/1.4 var(--font-body);color:var(--slate-300)}
-.hp-connect-val{grid-column:1;font:700 1rem/1.4 var(--font-body);overflow-wrap:anywhere}
+.hp-connect-val{grid-column:1;font:700 1rem/1.4 var(--font-body);overflow-wrap:break-word}
 .hp-connect-list svg{grid-column:2;grid-row:1 / span 2;width:20px;height:20px;color:var(--accent);transition:transform .25s var(--ease-out)}
 .hp-connect-list a:hover .hp-connect-val{text-decoration:underline;text-underline-offset:4px}
 .hp-connect-list a:hover svg{transform:translate(2px,-2px)}
@@ -559,6 +559,8 @@ html[data-motion="paused"] .hp-tl-line span{transform:none}
 @media (min-width:1024px){.hp-footer-links{justify-content:center}}
 .hp-footer-links a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0;border-radius:8px;color:var(--on-navy);font:600 .9375rem/1 var(--font-body);text-decoration:none}
 .hp-footer-links a:hover{color:var(--accent);text-decoration:underline;text-underline-offset:4px}
+/* Under 640 the six links don't fit on one line: two even rows of three. */
+@media (max-width:639.98px){.hp-footer-links{display:grid;grid-template-columns:repeat(3,max-content);gap:0 32px}.hp-footer-links a{justify-content:flex-start}}
 .hp-footer-motion{justify-self:start}
 .hp-footer-bottom{display:grid;gap:12px;padding-top:24px;font-size:.875rem;line-height:1.6}
 @media (min-width:1024px){.hp-footer-bottom{grid-template-columns:minmax(0,1fr) auto;gap:48px}}
@@ -575,3 +577,18 @@ html[data-motion="paused"] .hp-tl-line span{transform:none}
 .hp-role-links a{display:inline-flex;align-items:center;gap:6px;min-height:44px;font:700 .875rem/1.2 var(--font-body);color:var(--accent-ink);text-decoration:underline;text-decoration-color:rgba(163,82,0,.35);text-underline-offset:4px}
 .hp-role-links a:hover{text-decoration-color:currentColor}
 .hp-role-links svg{width:15px;height:15px;flex:none}
+/* Too narrow for all three on one line (they need ~354px): two even columns. */
+@media (max-width:479.98px){.hp-role-links{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}}
+
+/* Card footers line up: text links get the button's 48px height; the chat visual matches the phones' box. */
+.hp-card-links .hp-link{min-height:48px}
+.hp-card-links .hp-btn{margin:0;align-self:center}
+.hp-card-art--chat{aspect-ratio:480/304}
+/* Under 768 (one card in view) the chat art takes the spare height of the card,
+   which is paired with the taller Neeo Wallet card; the bubbles keep their
+   proportions, centred in it. From 768 the art matches the Wallet art, so the
+   headings line up and the spare space sits above the links. */
+@media (max-width:767.98px){
+  .hp-card-art--chat{flex:1 0 auto}
+  .hp-card-art--chat .hp-chat-art{inset:50% 0 auto;translate:0 -50%;aspect-ratio:480/304}
+}

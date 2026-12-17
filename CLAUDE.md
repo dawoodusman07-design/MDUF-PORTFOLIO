@@ -11,8 +11,8 @@ This repository holds the redesign of Muhammad Dawood Usman Farooq's portfolio w
 - The new site is built in React: Next.js (App Router) + TypeScript + Tailwind CSS v4 + shadcn/ui structure, animated with `motion`, icons from `lucide-react`. This overrides the "static HTML in public/" rule in docs/portfolio-revamp-prompt.md for new and rebuilt pages.
 - `output: "export"` + `trailingSlash: true`: `npm run build` writes one real HTML file per URL into out/, which the Worker serves. No server code, no Next.js image optimisation.
 - Migrate page by page without losing any. Pages not yet rebuilt stay as the old static files in public/ (Next copies them into out/ unchanged). React owns only `/` so far.
-- The home page is fully React (components/home/). It still loads public/css/site.css + home.css and public/js/site.js (Pause all motion, header, Alt+G grid) until Step 2.5 removes what it no longer needs.
-- Tailwind runs without Preflight while legacy markup exists (see app/globals.css).
+- The home page is fully React (components/home/). Its styles are app/globals.css (Tailwind), app/site-base.css (tokens, header, buttons, motion off, the parts of site.css it uses) and components/home/home.css; it no longer loads public/css/*. It still runs public/js/site.js (Pause all motion, header, Alt+G grid) until Stage 3 moves that into React.
+- Tailwind runs with Preflight (since Step 2.5). Old pages in public/ keep their own public/css/site.css and home.css; don't delete those.
 - scripts/postbuild.mjs restores public/404.html as out/404.html after each build.
 - Preview: `npm run build && npx wrangler dev`.
 

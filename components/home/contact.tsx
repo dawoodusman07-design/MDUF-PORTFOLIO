@@ -37,7 +37,17 @@ export function Contact() {
               <li key={l.label}>
                 <a href={l.href} {...(l.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
                   <span className="hp-connect-label">{l.label}</span>
-                  <span className="hp-connect-val">{l.value}</span>
+                  <span className="hp-connect-val">
+                    {/* Break an email before the @, never inside a word */}
+                    {l.value.includes("@") ? (
+                      <>
+                        {l.value.split("@")[0]}
+                        <wbr />@{l.value.split("@")[1]}
+                      </>
+                    ) : (
+                      l.value
+                    )}
+                  </span>
                   {l.external && <span className="sr-only"> (opens in a new tab)</span>}
                   <ArrowUpRight aria-hidden="true" />
                 </a>

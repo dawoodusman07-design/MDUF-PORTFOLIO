@@ -77,9 +77,11 @@ export const ROLES: Role[] = [
     title: "UI/UX Designer | Video Animator",
     summary: "Multilingual messaging and cryptocurrency ecosystem.",
     bullets: [
-      "Owned end-to-end UX/UI for Neeo Wallet (crypto wallet) and Neeo Messenger (multilingual messaging with translation).",
-      "Designed the company website and produced motion/video content, the foundation of the fintech and crypto work.",
       "Designed Neeo Messenger from scratch: chat with real-time translation, voice and group calls, stickers and nearby users.",
+      "Designed the Neeo Wallet crypto app end to end: wallets, token transfers and exchange.",
+      "Made wireframes and clickable prototypes to test flows before development.",
+      "Designed the company website, social media posts and ads.",
+      "Produced motion content: logo animations, intros and outros, feature teasers, GIFs and explainer videos.",
     ],
     links: [
       { label: "neeopal.com", href: "https://neeopal.com/" },

@@ -24,7 +24,7 @@ const motionOff = () =>
 export function WorkCarousel({ label, titles, children }: { label: string; titles: string[]; children: ReactNode }) {
   const slides = Children.toArray(children);
   const count = slides.length;
-  const scroller = useRef<HTMLUListElement>(null);
+  const scroller = useRef<HTMLDivElement>(null);
   const bar = useRef<HTMLSpanElement>(null);
   const cursor = useRef<HTMLSpanElement>(null);
   const [index, setIndex] = useState(0);
@@ -44,8 +44,28 @@ export function WorkCarousel({ label, titles, children }: { label: string; title
     if (!el) return;
     let raf = 0;
     const narrow = matchMedia("(max-width: 767.98px)");
+    let lastW = -1;
+    // Cards with the same data-pair (the two Neeo cards) share one height under
+    // 768, so their links line up. From 768 up the track stretches all cards.
+    const pair = () => {
+      const groups = new Map<string, HTMLElement[]>();
+      el.querySelectorAll<HTMLElement>("[data-pair]").forEach((c) => {
+        c.style.minHeight = "";
+        const k = c.dataset.pair as string;
+        groups.set(k, [...(groups.get(k) ?? []), c]);
+      });
+      if (!narrow.matches) return;
+      groups.forEach((cards) => {
+        const h = Math.max(...cards.map((c) => c.offsetHeight));
+        cards.forEach((c) => (c.style.minHeight = `${h}px`));
+      });
+    };
     const update = () => {
       raf = 0;
+      if (el.clientWidth !== lastW) {
+        lastW = el.clientWidth;
+        pair();
+      }
       const max = el.scrollWidth - el.clientWidth;
       const x = el.scrollLeft;
       const offs = offsets();
@@ -139,7 +159,7 @@ export function WorkCarousel({ label, titles, children }: { label: string; title
 
   return (
     <div className="hp-car" data-rv>
-      <ul
+      <div
         ref={scroller}
         className="hp-car-track"
         role="region"
@@ -149,11 +169,11 @@ export function WorkCarousel({ label, titles, children }: { label: string; title
         onKeyDown={onKeyDown}
       >
         {slides.map((s, i) => (
-          <li key={i} className="hp-car-slide" role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${count}`}>
+          <div key={i} className="hp-car-slide" role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${count}`}>
             {s}
-          </li>
+          </div>
         ))}
-      </ul>
+      </div>
 
       <div className="hp-wrap hp-car-bar">
         <span className="hp-car-progress" aria-hidden="true">

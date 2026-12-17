@@ -190,7 +190,7 @@ function Card({ c, index }: { c: WorkCard; index: number }) {
   if (c.kind === "app") {
     const [main, ...rest] = c.links;
     return (
-      <article className="hp-card hp-card--product" data-cursor="Visit">
+      <article className="hp-card hp-card--product" data-cursor="Visit" data-pair="neeo">
         {c.listing ? (
           <div className="hp-card-art hp-card-art--shots">
             <figure className="hp-mock hp-mock--phones">
@@ -204,7 +204,7 @@ function Card({ c, index }: { c: WorkCard; index: number }) {
             </figure>
           </div>
         ) : (
-          <div className="hp-card-art">
+          <div className="hp-card-art hp-card-art--chat">
             <ChatArt />
           </div>
         )}
@@ -247,7 +247,7 @@ function Card({ c, index }: { c: WorkCard; index: number }) {
   }
   if (c.kind === "case") {
     return (
-      <article className="hp-card hp-card--case" data-cursor="View case">
+      <article className="hp-card hp-card--case" data-cursor="View case" data-pair="neeo">
         <div className="hp-card-art hp-card-art--shots">
           <Phones phones={c.phones} />
         </div>
@@ -258,7 +258,7 @@ function Card({ c, index }: { c: WorkCard; index: number }) {
           {c.scope && <p className="hp-card-scope">{c.scope}</p>}
         </div>
         <p className="hp-card-links">
-          <a className="hp-card-main btn btn-primary" href={c.href}>
+          <a className="hp-card-main hp-btn" href={c.href}>
             <span>{c.cta}</span>
             <span className="sr-only">: {c.title}</span>
             <ArrowRight aria-hidden="true" />
@@ -300,7 +300,7 @@ export function Work() {
           eyebrow="Selected work"
           lead="Live products I have"
           accent="designed for"
-          intro="These are live products of the Alfred Holdings group. I have designed for them through myAlfred L.L.C. They are shown here as experience, not as client projects."
+          intro="Live products from my roles at NeeoPal and the Alfred Holdings group. The Alfred Holdings products are shown as experience through myAlfred L.L.C., not as client projects."
         />
       </div>
       <WorkCarousel

@@ -1,18 +1,14 @@
 /*
-  Tailwind without Preflight (its base reset). The old home sections and pages
-  rely on browser defaults (e.g. list bullets) plus site.css; Preflight changed
-  them. Turn Preflight back on once the last legacy section is rebuilt:
-  replace the two lines below with @import "tailwindcss";
+  Tailwind with Preflight (its base reset), on since Step 2.5: the home page is
+  fully React. Old static pages in public/ don't load this file.
 */
-@layer theme, base, components, utilities;
-@import "tailwindcss/theme.css" layer(theme);
-@import "tailwindcss/utilities.css" layer(utilities);
+@import "tailwindcss";
 @import "tw-animate-css";
 
 /*
-  Brand tokens. Same values as public/css/site.css (the source of truth while
-  old pages still use it). Tailwind's own CSS sits in cascade layers, so the
-  unlayered site.css always wins where the two disagree.
+  Brand tokens. Same values as app/site-base.css and public/css/site.css (old
+  pages). Tailwind's own CSS sits in cascade layers, so the unlayered
+  site-base.css and home.css win where they disagree.
 */
 @layer base {
   :root {
@@ -43,7 +39,7 @@
   }
 }
 
-/* next/font/local families replace the @font-face names used by site.css */
+/* next/font/local families (app/layout.tsx) */
 html:root {
   --font-display: var(--font-jakarta), system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-body: var(--font-jakarta), system-ui, -apple-system, "Segoe UI", sans-serif;
