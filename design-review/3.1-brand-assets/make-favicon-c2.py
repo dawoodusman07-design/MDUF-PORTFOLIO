@@ -27,6 +27,10 @@ def svg(diamond, emb, top=(6,25), bot=(39,58), L=7, R=57):
     s=f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><title>MD UF</title><rect width="64" height="64" rx="12" fill="#0C0E1A"/>{letters}{div}</svg>'
     return re.sub(r'-?\d+\.\d+',lambda m:('%.2f'%float(m.group())).rstrip('0').rstrip('.'),s)
 # C2: tall, heavy letters (about 81% of the width); 16 px without the diamond, 32 px with it
+import sys
+if len(sys.argv)>1:
+    a=[float(x) for x in sys.argv[1:]]  # L R t0 t1 b0 b1 emb
+    open('favicon-c2-32.svg','w').write(svg(True,a[6],(a[2],a[3]),(a[4],a[5]),a[0],a[1])); print('32 only'); raise SystemExit
 open('favicon-c2-16.svg','w').write(svg(False,3.4,(3,25),(39,61),6,58))
 open('favicon-c2-32.svg','w').write(svg(True,2.4,(3,25),(39,61),6,58))
 print('ok')

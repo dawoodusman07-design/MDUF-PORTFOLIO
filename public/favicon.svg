@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <title>MDUF</title>
-  <rect width="64" height="64" rx="12" fill="#0A1628"/>
-  <g fill="#FBF9F1" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="27" text-anchor="middle">
-    <text x="32" y="28.5" textLength="50" lengthAdjust="spacingAndGlyphs">MD</text>
-    <text x="32" y="58" textLength="46" lengthAdjust="spacingAndGlyphs">UF</text>
-  </g>
-  <rect x="10" y="32" width="44" height="3" rx="1.5" fill="#F7941D"/>
-</svg>
