@@ -38,7 +38,9 @@ export function HomeReveal() {
           io.unobserve(e.target);
         }
       },
-      { rootMargin: "0px 0px -12% 0px" },
+      // Reveal as soon as any part of an element is on screen. (A -12% bottom margin used to
+      // leave content in the bottom eighth of the screen hidden when scrolling stopped there.)
+      { rootMargin: "0px" },
     );
     pending.forEach((el) => io.observe(el));
     return () => io.disconnect();
