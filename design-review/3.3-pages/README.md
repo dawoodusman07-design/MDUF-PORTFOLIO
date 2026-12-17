@@ -21,14 +21,22 @@ URLs, titles, descriptions, canonicals, Open Graph, Twitter and JSON-LD are the 
 - /motion/ H1: "Motion & Video Craft" → "Motion & video craft". Card titles are now in sentence case (for example "NEEO Mobile App" → "NEEO mobile app").
 - New on /motion/: heading "Selected motion work" and hint "Scroll to turn the ring, or use the arrow keys on a card."
 
+## Fixes from the 3.3 review
+- /motion/ card copy replaced as given. "Grid animation" is now "Mr. Mahir: Guess & Win contest" (label "Social media animation"). "About company promotion" is now "Company promotion video".
+- Motion card on home and /work/: "Feature walkthroughs, 2D explainers, promotional videos and event edits." /motion/ meta description: "Selected motion graphics, Lottie animations, explainer videos, promotional videos and event edits."
+- Meta titles (title, og:title, twitter:title) in sentence case with " | ", no em dash: home "Muhammad Dawood Usman Farooq | Product designer (UI/UX), fintech & insurance"; "Work | …", "Design process | …", "Motion & video craft | Muhammad Dawood Usman Farooq, product designer (UI/UX)".
+- Ring focus ring: drawn on its own layer just in front of the card, so all four sides show (`motion-ring-focus-1536.png`, `motion-ring-focus-1440.png`).
+- Ring size follows the stage: card width min(28vw, 72% of the height under the bar, 440px), at least 200px. At 1536×900 the card is 434×535, with 32px free below it (before: 78px+). No sideways scroll at 768–1536.
+- `home-motion-card-1536.png` / `-390.png`: the new motion card line.
+
 ## Open points
 - Ring Tok, QUANTUM and Philco Bicycles are hidden until you confirm each one. Six videos show now.
 - All motion cards use navy placeholders until stills are approved.
-- The page meta titles are unchanged from the old pages, so some still use Title Case and an em dash. The /motion/ meta description still mentions "Lottie animations" and "3D product cycles" (the 3D one is Philco, hidden for now). Change them?
 
 ## Checks
 - axe (WCAG 2.2 AA): no violations on all three pages at 390 and 1536.
 - One h1 per page, no skipped heading levels, no sideways scroll at 390, 768 and 1536, no console errors.
 - Without JS, all content is visible.
 - Home page pixel-identical to before at 390/768/1536. Keyboard, motion and shell suites pass.
-- Lighthouse mobile (3 runs, local wrangler dev): performance 78–86 / 87–93 / 83–89 / 92 (home / work / process / motion); accessibility 100, SEO 100, best practices 79 on all four; CLS 0.
+- Lighthouse home, after the fixes (5 mobile runs): performance 86, 89, 83, 84, 88, median 86 (87 at 3.2); FCP 1.2 s, LCP 3.3 s, TBT 294 ms, CLS 0. Home JS 147.1 KiB (146.9 at 3.2). /motion/ median 93.
+- Lighthouse mobile before the fixes (3 runs, local wrangler dev): performance 78–86 / 87–93 / 83–89 / 92 (home / work / process / motion); accessibility 100, SEO 100, best practices 79 on all four; CLS 0.

@@ -179,7 +179,7 @@ export const WORK_CARDS: WorkCard[] = [
     kind: "motion",
     label: "Motion & video",
     title: "Also: motion design & product videos",
-    body: "Commercial animations, 3D product cycles, and documentary video projects.",
+    body: "Feature walkthroughs, 2D explainers, promotional videos and event edits.",
     href: "/motion/",
     cta: "View motion work",
   },
