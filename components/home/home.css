@@ -320,9 +320,11 @@ html[data-motion="paused"] .hp-proc-line span{transform:none}
 
 /* ---------- How I work: pinned (1024+, tall enough, motion on) ---------- */
 @media (min-width:1024px) and (min-height:640px) and (prefers-reduced-motion:no-preference){
-  html:not([data-motion="paused"]) .hp-panel--proc{padding:0}
-  html:not([data-motion="paused"]) .hp-proc{height:360vh}
-  html:not([data-motion="paused"]) .hp-proc-pin{position:sticky;top:0;display:flex;align-items:center;height:100vh;padding:96px 0 40px;box-sizing:border-box}
+  /* The pinned block is only as tall as its content (--pin-h, set by scroll-vars.tsx) and
+     sticks centred in the space below the 72px header, so no empty band is left under it. */
+  html:not([data-motion="paused"]) .hp-panel--proc{padding:96px 0}
+  html:not([data-motion="paused"]) .hp-proc{height:calc(var(--pin-h,600px) + 260vh)}
+  html:not([data-motion="paused"]) .hp-proc-pin{position:sticky;top:max(88px,calc((100vh + 72px - var(--pin-h,600px)) / 2))}
   html:not([data-motion="paused"]) .hp-proc-grid{align-items:center}
   html:not([data-motion="paused"]) .hp-proc-rail{display:block}
   html:not([data-motion="paused"]) .hp-proc-stack{padding-left:0}
@@ -364,10 +366,22 @@ html.rv-ready:not([data-motion="paused"]) .hp-cap[data-rv]{transition:opacity .8
 .hp-mock-phone{padding:4px;border-radius:18px;background:var(--navy-950);
   box-shadow:inset 0 0 0 1.5px var(--navy-700),0 0 0 1px rgba(255,255,255,.1),0 24px 36px -14px rgba(0,0,0,.9)}
 .hp-mock-phone img{border-radius:14px}
-.hp-mock-listing img{border-radius:10px;box-shadow:0 0 0 1px rgba(255,255,255,.14),0 24px 36px -14px rgba(0,0,0,.9)}
+/* The App Store image has no frame drawn around it, but the same corner and shadow as the phones. */
+.hp-mock-listing{border-radius:18px;box-shadow:0 0 0 1px rgba(255,255,255,.1),0 24px 36px -14px rgba(0,0,0,.9)}
+.hp-mock-listing img{border-radius:18px}
 .hp-mock--phones .hp-mock-phone{bottom:auto;width:24%}
 .hp-mock--phones .hp-mock-phone--a{left:24%;right:auto;top:5%}
 .hp-mock--phones .hp-mock-phone--b{left:52%;right:auto;top:11%}
+/* Below 640 the browser frame is too small to read: show the phone alone, larger and centred. */
+@media (max-width:639px){
+  .hp-mock-browser{display:none}
+  .hp-mock-stage{aspect-ratio:auto;display:flex;justify-content:center;gap:4%;padding:24px 0 8px}
+  .hp-mock-phone,.hp-mock-listing{position:relative;inset:auto;width:60%}
+  .hp-mock--phones .hp-mock-phone{width:44%;top:auto}
+  .hp-mock--phones .hp-mock-phone--a{left:auto;top:0}
+  .hp-mock--phones .hp-mock-stage{align-items:flex-start}
+  .hp-mock--phones .hp-mock-phone--b{left:auto;top:auto;margin-top:32px}
+}
 .hp-mock-cap{padding:4px 24px 0;font:500 .75rem/1.4 var(--font-body);color:var(--slate-300)}
 @media (min-width:768px){.hp-mock-cap{padding:4px 32px 0}}
 /* Slight depth on desktop, never with reduced motion or "Pause all motion". */
@@ -387,3 +401,86 @@ html.rv-ready:not([data-motion="paused"]) .hp-cap[data-rv]{transition:opacity .8
 @media (max-width:767.98px){.hp-car-track{transition:height .3s var(--ease-out)}}
 .hp-stack-legend{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:center;flex-wrap:wrap;gap:8px 24px;margin:0;padding:0;list-style:none;
   font:700 .75rem/1.3 var(--font-body);color:var(--ink-muted)}
+
+/* ---------- Experience (Stage 2.3) ---------- */
+.hp-exp{display:grid;gap:48px}
+.hp-exp-intro{margin-top:24px}
+@media (min-width:1024px){
+  .hp-exp{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:80px;align-items:start}
+  .hp-exp-side{position:sticky;top:120px}
+}
+.hp-exp-label{margin:0 0 24px;font:700 .875rem/1.4 var(--font-body);letter-spacing:.01em;color:var(--ink-muted)}
+.hp-tl{position:relative;padding-left:32px}
+@media (min-width:768px){.hp-tl{padding-left:48px}}
+/* The line fills with scroll (--p from scroll-vars.tsx); full when motion is off. */
+.hp-tl-line{position:absolute;left:5px;top:10px;bottom:10px;width:2px;border-radius:2px;background:var(--line);overflow:hidden}
+@media (min-width:768px){.hp-tl-line{left:9px}}
+.hp-tl-line span{position:absolute;inset:0;background:var(--accent-ink);transform-origin:50% 0;transform:scaleY(var(--p,1))}
+@media (prefers-reduced-motion:reduce){.hp-tl-line span{transform:none}}
+html[data-motion="paused"] .hp-tl-line span{transform:none}
+.hp-roles{display:grid;gap:48px;margin:0;padding:0;list-style:none}
+@media (min-width:768px){.hp-roles{gap:64px}}
+.hp-role{position:relative}
+.hp-role-dot{position:absolute;left:-32px;top:5px;width:12px;height:12px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 3px var(--accent-ink)}
+@media (min-width:768px){.hp-role-dot{left:-48px;width:20px;height:20px;top:1px;box-shadow:inset 0 0 0 4px var(--accent-ink)}}
+.hp-role-meta{margin:0 0 8px;font:500 .875rem/1.5 var(--font-body);color:var(--ink-muted)}
+.hp-role-meta strong{font-weight:700;color:var(--ink)}
+.hp-role-title{margin:0 0 8px;font:800 clamp(1.25rem,1.1rem + .6vw,1.5rem)/1.25 var(--font-body);letter-spacing:-.01em;color:var(--ink)}
+.hp-role-products{margin:0 0 12px;font:600 .875rem/1.5 var(--font-body);color:var(--accent-ink)}
+.hp-role-summary{margin:0 0 16px;font-size:1rem;line-height:1.65;color:#4A4540;max-width:62ch}
+.hp-role-list{display:grid;gap:8px;margin:0 0 24px;padding:0;list-style:none}
+.hp-role-list li{position:relative;padding-left:20px;font-size:.9375rem;line-height:1.6;color:#4A4540;max-width:62ch}
+.hp-role-list li::before{content:"";position:absolute;left:2px;top:.7em;width:6px;height:6px;border-radius:50%;background:var(--accent-ink)}
+/* "What it means for you": same typeface as the rest of the page, no monospace. */
+.hp-means{margin:0;padding:16px 20px;border-radius:16px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);
+  font:500 .9375rem/1.6 var(--font-body);color:var(--ink);max-width:62ch}
+.hp-means span{display:block;margin-bottom:4px;font:700 .8125rem/1.4 var(--font-body);letter-spacing:.01em;color:var(--accent-ink)}
+.hp-training{margin-top:64px;padding-top:40px;border-top:1px solid var(--line)}
+.hp-training .hp-role-list{margin:0}
+
+/* ---------- About ---------- */
+.hp-about{display:grid;gap:48px;align-items:center}
+@media (min-width:1024px){.hp-about{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:96px}}
+.hp-about-visual{display:flex;justify-content:center}
+.hp-about-mark{width:min(200px,50%);height:auto;color:var(--on-navy)}
+@media (min-width:1024px){.hp-about-mark{width:min(300px,80%)}}
+.hp-about-visual--portrait{position:relative;justify-self:center;width:min(360px,80%);aspect-ratio:3/4;border-radius:24px;overflow:hidden;
+  background:radial-gradient(90% 70% at 50% 100%,rgba(247,148,29,.22),transparent 70%),var(--navy-800);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+.hp-about-visual--portrait picture{position:absolute;inset:auto 0 0}
+.hp-about-visual--portrait img{display:block;width:100%;height:auto}
+.hp-about-mark--small{position:absolute;right:16px;top:16px;width:64px}
+@media (min-width:1024px){.hp-about-mark--small{width:72px}}
+.hp-about-text{margin:24px 0 0;max-width:62ch;font-size:1.0625rem;line-height:1.7;color:var(--slate-300)}
+.hp-about-text+.hp-about-text{margin-top:16px}
+.hp-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin:40px 0 0;padding:32px 0 0;border-top:1px solid rgba(255,255,255,.12)}
+@media (min-width:768px){.hp-facts{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.hp-facts dt{margin:0 0 4px;font:600 .8125rem/1.4 var(--font-body);color:var(--slate-300)}
+.hp-facts dd{margin:0;font:700 1rem/1.4 var(--font-body);color:var(--on-navy)}
+
+/* ---------- Ways to work ---------- */
+.hp-ways{display:grid;gap:16px;margin:0;padding:0;list-style:none}
+@media (min-width:768px){.hp-ways{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}}
+.hp-way{display:flex;flex-direction:column;padding:24px;border-radius:24px;background:#fff;box-shadow:inset 0 0 0 1px var(--line),0 24px 40px -32px rgba(22,21,19,.35)}
+@media (min-width:1024px){.hp-way{padding:32px}}
+.hp-way .hp-cap-text{margin-bottom:24px}
+.hp-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;align-self:flex-start;margin-top:auto;min-height:48px;padding:0 24px;border-radius:999px;
+  background:var(--accent);color:var(--navy-950);font:700 .9375rem/1 var(--font-body);text-decoration:none;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 12px 24px -12px rgba(247,148,29,.8);transition:background-color .2s var(--ease-out)}
+.hp-btn:hover{background:var(--accent-hover)}
+.hp-btn svg{width:18px;height:18px;flex:none;transition:transform .25s var(--ease-out)}
+.hp-btn:hover svg{transform:translateY(2px)}
+
+/* ---------- FAQ: one open at a time (<details name="faq">) ---------- */
+.hp-panel--faq{background:#F3EEE2}
+.hp-faq{display:grid;gap:40px}
+@media (min-width:1024px){.hp-faq{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:96px;align-items:start}}
+.hp-faq-list{border-top:1px solid var(--line)}
+.hp-faq-item{border-bottom:1px solid var(--line)}
+.hp-faq-item summary{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:64px;padding:16px 0;cursor:pointer;list-style:none}
+.hp-faq-item summary::-webkit-details-marker{display:none}
+.hp-faq-item summary h3{margin:0;font:700 1.0625rem/1.4 var(--font-body);color:var(--ink)}
+.hp-faq-item summary svg{width:22px;height:22px;flex:none;color:var(--accent-ink);transition:transform .25s var(--ease-out)}
+.hp-faq-item[open] summary svg{transform:rotate(45deg)}
+.hp-faq-item summary:hover h3{color:var(--accent-ink)}
+.hp-faq-item p{margin:0;padding:0 48px 24px 0;font-size:1rem;line-height:1.65;color:#4A4540;max-width:62ch}
+@media (prefers-reduced-motion:reduce){.hp-faq-item summary svg,.hp-btn svg{transition:none}}

@@ -1,0 +1,88 @@
+/*
+  Experience copy: today's live roles, word for word, with the brief's changes
+  (myAlfred "From 2024", "Product Designer (UI/UX)"). One change requested in
+  Step 2.3: the em dash in the NeeoPal bullet is now a comma. The training line
+  no longer names myAlfred or a date (CLAUDE.md: no "2026" near myAlfred).
+*/
+export type Role = {
+  org: string;
+  dates: string;
+  place: string;
+  title: string;
+  products?: string;
+  summary: string;
+  bullets: string[];
+  means: string;
+};
+
+export const EXP_INTRO =
+  "I have designed digital products since 2019: a crypto wallet and messenger at NeeoPal, live-streaming and social features at Gather Labs, and from 2024, insurance, travel and lending journeys for the Alfred Holdings group's online marketplaces. Motion and animation run through all of it, from Lottie in product UI to the prototypes I build today.";
+
+export const ROLES: Role[] = [
+  {
+    org: "myAlfred L.L.C.",
+    dates: "From 2024",
+    place: "Remote (UAE)",
+    title: "Product Designer (UI/UX)",
+    products: "InsuranceMarket.ae, HolidayMarket.ae, CreditMarket.ae, myAlfred app",
+    summary:
+      "UI/UX design for the Alfred Holdings group's online marketplaces in the UAE (insurance, travel, and loans and credit cards) and the myAlfred mobile app, working remotely with the product, marketing and technology leads.",
+    bullets: [
+      "InsuranceMarket.ae (online insurance marketplace): designed the business, car, travel, savings and cyber insurance journeys.",
+      "myAlfred app: designed the whole app, now live on Google Play and the App Store, working alongside junior designers.",
+      "HolidayMarket.ae (travel packages): designed the home page and the Trending now, packages, UAE staycations and visa services journeys.",
+      "CreditMarket.ae (loans and credit cards): designed the home page and the credit card, car loan and personal loan journeys.",
+      "Built and maintain a Figma design system and style guide used as a shared reference by product, engineering and marketing.",
+      "Take new features from idea to developer handoff: user flows, wireframes, high-fidelity mockups and working HTML prototypes built with Claude to test interactions before development.",
+      "Delivered Lottie animations, micro-interactions and email templates integrated into live product builds and insurance workflows.",
+    ],
+    means: "Battle-tested judgment on regulated multi-step financial checkouts and enterprise design tokens.",
+  },
+  {
+    org: "Gather Labs",
+    dates: "Sep 2022 – Jun 2024",
+    place: "Lahore, Pakistan",
+    title: "UI/UX Designer | Animator",
+    summary: "Social and live streaming app ecosystem.",
+    bullets: [
+      "Designed features of a social/live platform — live streaming, calls, chat and nearby connections — for MENA & SEA users",
+      "Shipped Lottie animations to production",
+    ],
+    means: "Real-time mobile interaction design paired with lightweight production motion.",
+  },
+  {
+    org: "Ingenious Concepts",
+    dates: "Jun – Aug 2022",
+    place: "Lahore, Pakistan",
+    title: "Video Animator | Editor",
+    summary: "Creative agency and gaming production.",
+    bullets: ["Created game logo animations, launch teasers and promotional video content for gaming projects"],
+    means: "Sharp visual storytelling and motion pacing.",
+  },
+  {
+    org: "Mahir Company",
+    dates: "Feb – Apr 2022",
+    place: "Lahore, Pakistan",
+    title: "Motion Graphic Designer | UX/UI Designer",
+    summary: "On-demand home services platform.",
+    bullets: ["Designed an e-commerce ordering UI and produced product demo videos, animations and ad content"],
+    means: "Conversion-focused mobile ordering flows for everyday consumers.",
+  },
+  {
+    org: "NeeoPal",
+    dates: "Oct 2019 – Feb 2022",
+    place: "Lahore, Pakistan",
+    title: "UI/UX Designer | Video Animator",
+    summary: "Multilingual messaging and cryptocurrency ecosystem.",
+    bullets: [
+      "Owned end-to-end UX/UI for Neeo Wallet (crypto wallet) and Neeo Messenger (multilingual messaging with translation)",
+      "Designed the company website and produced motion/video content, the foundation of the fintech and crypto work",
+    ],
+    means: "Experience simplifying high-anxiety crypto and cross-border messaging workflows.",
+  },
+];
+
+export const TRAINING = [
+  "Certified AI Practitioner, VJAL Institute, Sep 2025.",
+  "Internal product and compliance courses (insurance, AML/KYC, cybersecurity).",
+];

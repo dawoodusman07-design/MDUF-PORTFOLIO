@@ -26,7 +26,7 @@ const shots = (site: string, id: string): Shots => ({
   phone: `${id}-mobile`,
   phoneKind: "phone",
   phoneAlt: `Home page of ${site}, live public version, mobile layout`,
-  caption: "Public site, captured Dec 2026",
+  caption: "Public site",
 });
 
 export type PhoneImage = { base: string; widths: [number, number]; width: number; height: number; alt: string };
@@ -88,7 +88,7 @@ export const WORK_CARDS: WorkCard[] = [
       phone: "myalfred-app-store-1",
       phoneKind: "listing",
       phoneAlt: "myAlfred app screenshot from its public App Store listing",
-      caption: "Public site and App Store listing", // no year: CLAUDE.md keeps "2026" away from myAlfred
+      caption: "Public site and App Store listing",
     },
     body: [
       "On the myAlfred website, I have designed the home page, the insurance product pages, and the Rewards and AlfredCoins pages.",

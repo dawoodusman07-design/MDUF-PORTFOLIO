@@ -11,6 +11,10 @@ import { Work } from "@/components/home/work";
 import { HomeReveal } from "@/components/home/reveal";
 import { Capabilities } from "@/components/home/capabilities";
 import { ProcessStory } from "@/components/home/process-story";
+import { Experience } from "@/components/home/experience";
+import { About } from "@/components/home/about";
+import { WaysFaq } from "@/components/home/ways-faq";
+import { FAQ_JSONLD } from "@/components/home/faq-data";
 import { ScrollVars } from "@/components/home/scroll-vars";
 import "@/components/home/home.css";
 
@@ -39,7 +43,7 @@ export const metadata: Metadata = {
 
 /*
   The home page is moving to React section by section. The header, hero, marquee, Selected work,
-  Capabilities and How I work are React (components/site-header.tsx, components/ui/orbit-cards-hero.tsx,
+  Capabilities, How I work, Experience, About, Ways to work and the FAQ are React (components/site-header.tsx, components/ui/orbit-cards-hero.tsx,
   components/home/); everything else is still today's
   markup, read at build time from legacy/home-body.html and styled by the old
   CSS/JS. The file is cut into the part before <main> (skip link),
@@ -70,7 +74,7 @@ export default function HomePage() {
     <>
       <link rel="stylesheet" href="/css/site.css" precedence="legacy" />
       <link rel="stylesheet" href="/css/home.css" precedence="legacy" />
-      {jsonLd.map((obj, i) => (
+      {[...jsonLd.filter((o) => o["@type"] !== "FAQPage"), FAQ_JSONLD].map((obj, i) => (
         <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(obj) }} />
       ))}
       <div style={{ display: "contents" }} dangerouslySetInnerHTML={{ __html: legacyTop }} />
@@ -82,6 +86,9 @@ export default function HomePage() {
           <Work />
           <Capabilities />
           <ProcessStory />
+          <Experience />
+          <About portrait={process.env.ABOUT_PORTRAIT === "1"} />
+          <WaysFaq />
         </div>
         <div style={{ display: "contents" }} dangerouslySetInnerHTML={{ __html: legacyMain }} />
       </main>

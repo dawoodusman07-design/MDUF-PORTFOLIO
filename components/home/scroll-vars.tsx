@@ -21,15 +21,31 @@ export function ScrollVars() {
     if (!els.length) return;
     let raf = 0;
 
+    /* Sticky child of a pinned scroller: where it sticks and how tall it is. It is only as
+       tall as its content and sticks centred below the header (home.css), so the scroller
+       gets --pin-h to size itself, and progress runs while the child is stuck. */
+    const pinGeom = (el: HTMLElement) => {
+      const pin = el.querySelector<HTMLElement>("[data-pin]");
+      if (!pin) return null;
+      const cs = getComputedStyle(pin);
+      if (cs.position !== "sticky") return null;
+      const h = pin.offsetHeight;
+      if (el.style.getPropertyValue("--pin-h") !== `${h}px`) el.style.setProperty("--pin-h", `${h}px`);
+      return { top: parseFloat(cs.top) || 0, h };
+    };
+
     const update = () => {
       raf = 0;
       const vh = window.innerHeight;
       for (const el of els) {
+        const mode = el.dataset.progress;
+        const g = mode === "pin" ? pinGeom(el) : null; // keeps --pin-h current even when far away
         const r = el.getBoundingClientRect();
         if (r.bottom < -vh || r.top > vh * 2) continue; // far away: skip
-        const mode = el.dataset.progress;
         let p: number;
-        if (mode === "pin") p = clamp(-r.top / Math.max(1, r.height - vh));
+        if (mode === "pin") {
+          p = g ? clamp((g.top - r.top) / Math.max(1, r.height - g.h)) : clamp(-r.top / Math.max(1, r.height - vh));
+        }
         else if (mode === "line") p = clamp((vh * 0.6 - r.top) / Math.max(1, r.height));
         else p = clamp((vh - r.top) / (vh * 0.75));
         el.style.setProperty("--p", p.toFixed(4));
@@ -49,17 +65,17 @@ export function ScrollVars() {
       const a = (e.target as Element).closest<HTMLAnchorElement>("a[data-pin-go]");
       if (!a) return;
       const scroller = a.closest<HTMLElement>('[data-progress="pin"]');
-      const pin = scroller?.querySelector<HTMLElement>("[data-pin]");
-      if (!scroller || !pin || getComputedStyle(pin).position !== "sticky") return; // not pinned: plain anchor
+      const g = scroller && pinGeom(scroller);
+      if (!scroller || !g) return; // not pinned: plain anchor
       e.preventDefault();
       const n = Number(scroller.dataset.steps) || 1;
       const i = Number(a.dataset.pinGo);
       const top = scroller.getBoundingClientRect().top + window.scrollY;
-      const span = scroller.offsetHeight - window.innerHeight;
+      const span = scroller.offsetHeight - g.h;
       const reduce =
         window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
         document.documentElement.dataset.motion === "paused";
-      window.scrollTo({ top: top + span * ((i + 0.5) / n), behavior: reduce ? "auto" : "smooth" });
+      window.scrollTo({ top: top - g.top + span * ((i + 0.5) / n), behavior: reduce ? "auto" : "smooth" });
       document.getElementById(a.hash.slice(1))?.focus({ preventScroll: true });
     };
 

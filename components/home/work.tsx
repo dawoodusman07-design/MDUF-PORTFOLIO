@@ -5,6 +5,9 @@ import { WORK_CARDS, type PhoneImage, type Shots, type WorkCard } from "./work-d
 
 const W = "/images/work/";
 const srcset = (base: string, a: number, b: number, ext: string) => `${base}-${a}.${ext} 1x, ${base}-${b}.${ext} 2x`;
+/* Below 640 the phone is shown alone at about 60% of the card, so it gets a larger file. */
+const phoneSet = (base: string, ext: string) => `${base}-130.${ext} 130w, ${base}-260.${ext} 260w, ${base}-520.${ext} 520w`;
+const PHONE_SIZES = "(max-width: 639px) 60vw, 130px";
 
 /*
   Screenshot mockup drawn in CSS: a plain browser frame with the desktop home page,
@@ -39,10 +42,11 @@ function Mockup({ s, eager }: { s: Shots; eager: boolean }) {
         </div>
         <div className={s.phoneKind === "phone" ? "hp-mock-phone" : "hp-mock-listing"}>
           <picture>
-            <source type="image/avif" srcSet={srcset(W + s.phone, 130, 260, "avif")} />
+            <source type="image/avif" srcSet={phoneSet(W + s.phone, "avif")} sizes={PHONE_SIZES} />
             <img
               src={`${W}${s.phone}-130.webp`}
-              srcSet={srcset(W + s.phone, 130, 260, "webp")}
+              srcSet={phoneSet(W + s.phone, "webp")}
+              sizes={PHONE_SIZES}
               width={130}
               height={s.phoneKind === "phone" ? 281 : 282}
               alt={s.phoneAlt}
