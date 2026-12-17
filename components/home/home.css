@@ -47,13 +47,23 @@
 .hp-mq-row--tools .hp-mq-list li{font:500 .875rem/1.4 var(--font-body);color:var(--slate-300)}
 .hp-mq-row--tools .hp-mq-list li::after{width:4px;height:4px;background:rgba(182,193,210,.45)}
 @media (min-width:1024px){.hp-mq-list li{font-size:1.125rem}.hp-mq-row--tools .hp-mq-list li{font-size:.875rem}}
-.hp-mq:hover .hp-mq-track,.hp-mq:focus-within .hp-mq-track,.hp-mq.is-paused .hp-mq-track{animation-play-state:paused}
+/* Pauses on hover (real hover devices only: a tap would leave a sticky :hover), on keyboard focus,
+   and with its own button. Plain :focus-within kept it paused after a tap on the play button. */
+.hp-mq.is-paused .hp-mq-track,.hp-mq:has(:focus-visible) .hp-mq-track{animation-play-state:paused}
+@media (hover:hover){.hp-mq:hover .hp-mq-track{animation-play-state:paused}}
 .hp-mq-toggle{position:absolute;z-index:2;right:12px;top:50%;translate:0 -50%;display:grid;place-items:center;width:44px;height:44px;padding:0;border-radius:999px;cursor:pointer;
   color:var(--on-navy);background:var(--navy-900);border:1px solid rgba(255,255,255,.18)}
 .hp-mq-toggle:hover{border-color:rgba(255,255,255,.45)}
 .hp-mq-toggle:focus-visible{outline:3px solid var(--orange-200);outline-offset:3px}
 .hp-mq-toggle svg{width:14px;height:14px}
 @keyframes hp-mq{to{transform:translateX(-50%)}}
+/* Below 1024 the pause button gets its own column: the rows stop 12px short of it and fade out
+   at their right edge, so no moving text ever passes under the button. */
+@media (max-width:1023.98px) and (prefers-reduced-motion:no-preference){
+  .hp-mq{padding-right:68px}
+  .hp-mq::after{display:none}
+  .hp-mq-row{-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 90%,transparent)}
+}
 html[data-motion="paused"] .hp-mq-track{animation-play-state:paused}
 /* Reduced motion: no movement; each row wraps into a readable static list. */
 @media (prefers-reduced-motion:reduce){
