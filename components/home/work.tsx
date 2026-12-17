@@ -187,7 +187,7 @@ function Card({ c }: { c: WorkCard }) {
 
 export function Work() {
   return (
-    <section className="hp-panel hp-panel--navy900 on-navy" id="work" aria-labelledby="work-heading">
+    <section className="hp-panel hp-panel--navy900 hp-panel--work on-navy" id="work" aria-labelledby="work-heading">
       <div className="hp-wrap">
         <SectionHead
           id="work-heading"

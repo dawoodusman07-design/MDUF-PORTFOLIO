@@ -16,7 +16,7 @@ export function SectionHead({
   id: string;
   eyebrow: string;
   lead: string;
-  accent: string;
+  accent: ReactNode;
   intro?: ReactNode;
   aside?: ReactNode;
 }) {

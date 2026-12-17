@@ -9,6 +9,9 @@ import { SiteHeader } from "@/components/site-header";
 import { Marquee } from "@/components/home/marquee";
 import { Work } from "@/components/home/work";
 import { HomeReveal } from "@/components/home/reveal";
+import { Capabilities } from "@/components/home/capabilities";
+import { ProcessStory } from "@/components/home/process-story";
+import { ScrollVars } from "@/components/home/scroll-vars";
 import "@/components/home/home.css";
 
 const SITE = "https://dawood-portfolio.dawoodusman07.workers.dev";
@@ -35,8 +38,8 @@ export const metadata: Metadata = {
 };
 
 /*
-  The home page is moving to React section by section. The header, hero, marquee and
-  Selected work are React (components/site-header.tsx, components/ui/orbit-cards-hero.tsx,
+  The home page is moving to React section by section. The header, hero, marquee, Selected work,
+  Capabilities and How I work are React (components/site-header.tsx, components/ui/orbit-cards-hero.tsx,
   components/home/); everything else is still today's
   markup, read at build time from legacy/home-body.html and styled by the old
   CSS/JS. The file is cut into the part before <main> (skip link),
@@ -77,11 +80,14 @@ export default function HomePage() {
         <div className="hp-stage">
           <Marquee />
           <Work />
+          <Capabilities />
+          <ProcessStory />
         </div>
         <div style={{ display: "contents" }} dangerouslySetInnerHTML={{ __html: legacyMain }} />
       </main>
       <div style={{ display: "contents" }} dangerouslySetInnerHTML={{ __html: legacyBottom }} />
       <HomeReveal />
+      <ScrollVars />
       <Script src="/js/site.js" strategy="afterInteractive" />
       <Script src="/js/home.js" strategy="afterInteractive" />
     </>
