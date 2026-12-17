@@ -38,43 +38,5 @@
     "@type": "WebSite",
     "name": "Muhammad Dawood Usman Farooq | Product Designer (UI/UX), Fintech & Insurance",
     "url": "https://dawood-portfolio.dawoodusman07.workers.dev/"
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "Do you use AI?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes. Claude, Gemini and ChatGPT speed up research, drafts, prototypes and routine production work, so you see progress sooner. Every decision, every design choice and everything you receive is reviewed and owned by me."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Are you open to remote and Dubai-based roles?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes. I work remotely from Lahore, Pakistan, with teams worldwide, and I'm open to roles based in Dubai."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "What consulting work do you take on?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Product and UX/UI design for fintech, insurance and SaaS: journey redesigns, design systems, UX and conversion audits with Microsoft Clarity, VWO and Google Analytics, and working HTML prototypes."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "What time zone do you work in?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Pakistan Standard Time (UTC+5), one hour ahead of the UAE. I'm used to working with UAE-based teams and can overlap with Europe."
-        }
-      }
-    ]
   }
 ]

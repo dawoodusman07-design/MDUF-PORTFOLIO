@@ -11,7 +11,7 @@ This repository holds the redesign of Muhammad Dawood Usman Farooq's portfolio w
 - The new site is built in React: Next.js (App Router) + TypeScript + Tailwind CSS v4 + shadcn/ui structure, animated with `motion`, icons from `lucide-react`. This overrides the "static HTML in public/" rule in docs/portfolio-revamp-prompt.md for new and rebuilt pages.
 - `output: "export"` + `trailingSlash: true`: `npm run build` writes one real HTML file per URL into out/, which the Worker serves. No server code, no Next.js image optimisation.
 - Migrate page by page without losing any. Pages not yet rebuilt stay as the old static files in public/ (Next copies them into out/ unchanged). React owns only `/` so far.
-- The home page is moving section by section: sections not yet rebuilt are today's markup in legacy/home-body.html, styled by public/css/site.css + home.css and driven by public/js/*.js.
+- The home page is fully React (components/home/). It still loads public/css/site.css + home.css and public/js/site.js (Pause all motion, header, Alt+G grid) until Step 2.5 removes what it no longer needs.
 - Tailwind runs without Preflight while legacy markup exists (see app/globals.css).
 - scripts/postbuild.mjs restores public/404.html as out/404.html after each build.
 - Preview: `npm run build && npx wrangler dev`.
@@ -19,7 +19,7 @@ This repository holds the redesign of Muhammad Dawood Usman Farooq's portfolio w
 ## Repository layout
 - app/ holds the Next.js routes, layout, fonts (next/font/local from public/fonts) and global CSS.
 - components/ui/ holds UI components (shadcn and 21st.dev installs land here); lib/utils.ts has `cn()`.
-- legacy/ holds old home-page markup and JSON-LD waiting to be rebuilt in React. Not served directly.
+- legacy/ holds the home page's Person and WebSite JSON-LD (the FAQPage is built from components/home/faq-data.ts). Not served directly.
 - public/ is static files copied as they are into out/: old pages, images, fonts, CSS, JS, _redirects. out/ is the build output and is everything that gets served; it is not committed.
 - docs/ holds the brief, the hero direction and the redesign proposal. Never copy these into public/.
 - wrangler.jsonc configures the Worker "dawood-portfolio" (assets directory ./out).

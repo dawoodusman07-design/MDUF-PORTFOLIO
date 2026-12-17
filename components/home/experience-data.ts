@@ -1,8 +1,9 @@
 /*
   Experience copy: today's live roles, word for word, with the brief's changes
-  (myAlfred "From 2024", "Product Designer (UI/UX)"). One change requested in
-  Step 2.3: the em dash in the NeeoPal bullet is now a comma. The training line
-  no longer names myAlfred or a date (CLAUDE.md: no "2026" near myAlfred).
+  (myAlfred "From 2024", "Product Designer (UI/UX)"). Changes Dawood asked for:
+  no em dashes (NeeoPal now has a comma; the Gather Labs bullet is reworded),
+  every bullet ends with a full stop, and the training line no longer names
+  myAlfred or a date (CLAUDE.md: no "2026" near myAlfred).
 */
 export type Role = {
   org: string;
@@ -45,8 +46,8 @@ export const ROLES: Role[] = [
     title: "UI/UX Designer | Animator",
     summary: "Social and live streaming app ecosystem.",
     bullets: [
-      "Designed features of a social/live platform — live streaming, calls, chat and nearby connections — for MENA & SEA users",
-      "Shipped Lottie animations to production",
+      "Designed features of a social and live platform for MENA and SEA users: live streaming, calls, chat and nearby connections.",
+      "Shipped Lottie animations to production.",
     ],
     means: "Real-time mobile interaction design paired with lightweight production motion.",
   },
@@ -56,7 +57,7 @@ export const ROLES: Role[] = [
     place: "Lahore, Pakistan",
     title: "Video Animator | Editor",
     summary: "Creative agency and gaming production.",
-    bullets: ["Created game logo animations, launch teasers and promotional video content for gaming projects"],
+    bullets: ["Created game logo animations, launch teasers and promotional video content for gaming projects."],
     means: "Sharp visual storytelling and motion pacing.",
   },
   {
@@ -65,7 +66,7 @@ export const ROLES: Role[] = [
     place: "Lahore, Pakistan",
     title: "Motion Graphic Designer | UX/UI Designer",
     summary: "On-demand home services platform.",
-    bullets: ["Designed an e-commerce ordering UI and produced product demo videos, animations and ad content"],
+    bullets: ["Designed an e-commerce ordering UI and produced product demo videos, animations and ad content."],
     means: "Conversion-focused mobile ordering flows for everyday consumers.",
   },
   {
@@ -75,8 +76,8 @@ export const ROLES: Role[] = [
     title: "UI/UX Designer | Video Animator",
     summary: "Multilingual messaging and cryptocurrency ecosystem.",
     bullets: [
-      "Owned end-to-end UX/UI for Neeo Wallet (crypto wallet) and Neeo Messenger (multilingual messaging with translation)",
-      "Designed the company website and produced motion/video content, the foundation of the fintech and crypto work",
+      "Owned end-to-end UX/UI for Neeo Wallet (crypto wallet) and Neeo Messenger (multilingual messaging with translation).",
+      "Designed the company website and produced motion/video content, the foundation of the fintech and crypto work.",
     ],
     means: "Experience simplifying high-anxiety crypto and cross-border messaging workflows.",
   },

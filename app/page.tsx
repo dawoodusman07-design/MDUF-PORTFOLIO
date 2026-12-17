@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import Script from "next/script";
 import { preload } from "react-dom";
-import { readFileSync } from "node:fs";
-import path from "node:path";
 import jsonLd from "@/legacy/home-jsonld.json";
 import { OrbitHero } from "@/components/ui/orbit-cards-hero";
 import { SiteHeader } from "@/components/site-header";
@@ -15,6 +13,8 @@ import { Experience } from "@/components/home/experience";
 import { About } from "@/components/home/about";
 import { WaysFaq } from "@/components/home/ways-faq";
 import { FAQ_JSONLD } from "@/components/home/faq-data";
+import { Contact } from "@/components/home/contact";
+import { SiteFooter } from "@/components/home/site-footer";
 import { ScrollVars } from "@/components/home/scroll-vars";
 import "@/components/home/home.css";
 
@@ -42,24 +42,11 @@ export const metadata: Metadata = {
 };
 
 /*
-  The home page is moving to React section by section. The header, hero, marquee, Selected work,
-  Capabilities, How I work, Experience, About, Ways to work and the FAQ are React (components/site-header.tsx, components/ui/orbit-cards-hero.tsx,
-  components/home/); everything else is still today's
-  markup, read at build time from legacy/home-body.html and styled by the old
-  CSS/JS. The file is cut into the part before <main> (skip link),
-  the sections inside <main> after the hero, and the part after </main>
-  (footer). Read once at build time; nothing runs on a server.
+  The home page is fully React: header, hero (components/ui/orbit-cards-hero.tsx) and
+  every section after it (components/home/). site.js still runs Pause all motion,
+  the header state and the Alt+G grid; site.css and home.css still style parts of
+  the header and hero until Step 2.5.
 */
-const legacyBody = readFileSync(path.join(process.cwd(), "legacy/home-body.html"), "utf8");
-const MAIN_OPEN = '<main id="main">';
-const MAIN_CLOSE = "</main>";
-const iOpen = legacyBody.indexOf(MAIN_OPEN);
-const iClose = legacyBody.indexOf(MAIN_CLOSE);
-if (iOpen < 0 || iClose < iOpen) throw new Error("legacy/home-body.html: <main id=\"main\"> ... </main> not found");
-const legacyTop = legacyBody.slice(0, iOpen);
-const legacyMain = legacyBody.slice(iOpen + MAIN_OPEN.length, iClose);
-const legacyBottom = legacyBody.slice(iClose + MAIN_CLOSE.length);
-
 const CUTOUT_AVIF = "/images/dawood-cutout-420.avif 420w, /images/dawood-cutout-640.avif 640w, /images/dawood-cutout-1024.avif 1024w";
 
 export default function HomePage() {
@@ -74,10 +61,12 @@ export default function HomePage() {
     <>
       <link rel="stylesheet" href="/css/site.css" precedence="legacy" />
       <link rel="stylesheet" href="/css/home.css" precedence="legacy" />
-      {[...jsonLd.filter((o) => o["@type"] !== "FAQPage"), FAQ_JSONLD].map((obj, i) => (
+      {[...jsonLd, FAQ_JSONLD].map((obj, i) => (
         <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(obj) }} />
       ))}
-      <div style={{ display: "contents" }} dangerouslySetInnerHTML={{ __html: legacyTop }} />
+      <a className="skip-link" href="#main">
+        Skip to content
+      </a>
       <SiteHeader />
       <main id="main">
         <OrbitHero />
@@ -87,16 +76,19 @@ export default function HomePage() {
           <Capabilities />
           <ProcessStory />
           <Experience />
-          <About portrait={process.env.ABOUT_PORTRAIT === "1"} />
+          <About />
           <WaysFaq />
+          <Contact />
         </div>
-        <div style={{ display: "contents" }} dangerouslySetInnerHTML={{ __html: legacyMain }} />
       </main>
-      <div style={{ display: "contents" }} dangerouslySetInnerHTML={{ __html: legacyBottom }} />
+      <div className="hp-stage hp-stage--foot">
+        <SiteFooter />
+      </div>
+      {/* Alt+G 8 pt grid overlay (site.js) */}
+      <div className="grid-inspector" aria-hidden="true" />
       <HomeReveal />
       <ScrollVars />
       <Script src="/js/site.js" strategy="afterInteractive" />
-      <Script src="/js/home.js" strategy="afterInteractive" />
     </>
   );
 }

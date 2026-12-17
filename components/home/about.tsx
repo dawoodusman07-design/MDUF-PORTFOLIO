@@ -1,4 +1,8 @@
 import { MonogramMark } from "./monogram-mark";
+import { ABOUT_PHOTO as P } from "./about-photo";
+
+const set = (ext: string) => P.widths.map((w) => `${P.base}-${w}.${ext} ${w}w`).join(", ");
+const SIZES = "(min-width: 1024px) 360px, 270px";
 
 const FACTS: [string, string][] = [
   ["Based in", "Lahore, Pakistan"],
@@ -9,10 +13,10 @@ const FACTS: [string, string][] = [
 
 /*
   About (id="about", navy). The brief's text, split into two paragraphs at a
-  sentence break, and its four facts. Visual: the MD / UF monogram; the
-  "portrait" variant puts the hero cut-out behind it instead.
+  sentence break, and its four facts. Visual: the portrait (photo set in
+  about-photo.ts) with a small MD / UF mark; portrait={false} shows the mark alone.
 */
-export function About({ portrait = false }: { portrait?: boolean }) {
+export function About({ portrait = true }: { portrait?: boolean }) {
   return (
     <section className="hp-panel hp-panel--navy900 on-navy" id="about" aria-labelledby="about-heading">
       <div className="hp-wrap hp-about">
@@ -20,14 +24,14 @@ export function About({ portrait = false }: { portrait?: boolean }) {
           {portrait ? (
             <>
               <picture>
-                <source type="image/avif" srcSet="/images/dawood-cutout-420.avif 420w, /images/dawood-cutout-640.avif 640w" sizes="(min-width: 1024px) 420px, 70vw" />
+                <source type="image/avif" srcSet={set("avif")} sizes={SIZES} />
                 <img
-                  src="/images/dawood-cutout-420.webp"
-                  srcSet="/images/dawood-cutout-420.webp 420w, /images/dawood-cutout-640.webp 640w"
-                  sizes="(min-width: 1024px) 420px, 70vw"
-                  width={420}
-                  height={420}
-                  alt="Muhammad Dawood Usman Farooq"
+                  src={`${P.base}-${P.widths[0]}.webp`}
+                  srcSet={set("webp")}
+                  sizes={SIZES}
+                  width={P.width}
+                  height={P.height}
+                  alt={P.alt}
                   loading="lazy"
                   decoding="async"
                 />
