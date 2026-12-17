@@ -1,4 +1,4 @@
-import { Menu, Pause, Play, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { HeaderSpy } from "./header-spy";
 import "./site-header.css";
 
@@ -84,8 +84,13 @@ export function SiteHeader() {
           </a>
           {/* Accessible name comes from .label, which site.js switches to "Resume motion" when paused. */}
           <button className="hdr-icon motion-toggle" id="motion-toggle" type="button" aria-pressed="false">
-            <Pause className="i-pause" aria-hidden="true" />
-            <Play className="i-play" aria-hidden="true" />
+            <svg className="i-pause" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+              <rect x="3.5" y="2.5" width="3" height="11" rx="1" fill="currentColor" />
+              <rect x="9.5" y="2.5" width="3" height="11" rx="1" fill="currentColor" />
+            </svg>
+            <svg className="i-play" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+              <path d="M4.5 2.8v10.4a.8.8 0 0 0 1.2.7l8.3-5.2a.8.8 0 0 0 0-1.4L5.7 2.1a.8.8 0 0 0-1.2.7Z" fill="currentColor" />
+            </svg>
             <span className="label hdr-tip">Pause all motion</span>
           </button>
           <button className="hdr-icon nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">

@@ -2,8 +2,27 @@
 
 import { useEffect } from "react";
 
-/* Highlights the pill-nav item for the on-page section in view (aria-current). */
+/*
+  Header helpers: the header turns solid (blurred navy) after 24px of scroll,
+  and the pill-nav item for the on-page section in view gets aria-current.
+*/
 export function HeaderSpy() {
+  useEffect(() => {
+    const header = document.getElementById("site-header");
+    let ticking = false;
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        header?.classList.toggle("is-solid", scrollY > 24);
+        ticking = false;
+      });
+    };
+    addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+    return () => removeEventListener("scroll", onScroll);
+  }, []);
+
   useEffect(() => {
     const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('#site-nav a[href^="#"]'));
     const byId = new Map(links.map((a) => [a.getAttribute("href")!.slice(1), a]));

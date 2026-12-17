@@ -1,5 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
 import { ChartColumn, Code, Cpu, Layers, Play, ShieldCheck, Smartphone, SwatchBook, Workflow } from "lucide-react";
+import { OrbitMotion } from "./orbit-motion";
 import "./orbit-cards-hero.css";
 
 /*
@@ -13,9 +14,11 @@ import "./orbit-cards-hero.css";
   cards behind the head turn into flat, faded shapes. Its text, fonts, images,
   avatars, badge copy and colours are not used.
 
-  This step renders the ring at rest on the server (no JavaScript). Rotation,
-  parallax and the load sequence come in the motion step: they turn .oh-spin
-  and update the is-front / is-side / is-back class on each card.
+  The ring is rendered at rest on the server, so it shows without JavaScript.
+  orbit-motion.tsx turns .oh-spin, updates each card's is-front / is-side /
+  is-back class and adds pointer parallax. The load sequence, line pulse,
+  badge spin and status blink are CSS. All of it stops with "Pause all
+  motion" and prefers-reduced-motion.
 
   Units: everything inside a scene is sized in --u (one design pixel), so the
   whole 3D scene scales with its width while the copy stays real, fluid text.
@@ -116,23 +119,37 @@ function Ring({ spec }: { spec: RingSpec }) {
         const n = Math.ceil(arc / MAX_STRIP_DEG);
         const d = arc / n;
         const slice = w / n;
-        const chord = 2 * R * Math.sin((d * RAD) / 2) + 1.2;
+        const chord = 2 * R * Math.sin((d * RAD) / 2); // exact; the overlap (--ov) is added in CSS per state
         const z = R * Math.cos((d * RAD) / 2);
         const H = spec.height;
         return (
           <div key={p.skill} className={`oh-pnl ${stateFor(p.phi)}`} data-phi={p.phi}>
+            {/* Flat silhouette shown while the card is behind the head */}
+            <div
+              className="oh-sil"
+              style={{
+                width: u(2 * R * Math.sin((arc * RAD) / 2)),
+                height: u(H),
+                left: u(-R * Math.sin((arc * RAD) / 2)),
+                top: u(p.y - H / 2),
+                transform: `rotateY(${p.phi}deg) translateZ(${u(R * Math.cos((arc * RAD) / 2))})`,
+              }}
+            />
             {Array.from({ length: n }, (_, i) => {
               const a = p.phi - arc / 2 + d * (i + 0.5);
               const style: CSSProperties = {
-                width: u(chord),
+                width: `calc((${chord.toFixed(2)} + var(--ov)) * var(--u))`,
                 height: u(H),
-                left: u(-chord / 2),
+                left: `calc((${(-chord / 2).toFixed(2)} - var(--ov) / 2) * var(--u))`,
                 top: u(p.y - H / 2),
                 transform: `rotateY(${a.toFixed(3)}deg) translateZ(${u(z)})`,
               };
               return (
                 <div key={i} className="oh-st" style={style}>
-                  <div className="oh-st-in" style={{ left: u(-(i * slice) - (chord - slice) / 2) }}>
+                  <div
+                    className="oh-st-in"
+                    style={{ left: `calc((${(-(i * slice) - (chord - slice) / 2).toFixed(2)} - var(--ov) / 2) * var(--u))` }}
+                  >
                     <Card s={s} w={w} h={H} compact={spec.compact} />
                   </div>
                 </div>
@@ -184,6 +201,7 @@ function Scene({ size }: { size: "lg" | "sm" }) {
         </div>
       </div>
       <div className="oh-fade" aria-hidden="true" />
+      <div className="oh-hit" aria-hidden="true" />
     </div>
   );
 }
@@ -193,27 +211,28 @@ const BADGE_TEXT = "PRODUCT DESIGNER • FINTECH & INSURANCE • ";
 function Badge() {
   return (
     <div className="oh-badge" aria-hidden="true">
-      <svg viewBox="0 0 100 100" focusable="false">
+      <svg className="oh-badge-ring" viewBox="0 0 100 100" focusable="false">
         <defs>
           <path id="oh-badge-path" d="M50 50m-40 0a40 40 0 1 1 80 0a40 40 0 1 1-80 0" />
         </defs>
         <circle cx="50" cy="50" r="49" fill="rgba(10,22,40,.75)" stroke="rgba(247,148,29,.4)" />
-        <text>
+        <text className="oh-badge-text">
           <textPath href="#oh-badge-path" textLength="246" lengthAdjust="spacing">
             {BADGE_TEXT}
           </textPath>
         </text>
-        <g transform="translate(35 35) scale(.1172)">
-          <rect width="256" height="256" rx="52" fill="#0C0E1A" stroke="rgba(255,255,255,.22)" strokeWidth="6" />
-          <g transform="translate(28,10)">
-            <rect x="34" y="20" width="132" height="196" rx="1.5" fill="none" stroke="#fff" strokeWidth="4" />
-            <text x="100" y="103" textAnchor="middle" fill="#fff" fontFamily="Georgia, serif" fontSize="58" fontWeight="700">D</text>
-            <line x1="56" y1="120" x2="92" y2="120" stroke="#fff" strokeWidth="3" />
-            <line x1="108" y1="120" x2="144" y2="120" stroke="#fff" strokeWidth="3" />
-            <polygon points="100,113 107,120 100,127 93,120" fill="#C8A24C" />
-            <text x="76" y="190" textAnchor="middle" fill="#fff" fontFamily="Georgia, serif" fontSize="40" fontWeight="700">U</text>
-            <text x="124" y="190" textAnchor="middle" fill="#fff" fontFamily="Georgia, serif" fontSize="40" fontWeight="700">F</text>
-          </g>
+      </svg>
+      {/* The same D / U F monogram as the header logo, kept upright while the text turns. */}
+      <svg className="oh-badge-mark" viewBox="0 0 256 256" focusable="false">
+        <rect width="256" height="256" rx="52" fill="#0C0E1A" stroke="rgba(255,255,255,.22)" strokeWidth="6" />
+        <g transform="translate(28,10)">
+          <rect x="34" y="20" width="132" height="196" rx="1.5" fill="none" stroke="#fff" strokeWidth="4" />
+          <text x="100" y="103" textAnchor="middle" fill="#fff" fontFamily="Georgia, serif" fontSize="58" fontWeight="700">D</text>
+          <line x1="56" y1="120" x2="92" y2="120" stroke="#fff" strokeWidth="3" />
+          <line x1="108" y1="120" x2="144" y2="120" stroke="#fff" strokeWidth="3" />
+          <polygon points="100,113 107,120 100,127 93,120" fill="#C8A24C" />
+          <text x="76" y="190" textAnchor="middle" fill="#fff" fontFamily="Georgia, serif" fontSize="40" fontWeight="700">U</text>
+          <text x="124" y="190" textAnchor="middle" fill="#fff" fontFamily="Georgia, serif" fontSize="40" fontWeight="700">F</text>
         </g>
       </svg>
     </div>
@@ -256,8 +275,10 @@ export function OrbitHero() {
       <div className="oh-stagebox">
         <Scene size="lg" />
         <svg className="oh-links" viewBox="0 0 1536 828" aria-hidden="true" focusable="false">
-          <path d="M268 448 C 266 540, 300 612, 382 636" />
-          <path d="M1262 532 C 1264 600, 1236 646, 1160 664" />
+          <path className="oh-line" d="M268 448 C 266 540, 300 612, 382 660" />
+          <path className="oh-line" d="M1262 532 C 1264 600, 1236 660, 1160 688" />
+          <path className="oh-pulse" pathLength={100} d="M268 448 C 266 540, 300 612, 382 660" />
+          <path className="oh-pulse oh-pulse--r" pathLength={100} d="M1262 532 C 1264 600, 1236 660, 1160 688" />
         </svg>
         <SideCard
           side="left"
@@ -286,6 +307,8 @@ export function OrbitHero() {
           </li>
         ))}
       </ul>
+
+      <OrbitMotion />
 
       <div className="container oh-corners">
         <p className="oh-status">
