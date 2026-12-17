@@ -194,7 +194,6 @@ function Scene({ size }: { size: "lg" | "sm" }) {
             height={1024}
             alt="Portrait of Muhammad Dawood Usman Farooq in a navy jacket and mustard jumper"
             fetchPriority="high"
-            decoding="async"
           />
         </picture>
         <div className="oh-ringwrap" aria-hidden="true">

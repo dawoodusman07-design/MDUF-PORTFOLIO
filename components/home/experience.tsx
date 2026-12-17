@@ -14,7 +14,7 @@ export function Experience() {
         <header className="hp-exp-side" data-rv>
           <p className="hp-eyebrow">Background</p>
           <h2 id="exp-heading" className="hp-title">
-            Seven years of design, systems <span className="hp-title-accent">&amp; execution.</span>
+            Seven years of design, systems <span className="hp-title-accent">&amp; execution</span>
           </h2>
           <p className="hp-intro hp-exp-intro">{EXP_INTRO}</p>
         </header>

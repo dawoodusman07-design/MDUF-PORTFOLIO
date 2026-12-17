@@ -37,7 +37,7 @@ export function WaysFaq() {
             id="wt-heading"
             eyebrow="Working together"
             lead="Ways to work"
-            accent="with me."
+            accent="with me"
           />
           <ul className="hp-ways" role="list">
             {WAYS.map((w, i) => (
@@ -70,7 +70,7 @@ export function WaysFaq() {
             <p className="hp-eyebrow">FAQ</p>
             <h2 id="faq-heading" className="hp-title">
               Frequently asked{" "}
-              <span className="hp-title-accent">questions.</span>
+              <span className="hp-title-accent">questions</span>
             </h2>
           </header>
           <div className="hp-faq-list" data-rv>

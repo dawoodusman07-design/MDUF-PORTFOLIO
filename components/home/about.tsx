@@ -46,7 +46,7 @@ export function About({ portrait = true }: { portrait?: boolean }) {
         <div className="hp-about-copy" data-rv>
           <p className="hp-eyebrow">About</p>
           <h2 id="about-heading" className="hp-title">
-            I&apos;m <span className="hp-title-accent">Dawood.</span>
+            I&apos;m <span className="hp-title-accent">Dawood</span>
           </h2>
           <p className="hp-about-text">
             I&apos;m Muhammad Dawood Usman Farooq, a product designer (UI/UX) based in Lahore, Pakistan, working remotely with teams worldwide. I have designed digital products since 2019: a crypto wallet and a translation messenger at NeeoPal, live-streaming and social features at Gather Labs, and from 2024, insurance, travel and lending journeys for the Alfred Holdings group&apos;s online marketplaces.

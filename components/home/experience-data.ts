@@ -38,7 +38,7 @@ export const ROLES: Role[] = [
       "Take new features from idea to developer handoff: user flows, wireframes, high-fidelity mockups and working HTML prototypes built with Claude to test interactions before development.",
       "Delivered Lottie animations, micro-interactions and email templates integrated into live product builds and insurance workflows.",
     ],
-    means: "Battle-tested judgment on regulated multi-step financial checkouts and enterprise design tokens.",
+    means: "Battle-tested judgement on regulated multi-step financial checkouts and enterprise design tokens.",
   },
   {
     org: "Gather Labs",

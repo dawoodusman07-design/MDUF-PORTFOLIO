@@ -496,7 +496,14 @@ html[data-motion="paused"] .hp-tl-line span{transform:none}
 
 /* ---------- Contact (Stage 2.4) ---------- */
 .hp-contact{display:grid;gap:56px}
-@media (min-width:1024px){.hp-contact{grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:80px;align-items:start}}
+/* 1024+: heading on its own row; the Connect card starts level with the form. */
+@media (min-width:1024px){
+  .hp-contact{grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:0 80px;align-items:start}
+  .hp-contact-main{display:contents}
+  .hp-contact-head{grid-column:1;grid-row:1}
+  .hp-contact-main>.hp-form{grid-column:1;grid-row:2}
+  .hp-connect{grid-column:2;grid-row:2}
+}
 .hp-contact-head{margin-bottom:40px}
 .hp-contact-head .hp-intro{margin-top:24px}
 .hp-panel--navy :focus-visible,.hp-footer :focus-visible{outline:3px solid var(--orange-200);outline-offset:3px}
@@ -532,7 +539,7 @@ html[data-motion="paused"] .hp-tl-line span{transform:none}
 @media (prefers-reduced-motion:reduce){.hp-spin{animation-duration:3s}}
 
 .hp-connect{padding:32px;border-radius:24px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
-@media (min-width:1024px){.hp-connect{position:sticky;top:120px}}
+
 .hp-connect-title{margin:0 0 16px;font:700 1.125rem/1.35 var(--font-body);color:var(--on-navy)}
 .hp-connect-list{margin:0 0 24px;padding:0;list-style:none}
 .hp-connect-list li+li{border-top:1px solid rgba(255,255,255,.1)}
@@ -567,12 +574,14 @@ html[data-motion="paused"] .hp-tl-line span{transform:none}
 .hp-footer-bottom p{margin:0;max-width:72ch}
 
 /* Neeo Messenger: plain chat bubbles until approved listing screens exist (decorative). */
-.hp-chat-art{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:6%;padding:0 18%;
+.hp-chat-art{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:16px;padding:0 14%;
   background:radial-gradient(70% 80% at 50% 40%,rgba(28,51,86,.7),transparent 70%)}
-.hp-chat-bubble{display:block;height:17%;border-radius:999px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
-.hp-chat-bubble--in{width:62%;background:var(--navy-800);border-bottom-left-radius:6px}
-.hp-chat-bubble--out{width:54%;align-self:flex-end;background:var(--accent);opacity:.9;border-bottom-right-radius:6px}
-.hp-chat-bubble--short{width:36%}
+.hp-chat-msg{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.hp-chat-bubble{display:block;max-width:80%;padding:10px 16px;border-radius:20px;font:600 .875rem/1.4 var(--font-body);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.hp-chat-bubble--in{background:var(--navy-800);color:var(--on-navy);border-bottom-left-radius:6px}
+.hp-chat-bubble--out{align-self:flex-end;background:var(--accent);color:var(--navy-950);border-bottom-right-radius:6px}
+.hp-chat-cap{padding-left:4px;font:500 .75rem/1.4 var(--font-body);color:var(--slate-300)}
+@media (min-width:768px){.hp-chat-bubble{font-size:.9375rem}}
 .hp-role-links{display:flex;flex-wrap:wrap;gap:0 24px;margin:-8px 0 24px;padding:0;list-style:none}
 .hp-role-links a{display:inline-flex;align-items:center;gap:6px;min-height:44px;font:700 .875rem/1.2 var(--font-body);color:var(--accent-ink);text-decoration:underline;text-decoration-color:rgba(163,82,0,.35);text-underline-offset:4px}
 .hp-role-links a:hover{text-decoration-color:currentColor}
@@ -583,12 +592,5 @@ html[data-motion="paused"] .hp-tl-line span{transform:none}
 /* Card footers line up: text links get the button's 48px height; the chat visual matches the phones' box. */
 .hp-card-links .hp-link{min-height:48px}
 .hp-card-links .hp-btn{margin:0;align-self:center}
+/* Fixed height at every width; any spare card height sits above the links. */
 .hp-card-art--chat{aspect-ratio:480/304}
-/* Under 768 (one card in view) the chat art takes the spare height of the card,
-   which is paired with the taller Neeo Wallet card; the bubbles keep their
-   proportions, centred in it. From 768 the art matches the Wallet art, so the
-   headings line up and the spare space sits above the links. */
-@media (max-width:767.98px){
-  .hp-card-art--chat{flex:1 0 auto}
-  .hp-card-art--chat .hp-chat-art{inset:50% 0 auto;translate:0 -50%;aspect-ratio:480/304}
-}

@@ -118,11 +118,17 @@ function Phones({
 
 /* Neeo Messenger until approved listing screens exist: three plain chat bubbles, decorative only. */
 function ChatArt() {
+  // Decorative: shows translation in a chat. Hidden from screen readers (the
+  // card text says the same); the bubbles carry real text, at least 12px.
   return (
     <div className="hp-chat-art" aria-hidden="true">
-      <span className="hp-chat-bubble hp-chat-bubble--in" />
-      <span className="hp-chat-bubble hp-chat-bubble--out" />
-      <span className="hp-chat-bubble hp-chat-bubble--in hp-chat-bubble--short" />
+      <div className="hp-chat-msg">
+        <span className="hp-chat-bubble hp-chat-bubble--in" lang="ar" dir="rtl">
+          مرحبا، كيف حالك؟
+        </span>
+        <span className="hp-chat-cap">Translated: Hello, how are you?</span>
+      </div>
+      <span className="hp-chat-bubble hp-chat-bubble--out">I&apos;m good, thanks!</span>
     </div>
   );
 }
@@ -216,6 +222,7 @@ function Card({ c, index }: { c: WorkCard; index: number }) {
               {p}
             </p>
           ))}
+          {c.scope && <p className="hp-card-scope">{c.scope}</p>}
         </div>
         <p className="hp-card-links">
           <a

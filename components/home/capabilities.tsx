@@ -84,7 +84,7 @@ export function Capabilities() {
           id="cap-heading"
           eyebrow="Services & Capabilities"
           lead="Product design &"
-          accent={<><span className="hp-nowrap">front-end</span> prototyping.</>}
+          accent={<><span className="hp-nowrap">front-end</span> prototyping</>}
           intro="I design fintech and insurance products end to end, from the first journey map to a working prototype developers can build from, and keep improving them after launch."
         />
 
@@ -109,7 +109,7 @@ export function Capabilities() {
           <header className="hp-subhead" data-rv>
             <p className="hp-eyebrow">Tools I design with</p>
             <h3 id="tools-heading" className="hp-subtitle">
-              From design to <span className="hp-title-accent">working prototypes.</span>
+              From design to <span className="hp-title-accent">working prototypes</span>
             </h3>
           </header>
 

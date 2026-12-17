@@ -30,7 +30,7 @@ export function ProcessStory() {
               <header data-rv>
                 <p className="hp-eyebrow">Process</p>
                 <h2 id="proc-heading" className="hp-title">
-                  My Product Design <span className="hp-title-accent">Process.</span>
+                  My product design <span className="hp-title-accent">process</span>
                 </h2>
                 <p className="hp-intro hp-proc-intro">
                   AI speeds up the repetitive parts. The design decisions, research judgement and stakeholder alignment stay with me.

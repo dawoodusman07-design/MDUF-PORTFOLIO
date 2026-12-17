@@ -59,6 +59,7 @@ export type WorkCard =
       title: string;
       role: string;
       body: string[];
+      scope?: string;
       /* Screens from the app's public store listing, shown in phone frames. Until
          approved screens exist, the card shows a plain decorative chat visual. */
       listing?: { phones: PhoneImage[]; caption: string };
@@ -146,13 +147,13 @@ export const WORK_CARDS: WorkCard[] = [
     id: "neeo-wallet",
     kind: "case",
     label: "UI/UX Designer · NeeoPal · Case study",
-    title: "Neeo Wallet Multi-Currency Crypto App",
+    title: "Neeo Wallet multi-currency crypto app",
     body: "Crypto wallet app with multi-chain wallets, token transfers and exchange.",
     scope: "Scope: user research, wireframes, visual UI, wallet flows and micro-interactions.",
     href: "/case-study/neeo-wallet/",
     cta: "Read case study",
     phones: [
-      { base: "/images/optimized/case-study-neeo-wallet-img-wallets", widths: [320, 640], width: 675, height: 1462, alt: "Neeo Wallet wallets screen with stacked, color-coded wallet cards" },
+      { base: "/images/optimized/case-study-neeo-wallet-img-wallets", widths: [320, 640], width: 675, height: 1462, alt: "Neeo Wallet wallets screen with stacked, colour-coded wallet cards" },
       { base: "/images/optimized/case-study-neeo-wallet-img-pair-chart", widths: [320, 640], width: 675, height: 1462, alt: "ETH to NEEO pair with a price chart and order lists" },
     ],
   },
@@ -162,6 +163,7 @@ export const WORK_CARDS: WorkCard[] = [
     title: "Neeo Messenger",
     role: "UI/UX Designer · NeeoPal",
     body: ["Chat app with real-time translation, calls and nearby users. Designed from scratch at NeeoPal."],
+    scope: "Scope: product design from scratch, chat and call flows, translation UI, stickers and nearby users.",
     // listing: { caption: "Public App Store listing", phones: [...] }  (see docs/image-sources.md)
     links: [
       { label: "App Store", href: "https://apps.apple.com/us/app/neeo-messenger-with-translator/id629518300", srLabel: ext("Neeo Messenger on the App Store") },
