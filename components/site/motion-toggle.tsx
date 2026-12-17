@@ -7,7 +7,7 @@ import { useMotion } from "./use-motion";
 /*
   "Pause all motion" (lib/motion.ts). The header's round icon button and the
   footer's labelled button share one state. The header button carries
-  aria-pressed; both switch their name to "Resume motion" while paused.
+  aria-pressed; both switch their name to "Play all motion" while paused.
 */
 export function MotionToggle() {
   const { userPaused } = useMotion();
@@ -20,7 +20,7 @@ export function MotionToggle() {
       <svg className="i-play" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
         <path d="M4.5 2.8v10.4a.8.8 0 0 0 1.2.7l8.3-5.2a.8.8 0 0 0 0-1.4L5.7 2.1a.8.8 0 0 0-1.2.7Z" fill="currentColor" />
       </svg>
-      <span className="label hdr-tip">{userPaused ? "Resume motion" : "Pause all motion"}</span>
+      <span className="label hdr-tip">{userPaused ? "Play all motion" : "Pause all motion"}</span>
     </button>
   );
 }
@@ -30,7 +30,7 @@ export function FooterMotionToggle() {
   return (
     <button className="hp-ghost-btn hp-footer-motion" type="button" onClick={toggleMotion}>
       {userPaused ? <Play aria-hidden="true" /> : <Pause aria-hidden="true" />}
-      <span>{userPaused ? "Resume motion" : "Pause all motion"}</span>
+      <span>{userPaused ? "Play all motion" : "Pause all motion"}</span>
     </button>
   );
 }

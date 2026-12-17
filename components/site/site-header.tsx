@@ -93,6 +93,9 @@ export function SiteHeader({ home = false, current }: Props) {
   // Menu: Esc closes and returns focus to the button; a click outside closes; it closes at 1024+.
   useEffect(() => {
     if (!open) return;
+    // Lock page scroll while the menu is open (the menu exists below 1024 only).
+    const lock = !matchMedia("(min-width: 1024px)").matches;
+    if (lock) document.documentElement.classList.add("menu-lock");
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         setOpen(false);
@@ -108,6 +111,7 @@ export function SiteHeader({ home = false, current }: Props) {
     document.addEventListener("click", onClick);
     mq.addEventListener("change", onMq);
     return () => {
+      document.documentElement.classList.remove("menu-lock");
       removeEventListener("keydown", onKey);
       document.removeEventListener("click", onClick);
       mq.removeEventListener("change", onMq);

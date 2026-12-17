@@ -62,6 +62,16 @@ html:not(.js) .site-header.site-header--orbit{background:var(--navy-950);border-
   -webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2)}
 .site-header--orbit .motion-toggle svg{width:14px;height:14px}
 
+/* Below 1024 the open menu is an opaque navy-900 panel (no blur, nothing shows through), with a
+   rule under the last item. The page behind can't scroll (html.menu-lock, set by site-header.tsx);
+   the list itself scrolls if the viewport is too short for it. */
+@media (max-width:1023.98px){
+  .site-header.site-header--orbit.menu-open{background:var(--navy-900);border-bottom-color:var(--line-navy);
+    -webkit-backdrop-filter:none;backdrop-filter:none}
+  .site-header--orbit.menu-open .site-nav{max-height:calc(100dvh - 64px);overflow-y:auto;overscroll-behavior:contain}
+}
+html.menu-lock{overflow:hidden}
+
 /* Reduce transparency: a solid navy bar instead of the translucent, blurred one */
 @media (prefers-reduced-transparency:reduce){
   .site-header.site-header--orbit.is-solid,.site-header.site-header--orbit.menu-open{background:var(--navy-950);-webkit-backdrop-filter:none;backdrop-filter:none}

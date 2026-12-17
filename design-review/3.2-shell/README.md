@@ -23,3 +23,16 @@ Checks
 - axe: no violations at 390 or 1536. Keyboard walk: no issues.
 - Lighthouse mobile, median of 5: performance 87, LCP 3348 ms, FCP 1088 ms,
   TBT 275 ms, CLS 0, accessibility 100, SEO 100. Own JS 146.9 KiB.
+
+Fixes after review
+1. Mobile menu (JS on, below 1024): opaque navy-900 panel, no blur, rule under the
+   last item (WhatsApp); page scroll locked while open (html.menu-lock); the list
+   scrolls on its own if the viewport is too short.
+2. Footer links: no min-width; each link has 10px side padding, 44px min height and
+   one 12px gap, so every pair of words is 32px apart. Under 640 and at 1024-1199
+   (where six didn't fit and "Contact" sat alone) the links break into two rows of
+   three. Checked at 320, 390, 640, 768, 1023, 1024, 1100, 1199, 1200, 1280, 1536.
+3. Pause across pages: site.js and lib/motion.ts use the same sessionStorage key
+   ("mduf-motion-paused"). Old pages now set data-motion before first paint too.
+   Paused name is "Play all motion" (header tooltip/label and footer button).
+   Tested: pause on / -> /work/ paused -> resume/pause there -> back on / paused.

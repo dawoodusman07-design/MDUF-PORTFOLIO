@@ -5,6 +5,7 @@
   const root = document.documentElement;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const finePointer = matchMedia("(hover: hover) and (pointer: fine)");
+  /* Same key as the React pages (lib/motion.ts), so Pause carries between old and new pages. */
   const KEY = "mduf-motion-paused";
 
   /* ---------- Pause all motion ---------- */
@@ -19,7 +20,7 @@
     root.setAttribute("data-motion", motionOff() ? "paused" : "active");
     if (btn) {
       btn.setAttribute("aria-pressed", String(paused));
-      if (label) label.textContent = paused ? "Resume motion" : "Pause all motion";
+      if (label) label.textContent = paused ? "Play all motion" : "Pause all motion";
     }
     if (motionOff()) resetTilt();
   }
