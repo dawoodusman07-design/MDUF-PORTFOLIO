@@ -7,18 +7,18 @@ import "./orbit-cards-hero.css";
 /*
   Orbit hero (Stage 1): copy centred at the top, the cut-out portrait anchored
   to the bottom, a tilted ring of curved skill cards around the head, two
-  floating side cards, a DUF badge and two corner lines.
+  floating side cards and two corner lines.
 
   Technique reference: the 21st.dev "orbit-cards-hero" component. Only the
   technique is taken: each card is cut into thin vertical strips placed on a
   cylinder so it bends, the ring is tilted and seen from slightly below, and
   cards behind the head turn into flat, faded shapes. Its text, fonts, images,
-  avatars, badge copy and colours are not used.
+  avatars, badge and colours are not used.
 
   The ring is rendered at rest on the server, so it shows without JavaScript.
   orbit-motion.tsx turns .oh-spin, updates each card's is-front / is-side /
-  is-back class and adds pointer parallax. The load sequence, line pulse,
-  badge spin and status blink are CSS. All of it stops with "Pause all
+  is-back class and adds pointer parallax. The load sequence, line pulse
+  and status blink are CSS. All of it stops with "Pause all
   motion" and prefers-reduced-motion.
 
   Units: everything inside a scene is sized in --u (one design pixel), so the
@@ -92,7 +92,7 @@ const u = (n: number) => `calc(${n.toFixed(2)} * var(--u))`;
 
 // Rough card width from its text, so each card's arc fits its content.
 function cardWidth(s: Skill, compact: boolean) {
-  if (compact) return Math.round(s.title.length * 9.6 + 64);
+  if (compact) return Math.round(s.title.length * 10.2 + 64);
   return Math.round(Math.max(s.title.length * 10.4, s.line.length * 7.1) + 86);
 }
 
@@ -210,39 +210,6 @@ function Scene({ size }: { size: "lg" | "sm" }) {
   );
 }
 
-const BADGE_TEXT = "PRODUCT DESIGNER • FINTECH & INSURANCE • ";
-
-function Badge() {
-  return (
-    <div className="oh-badge" aria-hidden="true">
-      <svg className="oh-badge-ring" viewBox="0 0 100 100" focusable="false">
-        <defs>
-          <path id="oh-badge-path" d="M50 50m-40 0a40 40 0 1 1 80 0a40 40 0 1 1-80 0" />
-        </defs>
-        <circle cx="50" cy="50" r="49" fill="rgba(10,22,40,.75)" stroke="rgba(247,148,29,.4)" />
-        <text className="oh-badge-text">
-          <textPath href="#oh-badge-path" textLength="246" lengthAdjust="spacing">
-            {BADGE_TEXT}
-          </textPath>
-        </text>
-      </svg>
-      {/* The same D / U F monogram as the header logo, kept upright while the text turns. */}
-      <svg className="oh-badge-mark" viewBox="0 0 256 256" focusable="false">
-        <rect width="256" height="256" rx="52" fill="#0C0E1A" stroke="rgba(255,255,255,.22)" strokeWidth="6" />
-        <g transform="translate(28,10)">
-          <rect x="34" y="20" width="132" height="196" rx="1.5" fill="none" stroke="#fff" strokeWidth="4" />
-          <text x="100" y="103" textAnchor="middle" fill="#fff" fontFamily="Georgia, serif" fontSize="58" fontWeight="700">D</text>
-          <line x1="56" y1="120" x2="92" y2="120" stroke="#fff" strokeWidth="3" />
-          <line x1="108" y1="120" x2="144" y2="120" stroke="#fff" strokeWidth="3" />
-          <polygon points="100,113 107,120 100,127 93,120" fill="#C8A24C" />
-          <text x="76" y="190" textAnchor="middle" fill="#fff" fontFamily="Georgia, serif" fontSize="40" fontWeight="700">U</text>
-          <text x="124" y="190" textAnchor="middle" fill="#fff" fontFamily="Georgia, serif" fontSize="40" fontWeight="700">F</text>
-        </g>
-      </svg>
-    </div>
-  );
-}
-
 function SideCard({ side, icon, title, line }: { side: "left" | "right"; icon: ReactNode; title: ReactNode; line: string }) {
   return (
     <div className={`oh-side oh-side--${side}`} aria-hidden="true">
@@ -259,7 +226,7 @@ export function OrbitHero() {
       <div className="oh-bg" aria-hidden="true" />
 
       <div className="container oh-copy">
-        <p className="oh-eyebrow">Muhammad Dawood Usman Farooq · Lahore, Pakistan</p>
+        <p className="oh-eyebrow">Lahore, Pakistan</p>
         <h1 id="hero-heading" className="oh-title">
           <span className="oh-title-name">Muhammad Dawood Usman Farooq</span>
           <span className="oh-title-role">Product Designer (UI/UX)&nbsp;| Fintech &amp; Insurance</span>
@@ -296,7 +263,6 @@ export function OrbitHero() {
           title={<>WCAG 2.2 AA,<br />mobile-first</>}
           line="Accessible on every screen."
         />
-        <Badge />
       </div>
 
       {/* Below 1024: the scene flows under the buttons. */}

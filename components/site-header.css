@@ -52,3 +52,8 @@
 .site-header.site-header--orbit.is-solid,.site-header.site-header--orbit.menu-open{background:rgba(6,14,26,.78);border-bottom-color:var(--line-navy);
   -webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2)}
 .site-header--orbit .motion-toggle svg{width:14px;height:14px}
+
+/* Reduce transparency: a solid navy bar instead of the translucent, blurred one */
+@media (prefers-reduced-transparency:reduce){
+  .site-header.site-header--orbit.is-solid,.site-header.site-header--orbit.menu-open{background:var(--navy-950);-webkit-backdrop-filter:none;backdrop-filter:none}
+}

@@ -9,13 +9,13 @@ import { useEffect } from "react";
     keyboard focus inside the hero, eases it to a stop; leaving eases it back.
   - Each card's state (front / side / back) follows its angle as it turns.
   - Pointer parallax on desktop with a fine pointer: the 3D world tilts a few
-    degrees, the side cards and badge drift slightly.
+    degrees and the side cards drift slightly.
   - One requestAnimationFrame loop for all of it. It stops while the hero is
     off screen, while the tab is hidden, and while motion is off.
 
   Motion is off when public/js/site.js sets <html data-motion="paused"> (the
   "Pause all motion" button, or prefers-reduced-motion). The CSS animations
-  (load sequence, line pulse, badge spin, status blink, glow) stop through the
+  (load sequence, line pulse, status blink, glow) stop through the
   same attribute in orbit-cards-hero.css.
 */
 
@@ -48,7 +48,7 @@ export function OrbitMotion() {
         state: el.classList.contains("is-front") ? "is-front" : el.classList.contains("is-side") ? "is-side" : "is-back",
       })),
     }));
-    const drifters = Array.from(hero.querySelectorAll<HTMLElement>(".oh-side, .oh-badge"));
+    const drifters = Array.from(hero.querySelectorAll<HTMLElement>(".oh-side"));
 
     let angle = 0; // ring angle, degrees
     let speed = 1; // 0..1 of full speed

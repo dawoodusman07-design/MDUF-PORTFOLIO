@@ -38,7 +38,9 @@ function Monogram() {
       <rect width="256" height="256" rx="52" fill="#0C0E1A" stroke="rgba(255,255,255,.22)" strokeWidth="6" />
       <g transform="translate(28,10)">
         <rect x="34" y="20" width="132" height="196" rx="1.5" fill="none" stroke="#fff" strokeWidth="4" />
-        <text x="100" y="103" textAnchor="middle" fill="#fff" fontFamily="Georgia, serif" fontSize="58" fontWeight="700">D</text>
+        {/* MD sits between the same side margins as the divider below (x 56 to 144);
+            textLength holds that width even where Georgia falls back to another serif. */}
+        <text x="100" y="100" textAnchor="middle" fill="#fff" fontFamily="Georgia, serif" fontSize="49" fontWeight="700" textLength="88" lengthAdjust="spacingAndGlyphs">MD</text>
         <line x1="56" y1="120" x2="92" y2="120" stroke="#fff" strokeWidth="3" />
         <line x1="108" y1="120" x2="144" y2="120" stroke="#fff" strokeWidth="3" />
         <polygon points="100,113 107,120 100,127 93,120" fill="#C8A24C" />
