@@ -7,14 +7,26 @@ This repository holds the redesign of Muhammad Dawood Usman Farooq's portfolio w
 - The approved hero direction is docs/hero-direction.html. Some parts of it are placeholders; the brief says which.
 - Work in stages and stop for approval after each one, as the brief describes. Don't start the next stage until Dawood replies "go ahead".
 
+## Stack (React migration, from the hero-orbit stage on)
+- The new site is built in React: Next.js (App Router) + TypeScript + Tailwind CSS v4 + shadcn/ui structure, animated with `motion`, icons from `lucide-react`. This overrides the "static HTML in public/" rule in docs/portfolio-revamp-prompt.md for new and rebuilt pages.
+- `output: "export"` + `trailingSlash: true`: `npm run build` writes one real HTML file per URL into out/, which the Worker serves. No server code, no Next.js image optimisation.
+- Migrate page by page without losing any. Pages not yet rebuilt stay as the old static files in public/ (Next copies them into out/ unchanged). React owns only `/` so far.
+- The home page is moving section by section: sections not yet rebuilt are today's markup in legacy/home-body.html, styled by public/css/site.css + home.css and driven by public/js/*.js.
+- Tailwind runs without Preflight while legacy markup exists (see app/globals.css).
+- scripts/postbuild.mjs restores public/404.html as out/404.html after each build.
+- Preview: `npm run build && npx wrangler dev`.
+
 ## Repository layout
-- public/ is everything that gets served. Nothing outside it is published.
+- app/ holds the Next.js routes, layout, fonts (next/font/local from public/fonts) and global CSS.
+- components/ui/ holds UI components (shadcn and 21st.dev installs land here); lib/utils.ts has `cn()`.
+- legacy/ holds old home-page markup and JSON-LD waiting to be rebuilt in React. Not served directly.
+- public/ is static files copied as they are into out/: old pages, images, fonts, CSS, JS, _redirects. out/ is the build output and is everything that gets served; it is not committed.
 - docs/ holds the brief, the hero direction and the redesign proposal. Never copy these into public/.
-- wrangler.jsonc configures the Worker "dawood-portfolio".
+- wrangler.jsonc configures the Worker "dawood-portfolio" (assets directory ./out).
 
 ## Branches and deploys
 - main is production. Don't push to it, merge into it or run `wrangler deploy`, except the one baseline push the brief describes.
-- All work happens on portfolio-revamp, committed per stage and pushed to GitHub.
+- All work happens on a work branch (portfolio-revamp; the Orbit hero stage uses hero-orbit), committed per step and pushed to GitHub.
 - Previews: a pushed branch (once Workers Builds is connected), `npx wrangler versions upload`, or `npx wrangler dev` locally.
 - Never commit secrets. Use `wrangler secret put` or .dev.vars.
 

@@ -1,0 +1,75 @@
+/*
+  Tailwind without Preflight (its base reset). The old home sections and pages
+  rely on browser defaults (e.g. list bullets) plus site.css; Preflight changed
+  them. Turn Preflight back on once the last legacy section is rebuilt:
+  replace the two lines below with @import "tailwindcss";
+*/
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+@import "tw-animate-css";
+
+/*
+  Brand tokens. Same values as public/css/site.css (the source of truth while
+  old pages still use it). Tailwind's own CSS sits in cascade layers, so the
+  unlayered site.css always wins where the two disagree.
+*/
+@layer base {
+  :root {
+    --navy-950: #060e1a;
+    --navy-900: #0a1628;
+    --navy-800: #12223b;
+    --navy-700: #1c3356;
+    --accent: #f7941d;
+    --accent-hover: #e08212;
+    --accent-ink: #a35200;
+    --orange-200: #ffd3a8;
+    --bg: #fbf9f1;
+    --ink: #161513;
+    --slate-300: #b6c1d2;
+    --on-navy: #ffffff;
+    --signal: #3ddc97;
+
+    /* shadcn/ui semantic names mapped to the brand */
+    --background: var(--navy-950);
+    --foreground: var(--on-navy);
+    --primary: var(--accent);
+    --primary-foreground: var(--navy-950);
+    --muted: var(--navy-800);
+    --muted-foreground: var(--slate-300);
+    --border: rgb(255 255 255 / 0.08);
+    --ring: var(--orange-200);
+    --radius: 16px;
+  }
+}
+
+/* next/font/local families replace the @font-face names used by site.css */
+html:root {
+  --font-display: var(--font-jakarta), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body: var(--font-jakarta), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-handwriting: var(--font-caveat), cursive;
+}
+
+@theme inline {
+  --color-navy-950: var(--navy-950);
+  --color-navy-900: var(--navy-900);
+  --color-navy-800: var(--navy-800);
+  --color-navy-700: var(--navy-700);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-orange-200: var(--orange-200);
+  --color-slate-300: var(--slate-300);
+  --color-on-navy: var(--on-navy);
+  --color-signal: var(--signal);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+  --font-sans: var(--font-jakarta), system-ui, sans-serif;
+  --font-hand: var(--font-caveat), cursive;
+  --radius-lg: var(--radius);
+}

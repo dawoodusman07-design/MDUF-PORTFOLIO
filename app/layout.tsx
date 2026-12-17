@@ -1,0 +1,52 @@
+import type { Metadata, Viewport } from "next";
+import Script from "next/script";
+import { jakarta, caveat } from "./fonts";
+import "./globals.css";
+
+const SITE = "https://dawood-portfolio.dawoodusman07.workers.dev";
+
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE),
+  authors: [{ name: "Muhammad Dawood Usman Farooq" }],
+  icons: {
+    icon: [
+      { url: "/favicon.svg", type: "image/svg+xml" },
+      { url: "/favicon-32.png", sizes: "32x32", type: "image/png" },
+      { url: "/favicon-16.png", sizes: "16x16", type: "image/png" },
+    ],
+    apple: "/apple-touch-icon.png",
+  },
+  verification: { google: "DFJg4BDMcgHb7t5OW8Ui_6DIPEZBZZqxuctuaMPSAt0" },
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#060E1A",
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en" className={`${jakarta.variable} ${caveat.variable}`}>
+      <head>
+        {/* Runs before first paint so CSS can tell JS is available */}
+        <script dangerouslySetInnerHTML={{ __html: 'document.documentElement.classList.add("js")' }} />
+      </head>
+      <body>
+        {children}
+
+        {/* Google tag (gtag.js) */}
+        <Script src="https://www.googletagmanager.com/gtag/js?id=G-NKSBVFQJKS" strategy="afterInteractive" />
+        <Script id="gtag-init" strategy="afterInteractive">
+          {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-NKSBVFQJKS');`}
+        </Script>
+
+        {/* Microsoft Clarity (form inputs carry data-clarity-mask). Don't give this
+            script the id "clarity": it would create window.clarity and break the loader. */}
+        <Script id="ms-clarity-init" strategy="afterInteractive">
+          {`(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zpuc56m7fd");`}
+        </Script>
+      </body>
+    </html>
+  );
+}

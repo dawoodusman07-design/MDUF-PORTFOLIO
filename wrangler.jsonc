@@ -1,10 +1,11 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  // Static-assets-only Worker: no script. Everything served lives in ./public.
+  // Static-assets-only Worker: no script. `npm run build` (Next.js static
+  // export) writes everything served into ./out.
   "name": "dawood-portfolio",
   "compatibility_date": "2026-12-04",
   "assets": {
-    "directory": "./public",
+    "directory": "./out",
     "not_found_handling": "404-page"
   },
   "preview_urls": true
