@@ -1,96 +1,85 @@
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { SectionHead } from "./section-head";
 import { WorkCarousel } from "./work-carousel";
-import { WORK_CARDS, type ProductVisual, type WorkCard } from "./work-data";
+import { WORK_CARDS, type PhoneImage, type Shots, type WorkCard } from "./work-data";
 
-/* Abstract visuals for the Alfred Holdings products: no screenshots, logos or UI. */
-const LINE = "rgba(255,255,255,.18)";
-const SOFT = "rgba(255,255,255,.07)";
-const OR = "#F7941D";
+const W = "/images/work/";
+const srcset = (base: string, a: number, b: number, ext: string) => `${base}-${a}.${ext} 1x, ${base}-${b}.${ext} 2x`;
 
-function Art({ v }: { v: ProductVisual }) {
+/*
+  Screenshot mockup drawn in CSS: a plain browser frame with the desktop home page,
+  overlapped by a plain phone frame with the mobile page (or, for myAlfred, its
+  App Store screenshot without a frame). Images are shown whole, never cropped.
+  Only the first card loads eagerly; width and height are set, so nothing shifts.
+*/
+function Mockup({ s, eager }: { s: Shots; eager: boolean }) {
+  const loading = eager ? "eager" : "lazy";
   return (
-    <svg className="hp-art" viewBox="0 0 480 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-      <defs>
-        <radialGradient id={`g-${v}`} cx="70%" cy="30%" r="80%">
-          <stop offset="0" stopColor="rgba(247,148,29,.28)" />
-          <stop offset=".45" stopColor="rgba(28,51,86,.6)" />
-          <stop offset="1" stopColor="rgba(10,22,40,0)" />
-        </radialGradient>
-      </defs>
-      <rect width="480" height="260" fill={`url(#g-${v})`} />
-      <g className="hp-art-grid" stroke={SOFT} strokeWidth="1">
-        {[60, 120, 180, 240, 300, 360, 420].map((x) => (
-          <line key={x} x1={x} y1="0" x2={x} y2="260" />
+    <figure className="hp-mock">
+      <div className="hp-mock-stage">
+        <div className="hp-mock-browser">
+          <span className="hp-mock-bar" aria-hidden="true">
+            <i />
+            <i />
+            <i />
+          </span>
+          <picture>
+            <source type="image/avif" srcSet={srcset(W + s.desktop, 400, 800, "avif")} />
+            <img
+              src={`${W}${s.desktop}-400.webp`}
+              srcSet={srcset(W + s.desktop, 400, 800, "webp")}
+              width={400}
+              height={250}
+              alt={`Home page of ${s.site}, live public version`}
+              loading={loading}
+              decoding="async"
+              {...(eager ? { fetchPriority: "low" as const } : {})}
+            />
+          </picture>
+        </div>
+        <div className={s.phoneKind === "phone" ? "hp-mock-phone" : "hp-mock-listing"}>
+          <picture>
+            <source type="image/avif" srcSet={srcset(W + s.phone, 130, 260, "avif")} />
+            <img
+              src={`${W}${s.phone}-130.webp`}
+              srcSet={srcset(W + s.phone, 130, 260, "webp")}
+              width={130}
+              height={s.phoneKind === "phone" ? 281 : 282}
+              alt={s.phoneAlt}
+              loading={loading}
+              decoding="async"
+            />
+          </picture>
+        </div>
+      </div>
+      <figcaption className="hp-mock-cap">{s.caption}</figcaption>
+    </figure>
+  );
+}
+
+/* Neeo Wallet: two existing case-study screens in plain phone frames. */
+function Phones({ phones }: { phones: [PhoneImage, PhoneImage] }) {
+  return (
+    <div className="hp-mock hp-mock--phones">
+      <div className="hp-mock-stage">
+        {phones.map((p, i) => (
+          <div key={p.base} className={`hp-mock-phone hp-mock-phone--${i ? "b" : "a"}`}>
+            <picture>
+              <source type="image/avif" srcSet={`${p.base}-${p.widths[0]}.avif 1x, ${p.base}-${p.widths[1]}.avif 2x`} />
+              <img
+                src={`${p.base}-${p.widths[0]}.webp`}
+                srcSet={`${p.base}-${p.widths[0]}.webp 1x, ${p.base}-${p.widths[1]}.webp 2x`}
+                width={p.width}
+                height={p.height}
+                alt={p.alt}
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
+          </div>
         ))}
-        {[65, 130, 195].map((y) => (
-          <line key={y} x1="0" y1={y} x2="480" y2={y} />
-        ))}
-      </g>
-      <g className="hp-art-move">
-        {v === "insurance" && (
-          <>
-            {/* a quote-to-checkout journey: steps along a path, the last one done */}
-            <path d="M330 30c50 18 78 52 78 96 0 52-36 88-78 104-42-16-78-52-78-104 0-44 28-78 78-96Z" fill="none" stroke={LINE} strokeWidth="2" />
-            <path d="M40 200C110 200 120 120 190 120s90 60 150 60 70-70 110-70" fill="none" stroke={LINE} strokeWidth="2" strokeDasharray="2 8" strokeLinecap="round" />
-            {[
-              [40, 200],
-              [120, 150],
-              [190, 120],
-              [270, 160],
-              [340, 180],
-            ].map(([x, y], i) => (
-              <circle key={i} cx={x} cy={y} r="7" fill="#0A1628" stroke={LINE} strokeWidth="2" />
-            ))}
-            <circle cx="450" cy="110" r="13" fill={OR} />
-            <path d="m444 110 4.5 4.5 8-9" fill="none" stroke="#060E1A" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-          </>
-        )}
-        {v === "alfred" && (
-          <>
-            {/* one product on two screens: a website and an app */}
-            <rect x="60" y="46" width="250" height="168" rx="14" fill="rgba(18,34,59,.85)" stroke={LINE} strokeWidth="2" />
-            <line x1="60" y1="74" x2="310" y2="74" stroke={LINE} strokeWidth="2" />
-            {[78, 92, 106].map((x) => (
-              <circle key={x} cx={x} cy="60" r="3.5" fill={LINE} />
-            ))}
-            <rect x="84" y="96" width="120" height="12" rx="6" fill={LINE} />
-            <rect x="84" y="118" width="180" height="8" rx="4" fill={SOFT} />
-            <rect x="84" y="134" width="150" height="8" rx="4" fill={SOFT} />
-            <rect x="284" y="70" width="108" height="176" rx="20" fill="#0A1628" stroke={LINE} strokeWidth="2" />
-            <rect x="320" y="80" width="36" height="5" rx="2.5" fill={LINE} />
-            <circle cx="338" cy="140" r="26" fill={OR} />
-            <circle cx="338" cy="140" r="16" fill="none" stroke="#060E1A" strokeWidth="3" />
-            <rect x="302" y="188" width="72" height="8" rx="4" fill={SOFT} />
-            <rect x="312" y="204" width="52" height="8" rx="4" fill={SOFT} />
-          </>
-        )}
-        {v === "holiday" && (
-          <>
-            {/* a sun on the horizon and a flight path */}
-            <path d="M150 190a90 90 0 0 1 180 0Z" fill={OR} opacity=".9" />
-            {[198, 212, 226, 240].map((y, i) => (
-              <line key={y} x1={110 + i * 14} y1={y} x2={370 - i * 14} y2={y} stroke={LINE} strokeWidth="2" strokeLinecap="round" />
-            ))}
-            <path d="M30 150C120 40 300 20 450 70" fill="none" stroke={LINE} strokeWidth="2" strokeDasharray="2 9" strokeLinecap="round" />
-            <path d="m446 62 14 9-15 6 3-7Z" fill="#fff" />
-          </>
-        )}
-        {v === "credit" && (
-          <>
-            {/* compare: three cards side by side, one chosen */}
-            <rect x="70" y="70" width="170" height="108" rx="14" fill="rgba(18,34,59,.9)" stroke={LINE} strokeWidth="2" transform="rotate(-8 155 124)" />
-            <rect x="250" y="82" width="170" height="108" rx="14" fill="rgba(18,34,59,.9)" stroke={LINE} strokeWidth="2" transform="rotate(7 335 136)" />
-            <g transform="rotate(-2 240 130)">
-              <rect x="155" y="78" width="170" height="108" rx="14" fill={OR} />
-              <rect x="175" y="100" width="30" height="22" rx="5" fill="rgba(6,14,26,.55)" />
-              <rect x="175" y="150" width="96" height="9" rx="4.5" fill="rgba(6,14,26,.55)" />
-              <rect x="175" y="166" width="60" height="7" rx="3.5" fill="rgba(6,14,26,.35)" />
-            </g>
-          </>
-        )}
-      </g>
-    </svg>
+      </div>
+    </div>
   );
 }
 
@@ -109,13 +98,13 @@ function MotionArt() {
   );
 }
 
-function Card({ c }: { c: WorkCard }) {
+function Card({ c, index }: { c: WorkCard; index: number }) {
   if (c.kind === "product") {
     const [main, ...rest] = c.links;
     return (
       <article className="hp-card hp-card--product" data-cursor="Visit">
-        <div className="hp-card-art">
-          <Art v={c.visual} />
+        <div className="hp-card-art hp-card-art--shots">
+          <Mockup s={c.shots} eager={index === 0} />
         </div>
         <div className="hp-card-body">
           <p className="hp-card-label">{c.role}</p>
@@ -144,11 +133,9 @@ function Card({ c }: { c: WorkCard }) {
   if (c.kind === "case") {
     return (
       <article className="hp-card hp-card--case" data-cursor="View case">
-        <picture className="hp-card-img">
-          <source type="image/avif" srcSet={c.image.avif} sizes="(min-width: 1024px) 520px, 86vw" />
-          <source type="image/webp" srcSet={c.image.webp} sizes="(min-width: 1024px) 520px, 86vw" />
-          <img src={c.image.src} width={c.image.width} height={c.image.height} alt={c.image.alt} loading="lazy" decoding="async" />
-        </picture>
+        <div className="hp-card-art hp-card-art--shots">
+          <Phones phones={c.phones} />
+        </div>
         <div className="hp-card-body">
           <p className="hp-card-label">{c.label}</p>
           <h3 className="hp-card-title">{c.title}</h3>
@@ -198,8 +185,8 @@ export function Work() {
         />
       </div>
       <WorkCarousel label="Selected work" titles={WORK_CARDS.map((c) => c.title)}>
-        {WORK_CARDS.map((c) => (
-          <Card key={c.id} c={c} />
+        {WORK_CARDS.map((c, i) => (
+          <Card key={c.id} c={c} index={i} />
         ))}
       </WorkCarousel>
     </section>

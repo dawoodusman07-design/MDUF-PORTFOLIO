@@ -3,13 +3,33 @@
   concept case study), add one entry: kind "case" with label "Concept · Case study"
   and an image, or kind "product" with a visual. Nothing else needs to change.
 
-  Alfred Holdings products show no screenshots or logos: only their name, my role,
-  the approved copy and an abstract visual. Only Neeo Wallet uses real screens.
+  Alfred Holdings products show screenshots of their public live home pages
+  (logged out) and the public App Store listing only, never logged-in screens,
+  staging, internal tools or analytics. Sources: docs/image-sources.md.
+  Neeo Wallet uses its existing case-study screens.
 */
 
 export type WorkLink = { label: string; href: string; srLabel: string };
 
-export type ProductVisual = "insurance" | "alfred" | "holiday" | "credit";
+/* Base names in /images/work/: <name>-<w>.avif|webp, desktop 400/800 (1440×900 capture), phone 130/260 (390×844). */
+export type Shots = {
+  site: string;
+  desktop: string;
+  phone: string;
+  phoneKind: "phone" | "listing"; // "listing": an App Store screenshot, shown without a phone frame
+  phoneAlt: string;
+  caption: string;
+};
+const shots = (site: string, id: string): Shots => ({
+  site,
+  desktop: `${id}-desktop`,
+  phone: `${id}-mobile`,
+  phoneKind: "phone",
+  phoneAlt: `Home page of ${site}, live public version, mobile layout`,
+  caption: "Public site, captured Dec 2026",
+});
+
+export type PhoneImage = { base: string; widths: [number, number]; width: number; height: number; alt: string };
 
 export type WorkCard =
   | {
@@ -18,7 +38,7 @@ export type WorkCard =
       title: string;
       role: string;
       body: string[];
-      visual: ProductVisual;
+      shots: Shots;
       links: WorkLink[]; // the first is the card's main link
     }
   | {
@@ -30,7 +50,7 @@ export type WorkCard =
       scope?: string;
       href: string;
       cta: string;
-      image: { avif: string; webp: string; src: string; width: number; height: number; alt: string };
+      phones: [PhoneImage, PhoneImage];
     }
   | {
       id: string;
@@ -51,7 +71,7 @@ export const WORK_CARDS: WorkCard[] = [
     kind: "product",
     title: "InsuranceMarket.ae",
     role: ROLE,
-    visual: "insurance",
+    shots: shots("InsuranceMarket.ae", "insurancemarket"),
     body: [
       "I have designed business, car, travel, savings and cyber insurance quote-to-checkout journeys across web and mobile, and I have maintained the shared Figma design system and style guide. I have also worked on conversion for its landing pages: heatmap analysis in Microsoft Clarity, behaviour data in Google Analytics, and page variants in VWO.",
     ],
@@ -62,7 +82,14 @@ export const WORK_CARDS: WorkCard[] = [
     kind: "product",
     title: "myAlfred: website and mobile app",
     role: ROLE,
-    visual: "alfred",
+    shots: {
+      site: "myAlfred",
+      desktop: "myalfred-desktop",
+      phone: "myalfred-app-store-1",
+      phoneKind: "listing",
+      phoneAlt: "myAlfred app screenshot from its public App Store listing",
+      caption: "Public site and App Store listing", // no year: CLAUDE.md keeps "2026" away from myAlfred
+    },
     body: [
       "On the myAlfred website, I have designed the home page, the insurance product pages, and the Rewards and AlfredCoins pages.",
       "On the myAlfred mobile app, I have designed the whole app: a full revamp, splash, sign-up and login, home screens for different types of user, Rewards and AlfredCoins, Credit Market, Events with RSVP and QR check-in, Refer & Earn, and profile.",
@@ -86,7 +113,7 @@ export const WORK_CARDS: WorkCard[] = [
     kind: "product",
     title: "HolidayMarket.ae",
     role: ROLE,
-    visual: "holiday",
+    shots: shots("HolidayMarket.ae", "holidaymarket"),
     body: [
       "A UAE travel platform. I have designed its home page and the journeys for Trending now, holiday packages, UAE staycations and visa services.",
     ],
@@ -97,7 +124,7 @@ export const WORK_CARDS: WorkCard[] = [
     kind: "product",
     title: "CreditMarket.ae",
     role: ROLE,
-    visual: "credit",
+    shots: shots("CreditMarket.ae", "creditmarket"),
     body: [
       "A UAE platform for comparing credit cards and loans. I have designed its home page and the credit card, car loan and personal loan journeys.",
     ],
@@ -112,14 +139,10 @@ export const WORK_CARDS: WorkCard[] = [
     scope: "Scope: User Research, Wireframing, Visual UI, Wallet Flow Architecture, Micro-interactions",
     href: "/case-study/neeo-wallet/",
     cta: "Read case study",
-    image: {
-      avif: "/images/optimized/images-neeo-wallet-cover-320.avif 320w, /images/optimized/images-neeo-wallet-cover-640.avif 640w, /images/optimized/images-neeo-wallet-cover-960.avif 960w",
-      webp: "/images/optimized/images-neeo-wallet-cover-320.webp 320w, /images/optimized/images-neeo-wallet-cover-640.webp 640w, /images/optimized/images-neeo-wallet-cover-960.webp 960w",
-      src: "/images/neeo-wallet-cover.webp",
-      width: 960,
-      height: 480,
-      alt: "Neeo Wallet portfolio and asset balance screen in a phone frame",
-    },
+    phones: [
+      { base: "/images/optimized/case-study-neeo-wallet-img-wallets", widths: [320, 640], width: 675, height: 1462, alt: "Neeo Wallet wallets screen with stacked, color-coded wallet cards" },
+      { base: "/images/optimized/case-study-neeo-wallet-img-pair-chart", widths: [320, 640], width: 675, height: 1462, alt: "ETH to NEEO pair with a price chart and order lists" },
+    ],
   },
   {
     id: "motion",

@@ -14,14 +14,17 @@ export const CAP_CARDS = [
   {
     title: "Design systems",
     body: "Figma component libraries and design tokens that keep product, engineering and marketing working from one source.",
+    link: { href: "/process/#design", label: "See the design steps" },
   },
   {
     title: "Front-end prototyping",
     body: "Working HTML prototypes built with Claude from design-system components, so people review something that behaves like the product.",
+    link: { href: "#prototype-stack", label: "See how I choose a stack" },
   },
   {
     title: "Conversion optimisation (CRO)",
     body: "Heatmaps in Microsoft Clarity, behaviour data in Google Analytics and page variants built in VWO, to find where people drop off and design the changes that fix it.",
+    link: { href: "#tools-measure", label: "See my CRO tools" },
   },
 ] as const;
 
@@ -29,12 +32,6 @@ export const PIPELINE = [
   { n: "01", name: "Figma", line: "UI & design systems" },
   { n: "02", name: "Claude / Claude Code", line: "Prototypes & production HTML" },
   { n: "03", name: "Working HTML prototype", line: "Figma → Claude → working prototype" },
-] as const;
-
-export const SUPPORTING = [
-  { name: "Gemini", line: "Research, images & video." },
-  { name: "ChatGPT", line: "Copy & ideation." },
-  { name: "Microsoft Clarity, VWO & Google Analytics", line: "Heatmaps, behaviour data and page variants after launch." },
 ] as const;
 
 export const PIPELINE_TEXT =
@@ -63,6 +60,7 @@ export const TOOL_GROUPS = [
     ],
   },
   {
+    id: "tools-measure",
     stage: "Measure and improve",
     tools: [
       { name: "Microsoft Clarity", line: "Heatmaps and session recordings." },

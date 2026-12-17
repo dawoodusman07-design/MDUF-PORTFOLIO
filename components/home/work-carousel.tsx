@@ -43,6 +43,7 @@ export function WorkCarousel({ label, titles, children }: { label: string; title
     const el = scroller.current;
     if (!el) return;
     let raf = 0;
+    const narrow = matchMedia("(max-width: 767.98px)");
     const update = () => {
       raf = 0;
       const max = el.scrollWidth - el.clientWidth;
@@ -54,6 +55,20 @@ export function WorkCarousel({ label, titles, children }: { label: string; title
       setIndex(end ? count - 1 : i);
       setAtEnd(end);
       if (bar.current) bar.current.style.transform = `scaleX(${max > 0 ? Math.max(0.04, x / max) : 1})`;
+      // Under 768 the track takes the height of the card(s) in view, so no gap
+      // shows under a shorter card. From 768 up all cards share one height.
+      if (narrow.matches) {
+        const items = Array.from(el.children) as HTMLElement[];
+        let lo = 0;
+        for (let k = 0; k < offs.length; k++) if (offs[k] <= x + 1) lo = k;
+        const hi = Math.min(items.length - 1, offs[lo] < x - 1 ? lo + 1 : lo);
+        const cs = getComputedStyle(el);
+        const pad = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
+        const h = Math.max(items[lo]?.offsetHeight ?? 0, items[hi]?.offsetHeight ?? 0) + pad;
+        el.style.height = `${Math.ceil(h)}px`;
+      } else if (el.style.height) {
+        el.style.height = "";
+      }
     };
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(update);

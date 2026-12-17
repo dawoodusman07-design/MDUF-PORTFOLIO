@@ -1,13 +1,13 @@
 import { ArrowRight, Check, ChevronDown } from "lucide-react";
 import { SectionHead } from "./section-head";
 import { TiltList } from "./tilt";
+import { GroupsDisclosure } from "./groups-disclosure";
 import {
   CAP_CARDS,
   PIPELINE,
   PIPELINE_TEXT,
   SPECIALISATIONS,
   STACK_ROWS,
-  SUPPORTING,
   TOOL_GROUPS,
 } from "./capabilities-data";
 
@@ -24,7 +24,6 @@ function Stack() {
       <div className="hp-stack-glow" />
       <div className="hp-stack-3d">
         <div className="hp-layer hp-layer--figma" style={{ ["--z" as string]: 0 }}>
-          <span className="hp-layer-tag">01 · Figma frame</span>
           <span className="hp-fg-bar" />
           <span className="hp-fg-sw">
             <i style={{ background: "#0A1628" }} />
@@ -41,7 +40,6 @@ function Stack() {
           </span>
         </div>
         <div className="hp-layer hp-layer--code" style={{ ["--z" as string]: 1 }}>
-          <span className="hp-layer-tag">02 · Claude / Claude Code</span>
           <pre className="hp-code">
             <code>
               <b>&lt;label</b> <em>for</em>=<s>&quot;email&quot;</s>
@@ -58,7 +56,6 @@ function Stack() {
           </pre>
         </div>
         <div className="hp-layer hp-layer--phone" style={{ ["--z" as string]: 2 }}>
-          <span className="hp-layer-tag">03 · Working prototype</span>
           <span className="hp-ph">
             <span className="hp-ph-notch" />
             <span className="hp-ph-title" />
@@ -70,6 +67,11 @@ function Stack() {
           </span>
         </div>
       </div>
+      <ol className="hp-stack-legend">
+        <li>01 · Figma frame</li>
+        <li>02 · Claude / Claude Code</li>
+        <li>03 · Working prototype</li>
+      </ol>
     </div>
   );
 }
@@ -92,7 +94,7 @@ export function Capabilities() {
             <li key={c.title} className="hp-cap" data-rv data-tilt style={{ ["--i" as string]: i }}>
               <h3 className="hp-cap-title">{c.title}</h3>
               <p className="hp-cap-text">{c.body}</p>
-              {"link" in c && c.link && (
+              {c.link && (
                 <a className="hp-arrow" href={c.link.href}>
                   <span>{c.link.label}</span>
                   <ArrowRight aria-hidden="true" />
@@ -136,20 +138,14 @@ export function Capabilities() {
             <Stack />
           </div>
 
-          <ul className="hp-support" aria-label="Supporting tools">
-            {SUPPORTING.map((s, i) => (
-              <li key={s.name} className="hp-support-card" data-rv style={{ ["--i" as string]: i }}>
-                <strong>{s.name}</strong>
-                <span>{s.line}</span>
-              </li>
-            ))}
-          </ul>
-
-          <div className="hp-groups" data-rv>
-            <h4 className="hp-mini-title">Every tool, by stage</h4>
+          <GroupsDisclosure>
+            <summary>
+              <h4 className="hp-mini-title">Every tool, by stage</h4>
+              <ChevronDown aria-hidden="true" />
+            </summary>
             <div className="hp-groups-grid">
               {TOOL_GROUPS.map((g) => (
-                <section key={g.stage} className="hp-group" aria-label={g.stage}>
+                <section key={g.stage} id={"id" in g ? g.id : undefined} className="hp-group" aria-label={g.stage}>
                   <h5 className="hp-group-title">{g.stage}</h5>
                   <ul>
                     {g.tools.map((t) => (
@@ -161,9 +157,9 @@ export function Capabilities() {
                 </section>
               ))}
             </div>
-          </div>
+          </GroupsDisclosure>
 
-          <details className="hp-disclosure" data-rv>
+          <details className="hp-disclosure" id="prototype-stack" data-rv>
             <summary>
               <span id="stack-choice-heading">How I choose a prototype stack</span>
               <ChevronDown aria-hidden="true" />

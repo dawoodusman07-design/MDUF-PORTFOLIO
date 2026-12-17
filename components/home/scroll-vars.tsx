@@ -63,7 +63,21 @@ export function ScrollVars() {
       document.getElementById(a.hash.slice(1))?.focus({ preventScroll: true });
     };
 
+    // An in-page link to something inside a closed <details> opens it first.
+    const openFor = (hash: string) => {
+      const t = hash.length > 1 ? document.getElementById(decodeURIComponent(hash.slice(1))) : null;
+      for (let d = t?.closest("details"); d; d = d.parentElement?.closest("details")) d.open = true;
+    };
+    const onHashLink = (e: MouseEvent) => {
+      const a = (e.target as Element).closest<HTMLAnchorElement>('a[href^="#"]');
+      if (a) openFor(a.hash);
+    };
+    const onHash = () => openFor(location.hash);
+    openFor(location.hash);
+
     update();
+    document.addEventListener("click", onHashLink, true);
+    window.addEventListener("hashchange", onHash);
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
     document.addEventListener("click", onClick);
@@ -72,6 +86,8 @@ export function ScrollVars() {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
       document.removeEventListener("click", onClick);
+      document.removeEventListener("click", onHashLink, true);
+      window.removeEventListener("hashchange", onHash);
     };
   }, []);
   return null;

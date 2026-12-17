@@ -67,7 +67,7 @@ html[data-motion="paused"] .hp-mq-track{animation-play-state:paused}
 /* ---------- Carousel ---------- */
 .hp-car{position:relative}
 .hp-car-track{display:flex;gap:16px;margin:0;padding:8px max(var(--gutter),(100% - 1200px) / 2) 24px;list-style:none;
-  overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:max(var(--gutter),(100% - 1200px) / 2);scrollbar-width:none}
+  overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:max(var(--gutter),(100% - 1200px) / 2);scrollbar-width:none}
 .hp-car-track::-webkit-scrollbar{display:none}
 .hp-car-track:focus-visible{outline:3px solid var(--orange-200);outline-offset:-3px;border-radius:24px}
 @media (min-width:768px){.hp-car-track{gap:24px}}
@@ -207,7 +207,7 @@ html[data-motion="paused"] .hp-mq-track{animation-play-state:paused}
 .hp-stack-3d{position:relative;width:320px;height:240px;transform-style:preserve-3d;transform:rotateX(56deg) rotateZ(-36deg);translate:0 40px}
 .hp-layer{position:absolute;inset:0;border-radius:20px;transform:translateZ(calc(var(--z) * (16px + var(--p,0) * 84px)));
   box-shadow:0 30px 50px -20px rgba(6,14,26,.45)}
-.hp-layer-tag{position:absolute;left:0;bottom:calc(100% + 10px);font:700 .75rem/1 var(--font-body);color:var(--ink);white-space:nowrap}
+.hp-layer-tag{position:absolute;left:0;top:calc(100% + 10px);font:700 .75rem/1 var(--font-body);color:var(--ink);white-space:nowrap}
 .hp-layer--figma{display:flex;flex-direction:column;gap:14px;padding:22px;background:#fff;box-shadow:inset 0 0 0 1px var(--line),0 30px 50px -20px rgba(6,14,26,.35)}
 .hp-fg-bar{width:45%;height:10px;border-radius:6px;background:var(--line)}
 .hp-fg-sw{display:flex;gap:8px}
@@ -223,7 +223,7 @@ html[data-motion="paused"] .hp-mq-track{animation-play-state:paused}
 .hp-code em{font-style:normal;color:#9FB3CF}
 .hp-code s{text-decoration:none;color:var(--accent)}
 .hp-layer--phone{display:grid;place-items:center}
-.hp-layer--phone .hp-layer-tag{left:72px}
+.hp-layer--phone .hp-layer-tag{left:100px;top:calc(50% + 120px)}
 .hp-ph{display:flex;flex-direction:column;gap:8px;width:120px;height:220px;padding:16px 12px;border-radius:22px;background:var(--navy-950);
   box-shadow:inset 0 0 0 3px var(--navy-700),0 30px 50px -18px rgba(6,14,26,.6)}
 .hp-ph-notch{width:40px;height:6px;margin:0 auto 6px;border-radius:4px;background:var(--navy-700)}
@@ -306,7 +306,7 @@ html[data-motion="paused"] .hp-layer{transform:translateZ(calc(var(--z) * 100px)
   background:linear-gradient(160deg,var(--navy-800),#0E1C31 75%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 24px 48px -32px rgba(0,0,0,.9)}
 @media (min-width:768px){.hp-proc-card{padding:40px}}
 .hp-proc-card:focus-visible{box-shadow:inset 0 0 0 3px var(--orange-200)}
-.hp-proc-ghost{position:absolute;right:16px;top:-12px;font:800 clamp(6rem,4rem + 6vw,10rem)/1 var(--font-body);letter-spacing:-.05em;color:rgba(255,255,255,.05);pointer-events:none}
+.hp-proc-ghost{position:absolute;right:16px;top:12px;font:800 clamp(4rem,2.5rem + 5vw,8rem)/.8 var(--font-body);letter-spacing:-.05em;color:rgba(255,255,255,.05);pointer-events:none}
 .hp-proc-kicker{position:relative;margin:0 0 12px;font:600 .8125rem/1.4 var(--font-body);color:var(--accent)}
 .hp-proc-title{position:relative;margin:0;font:800 clamp(1.625rem,1.2rem + 1.4vw,2.5rem)/1.1 var(--font-body);letter-spacing:-.02em;color:var(--on-navy)}
 .hp-proc-label{position:relative;margin:8px 0 24px;font-size:1rem;line-height:1.5;color:var(--slate-300)}
@@ -329,12 +329,16 @@ html[data-motion="paused"] .hp-proc-line span{transform:none}
   html:not([data-motion="paused"]) .hp-proc-line{display:none}
   html:not([data-motion="paused"]) .hp-proc-name{color:var(--slate-300)}
   html:not([data-motion="paused"]) .hp-proc-cards{grid-template-areas:"card"}
-  html:not([data-motion="paused"]) .hp-proc .hp-proc-card{grid-area:card;min-height:420px;opacity:0;translate:0 32px;scale:.97;
-    transition:opacity .5s var(--ease-out),translate .6s var(--ease-out),scale .6s var(--ease-out);transition-delay:0s}
+  /* One card at a time: the outgoing card is hidden at once; the next one fades in. */
+  html:not([data-motion="paused"]) .hp-proc .hp-proc-card{grid-area:card;align-self:center;opacity:0;visibility:hidden;translate:0 24px;
+    transition:none}
   html:not([data-motion="paused"]) .hp-proc[data-active="0"] .hp-proc-card[data-i="0"],
   html:not([data-motion="paused"]) .hp-proc[data-active="1"] .hp-proc-card[data-i="1"],
   html:not([data-motion="paused"]) .hp-proc[data-active="2"] .hp-proc-card[data-i="2"],
-  html:not([data-motion="paused"]) .hp-proc[data-active="3"] .hp-proc-card[data-i="3"]{opacity:1;translate:0 0;scale:1}
+  html:not([data-motion="paused"]) .hp-proc[data-active="3"] .hp-proc-card[data-i="3"]{opacity:1;visibility:visible;translate:0 0;
+    transition:opacity .3s var(--ease-out),translate .4s var(--ease-out)}
+  /* The list and the card switch in the same frame. */
+  html:not([data-motion="paused"]) .hp-proc .hp-proc-name{transition:none}
   html:not([data-motion="paused"]) .hp-proc[data-active="0"] .hp-proc-nav li[data-i="0"] .hp-proc-name,
   html:not([data-motion="paused"]) .hp-proc[data-active="1"] .hp-proc-nav li[data-i="1"] .hp-proc-name,
   html:not([data-motion="paused"]) .hp-proc[data-active="2"] .hp-proc-nav li[data-i="2"] .hp-proc-name,
@@ -343,3 +347,43 @@ html[data-motion="paused"] .hp-proc-line span{transform:none}
 html.rv-ready:not([data-motion="paused"]) .hp-cap[data-rv]{transition:opacity .8s var(--ease-out) calc(var(--i,0) * 60ms),translate .8s var(--ease-out) calc(var(--i,0) * 60ms),transform .35s var(--ease-out),box-shadow .35s var(--ease-out)}
 .hp-nowrap{white-space:nowrap}
 .hp-layer--code{overflow:hidden}
+
+/* ---------- Work: screenshot mockups (browser + phone, drawn in CSS) ---------- */
+.hp-card-art--shots{aspect-ratio:auto;padding-bottom:4px;
+  background:radial-gradient(70% 60% at 65% 30%,rgba(247,148,29,.16),transparent 70%),linear-gradient(180deg,var(--navy-950),rgba(6,14,26,0))}
+.hp-card-art--shots::after{display:none}
+.hp-mock{margin:0}
+.hp-mock-stage{position:relative;aspect-ratio:480/300;perspective:1200px}
+.hp-mock img{display:block;width:100%;height:auto}
+.hp-mock-browser{position:absolute;left:6%;top:9%;width:76%;overflow:hidden;border-radius:10px;background:var(--navy-800);
+  box-shadow:0 0 0 1px rgba(255,255,255,.12),0 24px 40px -18px rgba(0,0,0,.85);transform-origin:0 50%}
+.hp-mock-bar{display:flex;align-items:center;gap:5px;height:18px;padding:0 9px;background:var(--navy-700)}
+.hp-mock-bar i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.35)}
+.hp-mock-bar i:first-child{background:var(--accent)}
+.hp-mock-phone,.hp-mock-listing{position:absolute;right:6%;bottom:5%;width:25%}
+.hp-mock-phone{padding:4px;border-radius:18px;background:var(--navy-950);
+  box-shadow:inset 0 0 0 1.5px var(--navy-700),0 0 0 1px rgba(255,255,255,.1),0 24px 36px -14px rgba(0,0,0,.9)}
+.hp-mock-phone img{border-radius:14px}
+.hp-mock-listing img{border-radius:10px;box-shadow:0 0 0 1px rgba(255,255,255,.14),0 24px 36px -14px rgba(0,0,0,.9)}
+.hp-mock--phones .hp-mock-phone{bottom:auto;width:24%}
+.hp-mock--phones .hp-mock-phone--a{left:24%;right:auto;top:5%}
+.hp-mock--phones .hp-mock-phone--b{left:52%;right:auto;top:11%}
+.hp-mock-cap{padding:4px 24px 0;font:500 .75rem/1.4 var(--font-body);color:var(--slate-300)}
+@media (min-width:768px){.hp-mock-cap{padding:4px 32px 0}}
+/* Slight depth on desktop, never with reduced motion or "Pause all motion". */
+@media (min-width:1024px) and (prefers-reduced-motion:no-preference){
+  html:not([data-motion="paused"]) .hp-mock-browser{transform:rotateY(6deg)}
+  html:not([data-motion="paused"]) .hp-mock--phones .hp-mock-phone--a{transform:rotateY(8deg)}
+  html:not([data-motion="paused"]) .hp-mock--phones .hp-mock-phone--b{transform:rotateY(-8deg)}
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  html:not([data-motion="paused"]) .hp-mock-phone,html:not([data-motion="paused"]) .hp-mock-listing{transition:translate .5s var(--ease-out)}
+  html:not([data-motion="paused"]) .hp-card:hover .hp-mock-phone,html:not([data-motion="paused"]) .hp-card:hover .hp-mock-listing{translate:0 -6px}
+}
+
+.hp-groups summary .hp-mini-title{margin:0}
+.hp-groups .hp-groups-grid{padding:8px 24px 24px}
+/* Carousel under 768: the track follows the current card's height (work-carousel.tsx). */
+@media (max-width:767.98px){.hp-car-track{transition:height .3s var(--ease-out)}}
+.hp-stack-legend{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:center;flex-wrap:wrap;gap:8px 24px;margin:0;padding:0;list-style:none;
+  font:700 .75rem/1.3 var(--font-body);color:var(--ink-muted)}
