@@ -4,6 +4,7 @@ import { preload } from "react-dom";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import jsonLd from "@/legacy/home-jsonld.json";
+import { OrbitHero } from "@/components/ui/orbit-cards-hero";
 
 const SITE = "https://dawood-portfolio.dawoodusman07.workers.dev";
 const TITLE = "Muhammad Dawood Usman Farooq | Product Designer (UI/UX), Fintech & Insurance";
@@ -29,20 +30,31 @@ export const metadata: Metadata = {
 };
 
 /*
-  Stage 0 of the React migration: the home page is today's markup, unchanged,
-  read at build time from legacy/home-body.html and styled by the old CSS/JS.
-  Each section moves into a React component in its own stage, starting with
-  the hero (Stage 1). Read once at build time; nothing runs on a server.
+  The home page is moving to React section by section. The hero is React
+  (components/ui/orbit-cards-hero.tsx); everything else is still today's
+  markup, read at build time from legacy/home-body.html and styled by the old
+  CSS/JS. The file is cut into the part before <main> (skip link, header),
+  the sections inside <main> after the hero, and the part after </main>
+  (footer). Read once at build time; nothing runs on a server.
 */
 const legacyBody = readFileSync(path.join(process.cwd(), "legacy/home-body.html"), "utf8");
+const MAIN_OPEN = '<main id="main">';
+const MAIN_CLOSE = "</main>";
+const iOpen = legacyBody.indexOf(MAIN_OPEN);
+const iClose = legacyBody.indexOf(MAIN_CLOSE);
+if (iOpen < 0 || iClose < iOpen) throw new Error("legacy/home-body.html: <main id=\"main\"> ... </main> not found");
+const legacyTop = legacyBody.slice(0, iOpen);
+const legacyMain = legacyBody.slice(iOpen + MAIN_OPEN.length, iClose);
+const legacyBottom = legacyBody.slice(iClose + MAIN_CLOSE.length);
+
+const CUTOUT_AVIF = "/images/dawood-cutout-420.avif 420w, /images/dawood-cutout-640.avif 640w, /images/dawood-cutout-1024.avif 1024w";
 
 export default function HomePage() {
-  preload("/images/dawood_portrait_640w.avif", {
+  preload("/images/dawood-cutout-640.avif", {
     as: "image",
     fetchPriority: "high",
-    imageSrcSet:
-      "/images/dawood_portrait_320w.avif 320w, /images/dawood_portrait_440w.avif 440w, /images/dawood_portrait_640w.avif 640w, /images/dawood_portrait_880w.avif 880w",
-    imageSizes: "(max-width: 767px) calc(100vw - 80px), 420px",
+    imageSrcSet: CUTOUT_AVIF,
+    imageSizes: "(min-width: 1024px) 560px, (min-width: 768px) 480px, 86vw",
   });
 
   return (
@@ -52,7 +64,12 @@ export default function HomePage() {
       {jsonLd.map((obj, i) => (
         <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(obj) }} />
       ))}
-      <div style={{ display: "contents" }} dangerouslySetInnerHTML={{ __html: legacyBody }} />
+      <div style={{ display: "contents" }} dangerouslySetInnerHTML={{ __html: legacyTop }} />
+      <main id="main">
+        <OrbitHero />
+        <div style={{ display: "contents" }} dangerouslySetInnerHTML={{ __html: legacyMain }} />
+      </main>
+      <div style={{ display: "contents" }} dangerouslySetInnerHTML={{ __html: legacyBottom }} />
       <Script src="/js/site.js" strategy="afterInteractive" />
       <Script src="/js/home.js" strategy="afterInteractive" />
     </>
