@@ -13,7 +13,7 @@ import { useEffect } from "react";
   - One requestAnimationFrame loop for all of it. It stops while the hero is
     off screen, while the tab is hidden, and while motion is off.
 
-  Motion is off when public/js/site.js sets <html data-motion="paused"> (the
+  Motion is off when lib/motion.ts sets <html data-motion="paused"> (the
   "Pause all motion" button, or prefers-reduced-motion). The CSS animations
   (load sequence, line pulse, status blink, glow) stop through the
   same attribute in orbit-cards-hero.css.
@@ -144,7 +144,7 @@ export function OrbitMotion() {
     const onVis = () => (document.hidden ? stop() : start());
     document.addEventListener("visibilitychange", onVis);
 
-    // Follow "Pause all motion" (site.js sets data-motion) and the OS setting.
+    // Follow "Pause all motion" (lib/motion.ts sets data-motion) and the OS setting.
     const mo = new MutationObserver(sync);
     mo.observe(root, { attributes: true, attributeFilter: ["data-motion"] });
     reduced.addEventListener("change", sync);

@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
-import Script from "next/script";
 import { preload } from "react-dom";
 import jsonLd from "@/legacy/home-jsonld.json";
 import { OrbitHero } from "@/components/ui/orbit-cards-hero";
-import { SiteHeader } from "@/components/site-header";
+import { SiteShell } from "@/components/site/site-shell";
 import { Marquee } from "@/components/home/marquee";
 import { Work } from "@/components/home/work";
 import { HomeReveal } from "@/components/home/reveal";
@@ -14,7 +13,6 @@ import { About } from "@/components/home/about";
 import { WaysFaq } from "@/components/home/ways-faq";
 import { FAQ_JSONLD } from "@/components/home/faq-data";
 import { Contact } from "@/components/home/contact";
-import { SiteFooter } from "@/components/home/site-footer";
 import { ScrollVars } from "@/components/home/scroll-vars";
 import "./site-base.css";
 import "@/components/home/home.css";
@@ -43,9 +41,9 @@ export const metadata: Metadata = {
 };
 
 /*
-  The home page is fully React: header, hero (components/ui/orbit-cards-hero.tsx) and
-  every section after it (components/home/). site.js still runs Pause all motion,
-  the header state and the Alt+G grid (moves into React in Stage 3). Styles:
+  The home page is fully React: the shared shell (components/site/: header,
+  footer, Pause all motion, Alt+G grid), the hero (components/ui/orbit-cards-hero.tsx)
+  and every section after it (components/home/). It no longer loads site.js. Styles:
   app/globals.css (Tailwind), app/site-base.css (tokens, header, buttons, motion
   off) and components/home/home.css. "/" no longer loads public/css/*.
 */
@@ -64,11 +62,7 @@ export default function HomePage() {
       {[...jsonLd, FAQ_JSONLD].map((obj, i) => (
         <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(obj) }} />
       ))}
-      <a className="skip-link" href="#main">
-        Skip to content
-      </a>
-      <SiteHeader />
-      <main id="main">
+      <SiteShell home>
         <OrbitHero />
         <div className="hp-stage">
           <Marquee />
@@ -80,15 +74,9 @@ export default function HomePage() {
           <WaysFaq />
           <Contact />
         </div>
-      </main>
-      <div className="hp-stage hp-stage--foot">
-        <SiteFooter />
-      </div>
-      {/* Alt+G 8 pt grid overlay (site.js) */}
-      <div className="grid-inspector" aria-hidden="true" />
+      </SiteShell>
       <HomeReveal />
       <ScrollVars />
-      <Script src="/js/site.js" strategy="afterInteractive" />
     </>
   );
 }

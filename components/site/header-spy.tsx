@@ -3,28 +3,12 @@
 import { useEffect } from "react";
 
 /*
-  Header helpers: the header turns solid (blurred navy) after 24px of scroll,
-  the pill-nav item for the on-page section in view gets aria-current, and
-  keyboard focus moves between the menu button and the open menu (the menu
-  comes before the button in the DOM, so Tab would otherwise skip it).
+  Header helpers. The pill-nav item for the on-page section in view gets
+  aria-current, and keyboard focus moves between the menu button and the open
+  menu (the menu comes before the button in the DOM, so Tab would otherwise
+  skip it). Scroll state lives in site-header.tsx.
 */
 export function HeaderSpy() {
-  useEffect(() => {
-    const header = document.getElementById("site-header");
-    let ticking = false;
-    const onScroll = () => {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(() => {
-        header?.classList.toggle("is-solid", scrollY > 24);
-        ticking = false;
-      });
-    };
-    addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
-    return () => removeEventListener("scroll", onScroll);
-  }, []);
-
   useEffect(() => {
     const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('#site-nav a[href^="#"]'));
     const byId = new Map(links.map((a) => [a.getAttribute("href")!.slice(1), a]));

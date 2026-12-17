@@ -1,4 +1,4 @@
-import { MonogramMark } from "./monogram-mark";
+import { MonogramMark } from "@/components/site/monogram-mark";
 import { ABOUT_PHOTO as P } from "./about-photo";
 
 const set = (ext: string) => P.widths.map((w) => `${P.base}-${w}.${ext} ${w}w`).join(", ");

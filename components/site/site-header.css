@@ -34,6 +34,15 @@
 .site-header--orbit .nav-links a svg{width:16px;height:16px}
 .site-header--orbit .nav-links a[aria-current]{color:var(--on-navy);background:rgba(255,255,255,.06)}
 
+/* Without JavaScript: the menu and Pause buttons can't work, so they are hidden, the
+   links show as a plain list below 1024, and the header is solid navy. */
+html:not(.js) .site-header--orbit .motion-toggle{display:none}
+html:not(.js) .site-header.site-header--orbit{background:var(--navy-950);border-bottom-color:var(--line-navy)}
+@media (max-width:1023.98px){
+  html:not(.js) .site-header--orbit .nav-toggle{display:none}
+  html:not(.js) .site-header--orbit .site-nav{display:block;border-top:1px solid var(--line-navy)}
+}
+
 /* 1024+: floating pill nav in the centre, WhatsApp and pause as icon buttons */
 @media (min-width:1024px){
   .site-header--orbit .nav-toggle,.site-header--orbit .nav-wa{display:none}

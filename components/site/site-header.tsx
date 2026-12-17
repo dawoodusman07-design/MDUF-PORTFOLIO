@@ -1,13 +1,20 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { HeaderSpy } from "./header-spy";
+import { MotionToggle } from "./motion-toggle";
 import "./site-header.css";
 
 /*
-  Home page header (Orbit hero stage). Rebuilt in React with the same ids and
-  classes public/js/site.js drives: #site-header (scroll shadow, progress bar),
-  .nav-toggle + #site-nav (mobile menu, Esc closes) and #motion-toggle
-  ("Pause all motion": site.js sets aria-pressed and the .label text).
-  Other pages keep their own static header.
+  Shared site header (Stage 3.2), used by every React page through SiteShell.
+  It took over what public/js/site.js did on "/": scroll state and progress
+  bar, the mobile menu (Esc closes and returns focus, outside click closes) and
+  "Pause all motion" (lib/motion.ts). header-spy.tsx adds the solid background,
+  aria-current and menu focus order. Old static pages still use site.js.
+
+  `home`: on "/" the section links are "#about"; on other pages "/#about".
+  `current`: the page this header sits on, marked with aria-current="page".
 */
 
 const NAV = [
@@ -18,6 +25,8 @@ const NAV = [
   { href: "/cv/", label: "CV" },
   { href: "#contact", label: "Contact" },
 ];
+
+type Props = { home?: boolean; current?: string };
 
 const WA = "https://wa.me/923218876265";
 
@@ -51,9 +60,65 @@ function Monogram() {
   );
 }
 
-export function SiteHeader() {
+export function SiteHeader({ home = false, current }: Props) {
+  const [open, setOpen] = useState(false);
+  const [ready, setReady] = useState(false);
+  const [scrolled, setScrolled] = useState(false); // > 8px: shadow
+  const [solid, setSolid] = useState(false); // > 24px: blurred navy background
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  const headerRef = useRef<HTMLElement>(null);
+
+  // Scroll shadow, solid background and the progress bar (--progress on <html>), one rAF per frame at most.
+  useEffect(() => {
+    setReady(true);
+    const root = document.documentElement;
+    let ticking = false;
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        const y = scrollY;
+        setScrolled(y > 8);
+        setSolid(y > 24);
+        const max = root.scrollHeight - innerHeight;
+        root.style.setProperty("--progress", max > 0 ? (y / max).toFixed(4) : "0");
+        ticking = false;
+      });
+    };
+    addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+    return () => removeEventListener("scroll", onScroll);
+  }, []);
+
+  // Menu: Esc closes and returns focus to the button; a click outside closes; it closes at 1024+.
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setOpen(false);
+        toggleRef.current?.focus();
+      }
+    };
+    const onClick = (e: MouseEvent) => {
+      if (!headerRef.current?.contains(e.target as Node)) setOpen(false);
+    };
+    const mq = matchMedia("(min-width: 1024px)");
+    const onMq = () => setOpen(false);
+    addEventListener("keydown", onKey);
+    document.addEventListener("click", onClick);
+    mq.addEventListener("change", onMq);
+    return () => {
+      removeEventListener("keydown", onKey);
+      document.removeEventListener("click", onClick);
+      mq.removeEventListener("change", onMq);
+    };
+  }, [open]);
+
+  const cls = ["site-header", "site-header--orbit", ready && "has-menu", open && "menu-open", scrolled && "is-scrolled", solid && "is-solid"].filter(Boolean).join(" ");
+  const href = (h: string) => (h.startsWith("#") && !home ? `/${h}` : h);
+
   return (
-    <header className="site-header site-header--orbit" id="site-header">
+    <header className={cls} id="site-header" ref={headerRef}>
       <div className="container header-inner">
         <a className="brand-link" href="/">
           <Monogram />
@@ -64,10 +129,12 @@ export function SiteHeader() {
         </a>
 
         <nav className="site-nav" id="site-nav" aria-label="Primary">
-          <ul className="nav-links">
+          <ul className="nav-links" onClick={(e) => (e.target as HTMLElement).closest("a") && setOpen(false)}>
             {NAV.map((n) => (
               <li key={n.href}>
-                <a href={n.href}>{n.label}</a>
+                <a href={href(n.href)} aria-current={current === n.href ? "page" : undefined}>
+                  {n.label}
+                </a>
               </li>
             ))}
             <li className="nav-wa">
@@ -84,18 +151,15 @@ export function SiteHeader() {
             <WhatsAppIcon />
             <span className="hdr-tip" aria-hidden="true">WhatsApp</span>
           </a>
-          {/* Accessible name comes from .label, which site.js switches to "Resume motion" when paused. */}
-          <button className="hdr-icon motion-toggle" id="motion-toggle" type="button" aria-pressed="false">
-            <svg className="i-pause" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
-              <rect x="3.5" y="2.5" width="3" height="11" rx="1" fill="currentColor" />
-              <rect x="9.5" y="2.5" width="3" height="11" rx="1" fill="currentColor" />
-            </svg>
-            <svg className="i-play" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
-              <path d="M4.5 2.8v10.4a.8.8 0 0 0 1.2.7l8.3-5.2a.8.8 0 0 0 0-1.4L5.7 2.1a.8.8 0 0 0-1.2.7Z" fill="currentColor" />
-            </svg>
-            <span className="label hdr-tip">Pause all motion</span>
-          </button>
-          <button className="hdr-icon nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+          <MotionToggle />
+          <button
+            ref={toggleRef}
+            className="hdr-icon nav-toggle"
+            type="button"
+            aria-expanded={open}
+            aria-controls="site-nav"
+            onClick={() => setOpen((o) => !o)}
+          >
             <Menu className="i-menu" aria-hidden="true" />
             <X className="i-close" aria-hidden="true" />
             <span className="sr-only">Menu</span>

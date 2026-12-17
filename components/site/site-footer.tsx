@@ -1,5 +1,6 @@
 import { MonogramMark } from "./monogram-mark";
-import { FooterMotion } from "./footer-motion";
+import { FooterMotionToggle } from "./motion-toggle";
+import "./site-footer.css";
 
 const LINKS = [
   { label: "Work", href: "/work/" },
@@ -10,8 +11,11 @@ const LINKS = [
   { label: "Contact", href: "#contact" },
 ];
 
-/* Footer: MD / UF mark, main links, Pause all motion, the experience note and copyright. */
-export function SiteFooter() {
+/*
+  Shared footer: MD / UF mark, main links, Pause all motion, the experience note
+  and copyright. `home`: on "/" the FAQ and Contact links are "#faq"; elsewhere "/#faq".
+*/
+export function SiteFooter({ home = false }: { home?: boolean }) {
   return (
     <footer className="hp-footer on-navy">
       <div className="hp-wrap hp-footer-inner">
@@ -24,12 +28,12 @@ export function SiteFooter() {
             <ul className="hp-footer-links" role="list">
               {LINKS.map((l) => (
                 <li key={l.label}>
-                  <a href={l.href}>{l.label}</a>
+                  <a href={l.href.startsWith("#") && !home ? `/${l.href}` : l.href}>{l.label}</a>
                 </li>
               ))}
             </ul>
           </nav>
-          <FooterMotion />
+          <FooterMotionToggle />
         </div>
         <div className="hp-footer-bottom">
           <p>

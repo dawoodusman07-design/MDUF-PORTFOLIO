@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import { jakarta, caveat } from "./fonts";
+import { MOTION_BOOT } from "@/lib/motion";
 import "./globals.css";
 
 const SITE = "https://dawood-portfolio.dawoodusman07.workers.dev";
@@ -27,10 +28,11 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${jakarta.variable} ${caveat.variable}`}>
+    <html lang="en" className={`${jakarta.variable} ${caveat.variable}`} suppressHydrationWarning>
       <head>
-        {/* Runs before first paint so CSS can tell JS is available */}
-        <script dangerouslySetInnerHTML={{ __html: 'document.documentElement.classList.add("js")' }} />
+        {/* Runs before first paint: html.js (CSS can tell JS is available) and
+            data-motion from "Pause all motion" / reduced motion (lib/motion.ts), so paused motion never flashes. */}
+        <script dangerouslySetInnerHTML={{ __html: MOTION_BOOT }} />
       </head>
       <body>
         {children}
