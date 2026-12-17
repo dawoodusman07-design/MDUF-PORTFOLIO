@@ -1,0 +1,47 @@
+/* Home header (Orbit hero). Scoped to .site-header--orbit so the other pages' headers keep public/css/site.css. */
+:root:has(.site-header--orbit){--header-h:64px}
+@media (min-width:1024px){:root:has(.site-header--orbit){--header-h:72px}}
+
+.site-header--orbit .header-inner{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-height:64px;padding:10px 0}
+@media (min-width:1024px){.site-header--orbit .header-inner{flex-wrap:nowrap;min-height:72px}}
+.site-header--orbit .brand-link{margin-right:auto}
+
+/* Small round icon buttons with a tooltip */
+.site-header--orbit .header-actions{display:flex;align-items:center;gap:8px}
+.hdr-icon{position:relative;display:inline-grid;place-items:center;width:40px;height:40px;padding:0;border-radius:999px;cursor:pointer;
+  color:var(--on-navy);background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.18);text-decoration:none;
+  transition:background-color .2s var(--ease-out),border-color .2s var(--ease-out)}
+.hdr-icon:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.45)}
+.hdr-icon:focus-visible{outline:3px solid var(--orange-200);outline-offset:3px}
+.hdr-icon svg{width:16px;height:16px}
+.hdr-tip{position:absolute;top:calc(100% + 10px);right:0;z-index:2;padding:6px 10px;border-radius:8px;white-space:nowrap;pointer-events:none;
+  font:500 .75rem/1.2 var(--font-body);color:var(--on-navy);background:var(--navy-800);border:1px solid rgba(255,255,255,.14);
+  box-shadow:0 12px 24px -12px rgba(0,0,0,.8);opacity:0;transition:opacity .15s var(--ease-out)}
+.hdr-icon:hover .hdr-tip,.hdr-icon:focus-visible .hdr-tip{opacity:1}
+.site-header--orbit .motion-toggle .i-play{display:none}
+.site-header--orbit .motion-toggle[aria-pressed="true"] .i-pause{display:none}
+.site-header--orbit .motion-toggle[aria-pressed="true"] .i-play{display:block}
+
+/* Below 1024: logo, pause, menu. The menu opens as a full-width list and holds WhatsApp. */
+.site-header--orbit .nav-toggle{display:inline-grid}
+.site-header--orbit .nav-toggle .i-close,.site-header--orbit.menu-open .nav-toggle .i-menu{display:none}
+.site-header--orbit.menu-open .nav-toggle .i-close{display:block}
+.site-header--orbit .hdr-wa{display:none}
+.site-header--orbit .site-nav{order:3;flex:0 0 100%;margin:0;padding:0;display:none}
+.site-header--orbit.menu-open .site-nav{display:block;border-top:1px solid var(--line-navy)}
+.site-header--orbit .nav-links{flex-direction:column;gap:0;margin:0;padding:8px 0;overflow:visible;-webkit-mask-image:none;mask-image:none}
+.site-header--orbit .nav-links a{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 12px;border-radius:12px;font-size:1rem}
+.site-header--orbit .nav-links a svg{width:16px;height:16px}
+.site-header--orbit .nav-links a[aria-current]{color:var(--on-navy);background:rgba(255,255,255,.06)}
+
+/* 1024+: floating pill nav in the centre, WhatsApp and pause as icon buttons */
+@media (min-width:1024px){
+  .site-header--orbit .nav-toggle,.site-header--orbit .nav-wa{display:none}
+  .site-header--orbit .hdr-wa{display:inline-grid}
+  .site-header--orbit .site-nav,.site-header--orbit.menu-open .site-nav{display:block;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);flex:none;border:0}
+  .site-header--orbit .nav-links{flex-direction:row;gap:2px;padding:4px;border-radius:999px;background:var(--navy-800);border:1px solid rgba(255,255,255,.1);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 12px 28px -16px rgba(0,0,0,.8)}
+  .site-header--orbit .nav-links a{min-height:36px;padding:0 14px;border-radius:999px;font-size:.875rem;font-weight:500;color:var(--slate-300)}
+  .site-header--orbit .nav-links a:hover{color:var(--on-navy);background:rgba(255,255,255,.06)}
+  .site-header--orbit .nav-links a[aria-current]{color:var(--on-navy);background:var(--navy-700);box-shadow:inset 0 0 0 1px rgba(247,148,29,.45)}
+}

@@ -5,6 +5,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import jsonLd from "@/legacy/home-jsonld.json";
 import { OrbitHero } from "@/components/ui/orbit-cards-hero";
+import { SiteHeader } from "@/components/site-header";
 
 const SITE = "https://dawood-portfolio.dawoodusman07.workers.dev";
 const TITLE = "Muhammad Dawood Usman Farooq | Product Designer (UI/UX), Fintech & Insurance";
@@ -30,10 +31,10 @@ export const metadata: Metadata = {
 };
 
 /*
-  The home page is moving to React section by section. The hero is React
-  (components/ui/orbit-cards-hero.tsx); everything else is still today's
+  The home page is moving to React section by section. The header and hero are React
+  (components/site-header.tsx, components/ui/orbit-cards-hero.tsx); everything else is still today's
   markup, read at build time from legacy/home-body.html and styled by the old
-  CSS/JS. The file is cut into the part before <main> (skip link, header),
+  CSS/JS. The file is cut into the part before <main> (skip link),
   the sections inside <main> after the hero, and the part after </main>
   (footer). Read once at build time; nothing runs on a server.
 */
@@ -54,7 +55,7 @@ export default function HomePage() {
     as: "image",
     fetchPriority: "high",
     imageSrcSet: CUTOUT_AVIF,
-    imageSizes: "(min-width: 1024px) 560px, (min-width: 768px) 480px, 86vw",
+    imageSizes: "(min-width: 1024px) 600px, (min-width: 600px) 470px, 78vw",
   });
 
   return (
@@ -65,6 +66,7 @@ export default function HomePage() {
         <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(obj) }} />
       ))}
       <div style={{ display: "contents" }} dangerouslySetInnerHTML={{ __html: legacyTop }} />
+      <SiteHeader />
       <main id="main">
         <OrbitHero />
         <div style={{ display: "contents" }} dangerouslySetInnerHTML={{ __html: legacyMain }} />

@@ -1,96 +1,231 @@
-import { Smartphone, Workflow } from "lucide-react";
+import type { CSSProperties, ReactNode } from "react";
+import { ChartColumn, Code, Cpu, Layers, Play, ShieldCheck, Smartphone, SwatchBook, Workflow } from "lucide-react";
 import "./orbit-cards-hero.css";
 
 /*
-  Orbit hero (Stage 1, step 1: static layout).
+  Orbit hero (Stage 1): copy centred at the top, the cut-out portrait anchored
+  to the bottom, a tilted ring of curved skill cards around the head, two
+  floating side cards, a DUF badge and two corner lines.
 
-  Technique reference: the 21st.dev "orbit-cards-hero" component (a head in the
-  centre with a tilted ring of curved cards). Only the idea is taken: its text,
-  fonts, images, avatars, badge copy and colours are not used. The ring itself
-  arrives in step 2 and the motion in step 3; this file is the static frame.
+  Technique reference: the 21st.dev "orbit-cards-hero" component. Only the
+  technique is taken: each card is cut into thin vertical strips placed on a
+  cylinder so it bends, the ring is tilted and seen from slightly below, and
+  cards behind the head turn into flat, faded shapes. Its text, fonts, images,
+  avatars, badge copy and colours are not used.
 
-  Copy comes from docs/portfolio-revamp-prompt.md and the Stage 1 brief only.
+  This step renders the ring at rest on the server (no JavaScript). Rotation,
+  parallax and the load sequence come in the motion step: they turn .oh-spin
+  and update the is-front / is-side / is-back class on each card.
+
+  Units: everything inside a scene is sized in --u (one design pixel), so the
+  whole 3D scene scales with its width while the copy stays real, fluid text.
 */
 
-/* The eight skill tags. Rendered as a visually hidden list now; the ring
-   (step 2) draws the same list as aria-hidden cards. */
-export const SKILLS = [
-  { title: "Design System", line: "Figma components & tokens" },
-  { title: "Claude AI", line: "Design decisions stay mine" },
-  { title: "Fintech & Insurtech", line: "Insurance & lending journeys" },
-  { title: "Design Tokens", line: "Primitive → semantic → component" },
-  { title: "Lottie Motion", line: "Micro-interactions that guide" },
-  { title: "AI-assisted workflow", line: "Faster drafts, my judgement" },
-  { title: "Working HTML prototypes", line: "Figma → Claude → real phone" },
-  { title: "CRO", line: "Clarity, GA & VWO" },
-] as const;
+type Variant = "glass" | "orange" | "cream";
+type Skill = { title: string; line: string; icon: ReactNode; variant: Variant };
 
-const BADGE_TEXT = "PRODUCT DESIGNER • FINTECH & INSURANCE • ";
+export const SKILLS: Skill[] = [
+  { title: "Design System", line: "Figma components & tokens", icon: <Layers />, variant: "glass" },
+  { title: "Claude AI", line: "Design decisions stay mine", icon: <Cpu />, variant: "orange" },
+  { title: "Fintech & Insurtech", line: "Insurance & lending journeys", icon: <ShieldCheck />, variant: "glass" },
+  { title: "Design Tokens", line: "Primitive → semantic → component", icon: <SwatchBook />, variant: "cream" },
+  { title: "Lottie Motion", line: "Micro-interactions that guide", icon: <Play />, variant: "glass" },
+  { title: "AI-assisted workflow", line: "Faster drafts, my judgement", icon: <Workflow />, variant: "glass" },
+  { title: "Working HTML prototypes", line: "Figma → Claude → real phone", icon: <Code />, variant: "cream" },
+  { title: "CRO", line: "Clarity, GA & VWO", icon: <ChartColumn />, variant: "orange" },
+];
 
-function Monogram() {
-  // The DUF monogram from the site header, drawn without its outer tile.
+/* ---------- Ring geometry ---------- */
+
+type Placement = { skill: number; phi: number; y: number };
+type RingSpec = {
+  radius: number; // cylinder radius, design px
+  height: number; // card height, design px
+  compact: boolean; // title only (small screens)
+  placements: Placement[];
+};
+
+// Desktop: all eight cards. phi = angle on the ring (0 faces the viewer), y = height on the cylinder (+ is lower).
+const RING_LG: RingSpec = {
+  radius: 430,
+  height: 84,
+  compact: false,
+  placements: [
+    { skill: 0, phi: 0, y: 8 },
+    { skill: 1, phi: 46, y: -12 },
+    { skill: 2, phi: 92, y: -30 },
+    { skill: 3, phi: 138, y: -46 },
+    { skill: 4, phi: 182, y: -56 },
+    { skill: 5, phi: 226, y: -44 },
+    { skill: 6, phi: 272, y: -24 },
+    { skill: 7, phi: 318, y: -6 },
+  ],
+};
+
+// Small screens: six cards, titles only, larger relative to the scene.
+const RING_SM: RingSpec = {
+  radius: 188,
+  height: 54,
+  compact: true,
+  placements: [
+    { skill: 0, phi: 0, y: 6 },
+    { skill: 1, phi: 50, y: -10 },
+    { skill: 3, phi: 125, y: -30 },
+    { skill: 4, phi: 180, y: -40 },
+    { skill: 2, phi: 235, y: -26 },
+    { skill: 7, phi: 310, y: -6 },
+  ],
+};
+
+const RAD = Math.PI / 180;
+const MAX_STRIP_DEG = 4; // one strip per ≤4° of arc: a smooth curve with few nodes
+
+const u = (n: number) => `calc(${n.toFixed(2)} * var(--u))`;
+
+// Rough card width from its text, so each card's arc fits its content.
+function cardWidth(s: Skill, compact: boolean) {
+  if (compact) return Math.round(s.title.length * 9.6 + 64);
+  return Math.round(Math.max(s.title.length * 10.4, s.line.length * 7.1) + 86);
+}
+
+function stateFor(phi: number) {
+  const c = Math.cos(phi * RAD);
+  return c > 0.75 ? "is-front" : c > 0.25 ? "is-side" : "is-back";
+}
+
+function Card({ s, w, h, compact }: { s: Skill; w: number; h: number; compact: boolean }) {
   return (
-    <svg className="oh-badge-mark" viewBox="0 0 256 256" aria-hidden="true" focusable="false">
-      <rect width="256" height="256" rx="52" fill="#0C0E1A" stroke="rgba(255,255,255,.22)" strokeWidth="6" />
-      <g transform="translate(28,10)">
-        <rect x="34" y="20" width="132" height="196" rx="1.5" fill="none" stroke="#fff" strokeWidth="4" />
-        <text x="100" y="103" textAnchor="middle" fill="#fff" fontFamily="Georgia, serif" fontSize="58" fontWeight="700">D</text>
-        <line x1="56" y1="120" x2="92" y2="120" stroke="#fff" strokeWidth="3" />
-        <line x1="108" y1="120" x2="144" y2="120" stroke="#fff" strokeWidth="3" />
-        <polygon points="100,113 107,120 100,127 93,120" fill="#C8A24C" />
-        <text x="76" y="190" textAnchor="middle" fill="#fff" fontFamily="Georgia, serif" fontSize="40" fontWeight="700">U</text>
-        <text x="124" y="190" textAnchor="middle" fill="#fff" fontFamily="Georgia, serif" fontSize="40" fontWeight="700">F</text>
-      </g>
-    </svg>
+    <div className={`oh-card oh-card--${s.variant}`} style={{ width: u(w), height: u(h) }}>
+      <span className="oh-card-chip">{s.icon}</span>
+      <span className="oh-card-text">
+        <b>{s.title}</b>
+        {!compact && <small>{s.line}</small>}
+      </span>
+    </div>
   );
 }
+
+function Ring({ spec }: { spec: RingSpec }) {
+  const R = spec.radius;
+  return (
+    <div className="oh-spin">
+      {spec.placements.map((p) => {
+        const s = SKILLS[p.skill];
+        const w = cardWidth(s, spec.compact);
+        const arc = w / R / RAD;
+        const n = Math.ceil(arc / MAX_STRIP_DEG);
+        const d = arc / n;
+        const slice = w / n;
+        const chord = 2 * R * Math.sin((d * RAD) / 2) + 1.2;
+        const z = R * Math.cos((d * RAD) / 2);
+        const H = spec.height;
+        return (
+          <div key={p.skill} className={`oh-pnl ${stateFor(p.phi)}`} data-phi={p.phi}>
+            {Array.from({ length: n }, (_, i) => {
+              const a = p.phi - arc / 2 + d * (i + 0.5);
+              const style: CSSProperties = {
+                width: u(chord),
+                height: u(H),
+                left: u(-chord / 2),
+                top: u(p.y - H / 2),
+                transform: `rotateY(${a.toFixed(3)}deg) translateZ(${u(z)})`,
+              };
+              return (
+                <div key={i} className="oh-st" style={style}>
+                  <div className="oh-st-in" style={{ left: u(-(i * slice) - (chord - slice) / 2) }}>
+                    <Card s={s} w={w} h={H} compact={spec.compact} />
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+// Both scenes list the same sources and sizes, so the browser fetches one file whichever scene is shown.
+const SIZES = "(min-width: 1024px) 600px, (min-width: 600px) 470px, 78vw";
+
+function Scene({ size }: { size: "lg" | "sm" }) {
+  const spec = size === "lg" ? RING_LG : RING_SM;
+  const pathR = spec.radius + 3;
+  return (
+    <div className={`oh-scene oh-scene--${size}`}>
+      <div className="oh-glow" aria-hidden="true" />
+      <div className="oh-rim" aria-hidden="true" />
+      <div className="oh-world">
+        <picture className="oh-portrait">
+          <source
+            type="image/avif"
+            srcSet="/images/dawood-cutout-420.avif 420w, /images/dawood-cutout-640.avif 640w, /images/dawood-cutout-1024.avif 1024w"
+            sizes={SIZES}
+          />
+          <source
+            type="image/webp"
+            srcSet="/images/dawood-cutout-420.webp 420w, /images/dawood-cutout-640.webp 640w, /images/dawood-cutout-1024.webp 1024w"
+            sizes={SIZES}
+          />
+          <img
+            src="/images/dawood-cutout-640.webp"
+            width={1024}
+            height={1024}
+            alt="Portrait of Muhammad Dawood Usman Farooq in a navy jacket and mustard jumper"
+            fetchPriority="high"
+            decoding="async"
+          />
+        </picture>
+        <div className="oh-ringwrap" aria-hidden="true">
+          <div className="oh-orb">
+            <div className="oh-path" style={{ width: u(pathR * 2), height: u(pathR * 2), left: u(-pathR), top: u(-pathR) }} />
+            <Ring spec={spec} />
+          </div>
+        </div>
+      </div>
+      <div className="oh-fade" aria-hidden="true" />
+    </div>
+  );
+}
+
+const BADGE_TEXT = "PRODUCT DESIGNER • FINTECH & INSURANCE • ";
 
 function Badge() {
   return (
     <div className="oh-badge" aria-hidden="true">
-      <svg className="oh-badge-ring" viewBox="0 0 120 120" focusable="false">
+      <svg viewBox="0 0 100 100" focusable="false">
         <defs>
-          <path id="oh-badge-path" d="M60 60m-47 0a47 47 0 1 1 94 0a47 47 0 1 1-94 0" />
+          <path id="oh-badge-path" d="M50 50m-40 0a40 40 0 1 1 80 0a40 40 0 1 1-80 0" />
         </defs>
-        <circle cx="60" cy="60" r="58" fill="rgba(10,22,40,.72)" stroke="rgba(247,148,29,.45)" />
+        <circle cx="50" cy="50" r="49" fill="rgba(10,22,40,.75)" stroke="rgba(247,148,29,.4)" />
         <text>
-          <textPath href="#oh-badge-path" textLength="289" lengthAdjust="spacing">
+          <textPath href="#oh-badge-path" textLength="246" lengthAdjust="spacing">
             {BADGE_TEXT}
           </textPath>
         </text>
+        <g transform="translate(35 35) scale(.1172)">
+          <rect width="256" height="256" rx="52" fill="#0C0E1A" stroke="rgba(255,255,255,.22)" strokeWidth="6" />
+          <g transform="translate(28,10)">
+            <rect x="34" y="20" width="132" height="196" rx="1.5" fill="none" stroke="#fff" strokeWidth="4" />
+            <text x="100" y="103" textAnchor="middle" fill="#fff" fontFamily="Georgia, serif" fontSize="58" fontWeight="700">D</text>
+            <line x1="56" y1="120" x2="92" y2="120" stroke="#fff" strokeWidth="3" />
+            <line x1="108" y1="120" x2="144" y2="120" stroke="#fff" strokeWidth="3" />
+            <polygon points="100,113 107,120 100,127 93,120" fill="#C8A24C" />
+            <text x="76" y="190" textAnchor="middle" fill="#fff" fontFamily="Georgia, serif" fontSize="40" fontWeight="700">U</text>
+            <text x="124" y="190" textAnchor="middle" fill="#fff" fontFamily="Georgia, serif" fontSize="40" fontWeight="700">F</text>
+          </g>
+        </g>
       </svg>
-      <Monogram />
     </div>
   );
 }
 
-function WorkflowCard() {
-  const steps = ["Figma", "Claude", "Prototype"];
+function SideCard({ side, icon, title, line }: { side: "left" | "right"; icon: ReactNode; title: ReactNode; line: string }) {
   return (
-    <div className="oh-side oh-side--left">
-      <span className="oh-chip" aria-hidden="true">
-        <Workflow strokeWidth={2} />
-      </span>
-      <p className="oh-side-title">Figma → Claude → working prototype</p>
-      <ol className="oh-steps" aria-label="Steps">
-        {steps.map((s, i) => (
-          <li key={s} className={i === steps.length - 1 ? "is-current" : undefined}>
-            <span className="oh-step-dot" aria-hidden="true" />
-            {s}
-          </li>
-        ))}
-      </ol>
-    </div>
-  );
-}
-
-function AccessCard() {
-  return (
-    <div className="oh-side oh-side--right">
-      <span className="oh-chip" aria-hidden="true">
-        <Smartphone strokeWidth={2} />
-      </span>
-      <p className="oh-side-title">WCAG 2.2 AA · mobile-first</p>
+    <div className={`oh-side oh-side--${side}`} aria-hidden="true">
+      <span className="oh-side-chip">{icon}</span>
+      <p className="oh-side-title">{title}</p>
+      <p className="oh-side-line">{line}</p>
     </div>
   );
 }
@@ -99,78 +234,65 @@ export function OrbitHero() {
   return (
     <section className="oh on-navy" id="top" aria-labelledby="hero-heading">
       <div className="oh-bg" aria-hidden="true" />
-      <div className="container oh-grid">
-        <div className="oh-copy">
-          <p className="oh-eyebrow">Muhammad Dawood Usman Farooq · Lahore, Pakistan</p>
-          <h1 id="hero-heading" className="oh-title">
-            <span className="oh-title-name">Muhammad Dawood Usman Farooq</span>
-            <span className="oh-title-role">Product Designer (UI/UX)&nbsp;| Fintech &amp; Insurance</span>
-          </h1>
-          <p className="oh-lede">
-            UI/UX designer with 7+ years designing web and mobile journeys and design systems for the Alfred
-            Holdings group&apos;s online marketplaces, including <strong>InsuranceMarket.ae</strong>,{" "}
-            <strong>CreditMarket.ae</strong> and the <strong>myAlfred</strong> mobile app.
-          </p>
-          <div className="oh-ctas">
-            <a className="btn btn-primary" href="#work">View work</a>
-            <a className="btn btn-ghost" href="#contact">Contact me</a>
-          </div>
+
+      <div className="container oh-copy">
+        <p className="oh-eyebrow">Muhammad Dawood Usman Farooq · Lahore, Pakistan</p>
+        <h1 id="hero-heading" className="oh-title">
+          <span className="oh-title-name">Muhammad Dawood Usman Farooq</span>
+          <span className="oh-title-role">Product Designer (UI/UX)&nbsp;| Fintech &amp; Insurance</span>
+        </h1>
+        <p className="oh-lede">
+          UI/UX designer with 7+ years designing web and mobile journeys and design systems for the Alfred Holdings
+          group&apos;s online marketplaces, including <strong>InsuranceMarket.ae</strong>,{" "}
+          <strong>CreditMarket.ae</strong> and the <strong>myAlfred</strong> mobile app.
+        </p>
+        <div className="oh-ctas">
+          <a className="btn btn-primary" href="#work">View work</a>
+          <a className="btn btn-ghost" href="#contact">Contact me</a>
         </div>
+      </div>
 
-        <div className="oh-stage">
-          <div className="oh-scene">
-            <div className="oh-glow" aria-hidden="true" />
-            <div className="oh-rim" aria-hidden="true" />
-            <picture className="oh-portrait">
-              <source
-                type="image/avif"
-                srcSet="/images/dawood-cutout-420.avif 420w, /images/dawood-cutout-640.avif 640w, /images/dawood-cutout-1024.avif 1024w"
-                sizes="(min-width: 1024px) 560px, (min-width: 768px) 480px, 86vw"
-              />
-              <source
-                type="image/webp"
-                srcSet="/images/dawood-cutout-420.webp 420w, /images/dawood-cutout-640.webp 640w, /images/dawood-cutout-1024.webp 1024w"
-                sizes="(min-width: 1024px) 560px, (min-width: 768px) 480px, 86vw"
-              />
-              <img
-                src="/images/dawood-cutout-640.webp"
-                width={1024}
-                height={1024}
-                alt="Portrait of Muhammad Dawood Usman Farooq in a navy jacket and mustard jumper"
-                fetchPriority="high"
-                decoding="async"
-              />
-            </picture>
+      {/* 1024+: a 1536 × 828 stage anchored to the bottom centre of the hero. */}
+      <div className="oh-stagebox">
+        <Scene size="lg" />
+        <svg className="oh-links" viewBox="0 0 1536 828" aria-hidden="true" focusable="false">
+          <path d="M268 448 C 266 540, 300 612, 382 636" />
+          <path d="M1262 532 C 1264 600, 1236 646, 1160 664" />
+        </svg>
+        <SideCard
+          side="left"
+          icon={<Workflow />}
+          title={<>Figma → Claude →<br />working prototype</>}
+          line="Designs that run on a real phone."
+        />
+        <SideCard
+          side="right"
+          icon={<Smartphone />}
+          title={<>WCAG 2.2 AA,<br />mobile-first</>}
+          line="Accessible on every screen."
+        />
+        <Badge />
+      </div>
 
-            {/* Step 2: the ring of curved cards mounts here (aria-hidden). */}
-            <div className="oh-ring" aria-hidden="true" />
+      {/* Below 1024: the scene flows under the buttons. */}
+      <div className="oh-stage-sm">
+        <Scene size="sm" />
+      </div>
 
-            <svg className="oh-links" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-              <path d="M8 82 C 10 92, 22 96, 34 90" />
-              <path d="M93 44 C 95 56, 88 66, 76 70" />
-            </svg>
+      <ul className="sr-only" aria-label="Skills">
+        {SKILLS.map((s) => (
+          <li key={s.title}>
+            {s.title}: {s.line}
+          </li>
+        ))}
+      </ul>
 
-            <Badge />
-          </div>
-          <WorkflowCard />
-          <AccessCard />
-        </div>
-
-        <ul className="sr-only" aria-label="Skills">
-          {SKILLS.map((s) => (
-            <li key={s.title}>
-              {s.title}: {s.line}
-            </li>
-          ))}
-        </ul>
-
-        <div className="oh-corners">
-          <p className="oh-status">
-            <span className="oh-status-dot" aria-hidden="true" />
-            Working remotely with teams worldwide
-          </p>
-          <p className="oh-since">Designing since 2019.</p>
-        </div>
+      <div className="container oh-corners">
+        <p className="oh-status">
+          <span className="oh-status-dot" aria-hidden="true" />
+          Working remotely with teams worldwide
+        </p>
+        <p className="oh-since">Designing since 2019.</p>
       </div>
     </section>
   );
