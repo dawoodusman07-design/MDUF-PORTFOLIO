@@ -66,9 +66,14 @@
 .oh-orb{position:absolute;left:0;top:0;transform-style:preserve-3d;transform:rotateX(-9deg) rotateZ(-2deg)}
 .oh-spin,.oh-pnl{position:absolute;left:0;top:0;transform-style:preserve-3d}
 .oh-pnl.is-front{transform:translateY(calc(-6 * var(--u)))}
-.oh-st{--ov:1.2;position:absolute;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.oh-st{--ov:1.2;position:absolute;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  /* Per card (on .oh-pnl): --c chord, --sl slice, --z depth, --h height, --t top. Per strip: --a angle, --i index. */
+  width:calc((var(--c) + var(--ov)) * var(--u));height:calc(var(--h) * var(--u));
+  left:calc((var(--c) * -.5 - var(--ov) / 2) * var(--u));top:calc(var(--t) * var(--u));
+  transform:rotateY(var(--a)) translateZ(calc(var(--z) * var(--u)))}
 
-.oh-st-in{position:absolute;top:0}
+.oh-st-in{position:absolute;top:0;left:calc((var(--i) * var(--sl) * -1 - (var(--c) - var(--sl)) / 2 - var(--ov) / 2) * var(--u))}
+.oh-st-in>.oh-card{width:calc(var(--w) * var(--u));height:calc(var(--h) * var(--u))}
 
 /* Orbit path: the front half of the ring, white at 12% */
 .oh-path{position:absolute;border-radius:50%;box-shadow:inset 0 0 0 calc(1.2 * var(--u)) rgba(255,255,255,.12);
@@ -107,7 +112,7 @@
 .oh-card--orange .oh-card-chip{color:var(--accent);background:var(--navy-900);box-shadow:none}
 .oh-card--cream{background:var(--bg);box-shadow:inset 0 0 0 calc(1 * var(--u)) rgba(22,21,19,.08),inset 0 calc(1 * var(--u)) 0 #fff}
 .oh-card--cream b{color:var(--ink)}
-.oh-card--cream small{color:var(--ink-muted)}
+.oh-card--cream small{color:#5A544E}
 
 /* Compact cards on small screens: title only */
 .oh-scene--sm .oh-card{gap:calc(10 * var(--u));padding:0 calc(14 * var(--u));border-radius:calc(14 * var(--u))}

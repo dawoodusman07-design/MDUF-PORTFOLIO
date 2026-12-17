@@ -1,6 +1,7 @@
-import type { CSSProperties, ReactNode } from "react";
-import { ChartColumn, Code, Cpu, Layers, Play, ShieldCheck, Smartphone, SwatchBook, Workflow } from "lucide-react";
+import type { ReactNode } from "react";
+import { Smartphone, Workflow } from "lucide-react";
 import { OrbitMotion } from "./orbit-motion";
+import { RING_ICONS, type RingIcon } from "./orbit-icons";
 import "./orbit-cards-hero.css";
 
 /*
@@ -25,17 +26,17 @@ import "./orbit-cards-hero.css";
 */
 
 type Variant = "glass" | "orange" | "cream";
-type Skill = { title: string; line: string; icon: ReactNode; variant: Variant };
+type Skill = { title: string; line: string; icon: RingIcon; variant: Variant };
 
 export const SKILLS: Skill[] = [
-  { title: "Design System", line: "Figma components & tokens", icon: <Layers />, variant: "glass" },
-  { title: "Claude AI", line: "Design decisions stay mine", icon: <Cpu />, variant: "orange" },
-  { title: "Fintech & Insurtech", line: "Insurance & lending journeys", icon: <ShieldCheck />, variant: "glass" },
-  { title: "Design Tokens", line: "Primitive → semantic → component", icon: <SwatchBook />, variant: "cream" },
-  { title: "Lottie Motion", line: "Micro-interactions that guide", icon: <Play />, variant: "glass" },
-  { title: "AI-assisted workflow", line: "Faster drafts, my judgement", icon: <Workflow />, variant: "glass" },
-  { title: "Working HTML prototypes", line: "Figma → Claude → real phone", icon: <Code />, variant: "cream" },
-  { title: "CRO", line: "Clarity, GA & VWO", icon: <ChartColumn />, variant: "orange" },
+  { title: "Design System", line: "Figma components & tokens", icon: "Layers", variant: "glass" },
+  { title: "Claude AI", line: "Design decisions stay mine", icon: "Cpu", variant: "orange" },
+  { title: "Fintech & Insurtech", line: "Insurance & lending journeys", icon: "ShieldCheck", variant: "glass" },
+  { title: "Design Tokens", line: "Primitive → semantic → component", icon: "SwatchBook", variant: "cream" },
+  { title: "Lottie Motion", line: "Micro-interactions that guide", icon: "Play", variant: "glass" },
+  { title: "AI-assisted workflow", line: "Faster drafts, my judgement", icon: "Workflow", variant: "glass" },
+  { title: "Working HTML prototypes", line: "Figma → Claude → real phone", icon: "Code", variant: "cream" },
+  { title: "CRO", line: "Clarity, GA & VWO", icon: "ChartColumn", variant: "orange" },
 ];
 
 /* ---------- Ring geometry ---------- */
@@ -81,7 +82,11 @@ const RING_SM: RingSpec = {
 };
 
 const RAD = Math.PI / 180;
-const MAX_STRIP_DEG = 4; // one strip per ≤4° of arc: a smooth curve with few nodes
+// One strip per ≤ this many degrees of arc. The flat strips stay within about half a
+// design pixel of the true curve (sagitta R·(1 − cos(θ/2))): 0.6px for the large ring
+// at 6°, 0.46u for the small ring at 8°, so the cards still read as smoothly curved
+// with half the DOM of 4° strips.
+const MAX_STRIP_DEG = { lg: 6, sm: 8 };
 
 const u = (n: number) => `calc(${n.toFixed(2)} * var(--u))`;
 
@@ -96,70 +101,69 @@ function stateFor(phi: number) {
   return c > 0.75 ? "is-front" : c > 0.25 ? "is-side" : "is-back";
 }
 
-function Card({ s, w, h, compact }: { s: Skill; w: number; h: number; compact: boolean }) {
+const esc = (t: string) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+// Card layout in design px, used to leave the icon out of strips it never shows in.
+const CHIP = { lg: { pad: 18, size: 30 }, sm: { pad: 14, size: 26 } };
+
+function cardHtml(s: Skill, compact: boolean, withIcon: boolean) {
+  const icon = withIcon
+    ? `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">${RING_ICONS[s.icon]}</svg>`
+    : "";
   return (
-    <div className={`oh-card oh-card--${s.variant}`} style={{ width: u(w), height: u(h) }}>
-      <span className="oh-card-chip">{s.icon}</span>
-      <span className="oh-card-text">
-        <b>{s.title}</b>
-        {!compact && <small>{s.line}</small>}
-      </span>
-    </div>
+    `<div class="oh-card oh-card--${s.variant}">` +
+    `<span class="oh-card-chip">${icon}</span>` +
+    `<span class="oh-card-text"><b>${esc(s.title)}</b>${compact ? "" : `<small>${esc(s.line)}</small>`}</span>` +
+    `</div>`
   );
 }
 
-function Ring({ spec }: { spec: RingSpec }) {
+/*
+  The ring is built as one static HTML string and set with dangerouslySetInnerHTML:
+  it is about a thousand decorative, aria-hidden nodes that React never needs to
+  hydrate or diff. orbit-motion.tsx drives it through the DOM.
+*/
+function ringHtml(spec: RingSpec, maxStripDeg: number, chip: { pad: number; size: number }) {
   const R = spec.radius;
-  return (
-    <div className="oh-spin">
-      {spec.placements.map((p) => {
-        const s = SKILLS[p.skill];
-        const w = cardWidth(s, spec.compact);
-        const arc = w / R / RAD;
-        const n = Math.ceil(arc / MAX_STRIP_DEG);
-        const d = arc / n;
-        const slice = w / n;
-        const chord = 2 * R * Math.sin((d * RAD) / 2); // exact; the overlap (--ov) is added in CSS per state
-        const z = R * Math.cos((d * RAD) / 2);
-        const H = spec.height;
-        return (
-          <div key={p.skill} className={`oh-pnl ${stateFor(p.phi)}`} data-phi={p.phi}>
-            {/* Flat silhouette shown while the card is behind the head */}
-            <div
-              className="oh-sil"
-              style={{
-                width: u(2 * R * Math.sin((arc * RAD) / 2)),
-                height: u(H),
-                left: u(-R * Math.sin((arc * RAD) / 2)),
-                top: u(p.y - H / 2),
-                transform: `rotateY(${p.phi}deg) translateZ(${u(R * Math.cos((arc * RAD) / 2))})`,
-              }}
-            />
-            {Array.from({ length: n }, (_, i) => {
-              const a = p.phi - arc / 2 + d * (i + 0.5);
-              const style: CSSProperties = {
-                width: `calc((${chord.toFixed(2)} + var(--ov)) * var(--u))`,
-                height: u(H),
-                left: `calc((${(-chord / 2).toFixed(2)} - var(--ov) / 2) * var(--u))`,
-                top: u(p.y - H / 2),
-                transform: `rotateY(${a.toFixed(3)}deg) translateZ(${u(z)})`,
-              };
-              return (
-                <div key={i} className="oh-st" style={style}>
-                  <div
-                    className="oh-st-in"
-                    style={{ left: `calc((${(-(i * slice) - (chord - slice) / 2).toFixed(2)} - var(--ov) / 2) * var(--u))` }}
-                  >
-                    <Card s={s} w={w} h={H} compact={spec.compact} />
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        );
-      })}
-    </div>
-  );
+  const H = spec.height;
+  let html = "";
+  for (const p of spec.placements) {
+    const s = SKILLS[p.skill];
+    const w = cardWidth(s, spec.compact);
+    const arc = w / R / RAD;
+    const n = Math.ceil(arc / maxStripDeg);
+    const d = arc / n;
+    const slice = w / n;
+    const chord = 2 * R * Math.sin((d * RAD) / 2); // exact; the overlap (--ov) is added in CSS
+    const z = R * Math.cos((d * RAD) / 2);
+    const half = R * Math.sin((arc * RAD) / 2);
+    const f = (v: number) => +v.toFixed(2);
+    html +=
+      `<div class="oh-pnl ${stateFor(p.phi)}" data-phi="${p.phi}" ` +
+      `style="--c:${f(chord)};--sl:${f(slice)};--z:${f(z)};--h:${H};--t:${f(p.y - H / 2)};--w:${w}">`;
+    // Flat silhouette shown while the card is behind the head
+    html +=
+      `<div class="oh-sil" style="width:${u(2 * half)};height:${u(H)};left:${u(-half)};top:${u(p.y - H / 2)};` +
+      `transform:rotateY(${p.phi}deg) translateZ(${u(R * Math.cos((arc * RAD) / 2))})"></div>`;
+    for (let i = 0; i < n; i++) {
+      const a = p.phi - arc / 2 + d * (i + 0.5);
+      // This strip shows the card from x0 to x1 (plus a pixel of overlap each side).
+      const x0 = i * slice + (chord - slice) / 2 - 1;
+      const x1 = x0 + chord + 2;
+      const withIcon = x1 > chip.pad && x0 < chip.pad + chip.size;
+      html +=
+        `<div class="oh-st" style="--a:${a.toFixed(2)}deg"><div class="oh-st-in" style="--i:${i}">` +
+        cardHtml(s, spec.compact, withIcon) +
+        `</div></div>`;
+    }
+    html += `</div>`;
+  }
+  return html;
+}
+
+function Ring({ size }: { size: "lg" | "sm" }) {
+  const spec = size === "lg" ? RING_LG : RING_SM;
+  return <div className="oh-spin" dangerouslySetInnerHTML={{ __html: ringHtml(spec, MAX_STRIP_DEG[size], CHIP[size]) }} />;
 }
 
 // Both scenes list the same sources and sizes, so the browser fetches one file whichever scene is shown.
@@ -196,7 +200,7 @@ function Scene({ size }: { size: "lg" | "sm" }) {
         <div className="oh-ringwrap" aria-hidden="true">
           <div className="oh-orb">
             <div className="oh-path" style={{ width: u(pathR * 2), height: u(pathR * 2), left: u(-pathR), top: u(-pathR) }} />
-            <Ring spec={spec} />
+            <Ring size={size} />
           </div>
         </div>
       </div>

@@ -36,14 +36,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {children}
 
         {/* Google tag (gtag.js) */}
-        <Script src="https://www.googletagmanager.com/gtag/js?id=G-NKSBVFQJKS" strategy="afterInteractive" />
-        <Script id="gtag-init" strategy="afterInteractive">
+        <Script src="https://www.googletagmanager.com/gtag/js?id=G-NKSBVFQJKS" strategy="lazyOnload" />
+        <Script id="gtag-init" strategy="lazyOnload">
           {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-NKSBVFQJKS');`}
         </Script>
 
         {/* Microsoft Clarity (form inputs carry data-clarity-mask). Don't give this
             script the id "clarity": it would create window.clarity and break the loader. */}
-        <Script id="ms-clarity-init" strategy="afterInteractive">
+        <Script id="ms-clarity-init" strategy="lazyOnload">
           {`(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zpuc56m7fd");`}
         </Script>
       </body>

@@ -8,7 +8,7 @@
 
 /* Small round icon buttons with a tooltip */
 .site-header--orbit .header-actions{display:flex;align-items:center;gap:8px}
-.hdr-icon{position:relative;display:inline-grid;place-items:center;width:40px;height:40px;padding:0;border-radius:999px;cursor:pointer;
+.hdr-icon{position:relative;display:inline-grid;place-items:center;width:44px;height:44px;padding:0;border-radius:999px;cursor:pointer;
   color:var(--on-navy);background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.18);text-decoration:none;
   transition:background-color .2s var(--ease-out),border-color .2s var(--ease-out)}
 .hdr-icon:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.45)}
@@ -41,7 +41,7 @@
   .site-header--orbit .site-nav,.site-header--orbit.menu-open .site-nav{display:block;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);flex:none;border:0}
   .site-header--orbit .nav-links{flex-direction:row;gap:2px;padding:4px;border-radius:999px;background:var(--navy-800);border:1px solid rgba(255,255,255,.1);
     box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 12px 28px -16px rgba(0,0,0,.8)}
-  .site-header--orbit .nav-links a{min-height:36px;padding:0 14px;border-radius:999px;font-size:.875rem;font-weight:500;color:var(--slate-300)}
+  .site-header--orbit .nav-links a{min-height:44px;padding:0 16px;border-radius:999px;font-size:.875rem;font-weight:500;color:var(--slate-300)}
   .site-header--orbit .nav-links a:hover{color:var(--on-navy);background:rgba(255,255,255,.06)}
   .site-header--orbit .nav-links a[aria-current]{color:var(--on-navy);background:var(--navy-700);box-shadow:inset 0 0 0 1px rgba(247,148,29,.45)}
 }
