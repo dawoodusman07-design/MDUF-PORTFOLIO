@@ -26,8 +26,9 @@
 /faq   /#faq  301
 /faq/  /#faq  301
 
-# Brand guidelines: Cloudflare serves .html files without the extension; make the move permanent
-/brand-guidelines.html  /brand-guidelines  301
+# Old brand guidelines retired (file kept in docs/brand-guidelines-old.html, not served)
+/brand-guidelines       /  301
+/brand-guidelines.html  /  301
 
 # Splat rules last (Cloudflare matches static rules faster)
 /work/figma-design-system/*  /  302

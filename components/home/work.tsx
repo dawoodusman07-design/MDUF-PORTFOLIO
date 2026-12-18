@@ -232,7 +232,7 @@ export function WorkCardView({ c, index, level = 3 }: { c: WorkCard; index: numb
         </div>
         <p className="hp-card-links">
           <a
-            className="hp-card-main hp-link"
+            className="hp-card-main hp-card-main--peer hp-link"
             href={main.href}
             target="_blank"
             rel="noopener noreferrer"
