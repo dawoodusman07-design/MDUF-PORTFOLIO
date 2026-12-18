@@ -14,6 +14,7 @@
 - [Product design](https://dawood-portfolio.dawoodusman07.workers.dev/services/product-design/)
 - [Process](https://dawood-portfolio.dawoodusman07.workers.dev/process/): 14 steps from brief to a live, improving product.
 - [Neeo Wallet case study](https://dawood-portfolio.dawoodusman07.workers.dev/case-study/neeo-wallet/): end-to-end UX/UI for a multi-chain wallet app: several wallets, adding tokens, an in-app exchange for pairs such as ETH/NEEO, and the BEEC teaser.
+- [Tilo car insurance concept](https://tilo-car-insurance.dawoodusman07.workers.dev/): a self-initiated prototype for a fictional UAE car insurer. A three-step quote-to-purchase journey in English and Arabic. Not client work.
 - [Motion & video](https://dawood-portfolio.dawoodusman07.workers.dev/motion/)
 - [FAQ](https://dawood-portfolio.dawoodusman07.workers.dev/#faq)
 - [CV](https://dawood-portfolio.dawoodusman07.workers.dev/cv/)

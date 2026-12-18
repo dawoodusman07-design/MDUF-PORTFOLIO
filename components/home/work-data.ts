@@ -66,6 +66,18 @@ export type WorkCard =
       links: WorkLink[]; // the first is the card's main link
     }
   | {
+      /* A self-initiated concept (not client work): one screenshot of its live
+         prototype in a browser frame, tags instead of a role, an external link. */
+      id: string;
+      kind: "concept";
+      tags: string[];
+      title: string;
+      body: string;
+      shot: { base: string; widths: [number, number]; width: number; height: number; alt: string; caption: string };
+      href: string;
+      cta: string;
+    }
+  | {
       id: string;
       kind: "motion";
       label: string;
@@ -173,6 +185,23 @@ export const WORK_CARDS: WorkCard[] = [
       { label: "App Store", href: "https://apps.apple.com/us/app/neeo-messenger-with-translator/id629518300", srLabel: ext("Neeo Messenger on the App Store") },
       { label: "Google Play", href: "https://play.google.com/store/apps/details?id=com.neeo.chatmessenger.ui", srLabel: ext("Neeo Messenger on Google Play") },
     ],
+  },
+  {
+    id: "tilo",
+    kind: "concept",
+    tags: ["Concept", "Prototype", "EN / AR"],
+    title: "Tilo: car insurance quote concept",
+    body: "A self-initiated concept for a fictional UAE car insurer. A three-step quote-to-purchase journey with plan comparison, add-ons, payment and document upload, in English and Arabic.",
+    shot: {
+      base: "/images/work/tilo-step1",
+      widths: [600, 1200],
+      width: 1200,
+      height: 750,
+      alt: "Step 1 of the Tilo prototype, Your car, with the cover choice",
+      caption: "Live prototype · fictional brand",
+    },
+    href: "https://tilo-car-insurance.dawoodusman07.workers.dev/",
+    cta: "Open prototype",
   },
   {
     id: "motion",
