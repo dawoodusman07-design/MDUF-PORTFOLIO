@@ -227,6 +227,7 @@ export function OrbitHero() {
         <p className="oh-eyebrow">Lahore, Pakistan</p>
         <h1 id="hero-heading" className="oh-title">
           <span className="oh-title-name">Muhammad Dawood Usman Farooq</span>
+          <span className="sr-only">, </span>
           <span className="oh-title-role">Product Designer (UI/UX)&nbsp;| Fintech &amp; Insurance</span>
         </h1>
         <p className="oh-lede">

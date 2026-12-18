@@ -1,4 +1,16 @@
 /*
+  Metric-matched fallback for Plus Jakarta Sans (stage 3.10). Shown until the web
+  font is ready, so text takes about the same space in both. Values computed from
+  the font files (average advance width over English text, hhea ascent/descent):
+  size-adjust = Jakarta width / Arial width at that weight. Arial is matched by
+  name; Liberation Sans and Arimo have the same metrics (Linux, ChromeOS).
+*/
+@font-face{font-family:"Jakarta Fallback";src:local("Arial"),local("ArialMT"),local("Liberation Sans"),local("LiberationSans-Regular"),local("Arimo"),local("Arimo-Regular");font-weight:400;font-style:normal;size-adjust:105.38%;ascent-override:98.50%;descent-override:21.07%;line-gap-override:0%}
+@font-face{font-family:"Jakarta Fallback";src:local("Arial"),local("ArialMT"),local("Liberation Sans"),local("LiberationSans-Regular"),local("Arimo"),local("Arimo-Regular");font-weight:500;font-style:normal;size-adjust:106.47%;ascent-override:97.49%;descent-override:20.85%;line-gap-override:0%}
+@font-face{font-family:"Jakarta Fallback";src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold"),local("LiberationSans-Bold"),local("Arimo Bold"),local("Arimo-Bold");font-weight:600;font-style:normal;size-adjust:99.85%;ascent-override:103.96%;descent-override:22.23%;line-gap-override:0%}
+@font-face{font-family:"Jakarta Fallback";src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold"),local("LiberationSans-Bold"),local("Arimo Bold"),local("Arimo-Bold");font-weight:700;font-style:normal;size-adjust:100.82%;ascent-override:102.95%;descent-override:22.02%;line-gap-override:0%}
+@font-face{font-family:"Jakarta Fallback";src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold"),local("LiberationSans-Bold"),local("Arimo Bold"),local("Arimo-Bold");font-weight:800;font-style:normal;size-adjust:101.75%;ascent-override:102.01%;descent-override:21.82%;line-gap-override:0%}
+/*
   Tailwind with Preflight (its base reset), on since Step 2.5: the home page is
   fully React. Old static pages in public/ don't load this file.
 */

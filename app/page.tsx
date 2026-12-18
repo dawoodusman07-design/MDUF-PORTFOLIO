@@ -21,7 +21,7 @@ import "@/components/home/home.css";
 const SITE = "https://dawood-portfolio.dawoodusman07.workers.dev";
 const TITLE = "Muhammad Dawood Usman Farooq | Product designer (UI/UX), fintech & insurance";
 const DESCRIPTION =
-  "Product designer (UI/UX) in Lahore, Pakistan, with 7+ years designing insurance marketplace journeys, design systems and conversion improvements for fintech.";
+  "Product designer (UI/UX) in Lahore, Pakistan, with 7+ years in fintech and insurance: web and mobile journeys, design systems and AI-assisted prototypes.";
 const OG_IMAGE = `${SITE}/images/og-image.png`;
 
 export const metadata: Metadata = {
