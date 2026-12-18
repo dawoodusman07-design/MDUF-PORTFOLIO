@@ -400,6 +400,15 @@ html.rv-ready:not([data-motion="paused"]) .hp-cap[data-rv]{transition:opacity .8
   .hp-mock--phones .hp-mock-stage{align-items:flex-start}
   .hp-mock--phones .hp-mock-phone--b{left:auto;top:auto;margin-top:32px}
 }
+/* Concept card (Tilo): one browser frame, centred, shown at every width. */
+.hp-mock--browser .hp-mock-browser{left:8%;top:8%;width:84%}
+@media (max-width:639px){
+  .hp-mock--browser .hp-mock-stage{display:block;padding:24px 24px 8px}
+  .hp-mock--browser .hp-mock-browser{display:block;position:relative;inset:auto;width:100%}
+}
+.hp-card-tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px;padding:0;list-style:none}
+.hp-card-tags li{padding:4px 10px;border-radius:999px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.22);font:600 .75rem/1.4 var(--font-body);color:var(--slate-300)}
+.hp-card-tags li:first-child{color:var(--navy-950);background:var(--accent);box-shadow:none}
 .hp-mock-cap{padding:4px 24px 0;font:500 .75rem/1.4 var(--font-body);color:var(--slate-300)}
 @media (min-width:768px){.hp-mock-cap{padding:4px 32px 0}}
 /* Slight depth on desktop, never with reduced motion or "Pause all motion". */

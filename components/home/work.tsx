@@ -280,6 +280,58 @@ export function WorkCardView({ c, index, level = 3 }: { c: WorkCard; index: numb
       </article>
     );
   }
+  if (c.kind === "concept") {
+    const { shot } = c;
+    return (
+      <article className="hp-card hp-card--concept" data-cursor="Open">
+        <div className="hp-card-art hp-card-art--shots">
+          <figure className="hp-mock hp-mock--browser">
+            <div className="hp-mock-stage">
+              <div className="hp-mock-browser">
+                <span className="hp-mock-bar" aria-hidden="true">
+                  <i />
+                  <i />
+                  <i />
+                </span>
+                <img
+                  src={`${shot.base}-${shot.widths[0]}.webp`}
+                  srcSet={`${shot.base}-${shot.widths[0]}.webp ${shot.widths[0]}w, ${shot.base}-${shot.widths[1]}.webp ${shot.widths[1]}w`}
+                  sizes="(min-width: 768px) 440px, 88vw"
+                  width={shot.width}
+                  height={shot.height}
+                  alt={shot.alt}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+            </div>
+            <figcaption className="hp-mock-cap">{shot.caption}</figcaption>
+          </figure>
+        </div>
+        <div className="hp-card-body">
+          <ul className="hp-card-tags" aria-label="Tags">
+            {c.tags.map((t) => (
+              <li key={t}>{t}</li>
+            ))}
+          </ul>
+          <H className="hp-card-title">{c.title}</H>
+          <p className="hp-card-text">{c.body}</p>
+        </div>
+        <p className="hp-card-links">
+          <a
+            className="hp-card-main hp-link"
+            href={c.href}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {c.cta}
+            <span className="sr-only"> (opens in a new tab)</span>
+            <ArrowUpRight aria-hidden="true" />
+          </a>
+        </p>
+      </article>
+    );
+  }
   return (
     <article className="hp-card hp-card--motion" data-cursor="View">
       <div className="hp-card-art">
@@ -311,8 +363,8 @@ export function Work() {
         <SectionHead
           id="work-heading"
           eyebrow="Selected work"
-          lead="Live products I have"
-          accent="designed for"
+          lead="Selected"
+          accent="work"
           intro={WORK_INTRO}
         />
       </div>
