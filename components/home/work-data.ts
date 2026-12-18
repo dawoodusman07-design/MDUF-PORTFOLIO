@@ -152,7 +152,7 @@ export const WORK_CARDS: WorkCard[] = [
     kind: "case",
     label: "UI/UX Designer · NeeoPal · Case study",
     title: "Neeo Wallet multi-currency crypto app",
-    body: "Crypto wallet app with multi-chain wallets, token transfers and exchange.",
+    body: "Crypto wallet app with multi-chain wallets, adding tokens and an in-app exchange.",
     scope: "Scope: user research, wireframes, visual UI, wallet flows and micro-interactions.",
     href: "/case-study/neeo-wallet/",
     cta: "Read case study",

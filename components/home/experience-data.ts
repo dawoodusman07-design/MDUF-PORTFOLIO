@@ -78,7 +78,7 @@ export const ROLES: Role[] = [
     summary: "Multilingual messaging and cryptocurrency ecosystem.",
     bullets: [
       "Designed Neeo Messenger from scratch: chat with real-time translation, voice and group calls, stickers and nearby users.",
-      "Designed the Neeo Wallet crypto app end to end: wallets, token transfers and exchange.",
+      "Designed the Neeo Wallet crypto app end to end: wallets, adding tokens and an in-app exchange.",
       "Made wireframes and clickable prototypes to test flows before development.",
       "Designed the company website, social media posts and ads.",
       "Produced motion content: logo animations, intros and outros, feature teasers, GIFs and explainer videos.",
