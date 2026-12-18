@@ -88,7 +88,7 @@ export function CvPage() {
               <article className="cv-role">
                 <h3>UI/UX Designer | Animator</h3>
                 <p className="cv-org">Gather Labs</p>
-                <p className="cv-when">Sep 2022 - Jun 2024</p>
+                <p className="cv-when">Lahore | Sep 2022 - Jun 2024</p>
                 <ul>
                   <li>Designed the Gather Live app and produced Lottie animations.</li>
                 </ul>

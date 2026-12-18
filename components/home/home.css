@@ -134,6 +134,8 @@ html[data-motion="paused"] .hp-mq-track{animation-play-state:paused}
 .hp-card .hp-card-main{position:static}
 .hp-card .hp-card-main::after{content:"";position:absolute;inset:0;z-index:1;border-radius:inherit}
 .hp-link--quiet{position:relative;z-index:2}
+/* App cards (Neeo Messenger) have only store links: the first still covers the card, but looks like its peer, as the store links on myAlfred do. */
+.hp-card .hp-card-main--peer{font-weight:600;color:var(--on-navy)}
 
 /* Motion card art: three frames and a play button */
 .hp-motion-art{position:absolute;inset:0;display:grid;place-items:center;
