@@ -18,6 +18,8 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
   scrolling instant and hides the cursor label.
 */
 
+const TRACK_HEIGHT_BOOT = `(function(){var t=document.currentScript&&document.currentScript.previousElementSibling;if(!t||!matchMedia("(max-width: 767.98px)").matches)return;var f=t.firstElementChild;if(!f)return;var c=getComputedStyle(t);t.style.height=Math.ceil(f.offsetHeight+parseFloat(c.paddingTop)+parseFloat(c.paddingBottom))+"px"})()`;
+
 const motionOff = () =>
   document.documentElement.dataset.motion === "paused" || matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -174,6 +176,11 @@ export function WorkCarousel({ label, titles, children }: { label: string; title
           </div>
         ))}
       </div>
+      {/* Under 768 the track takes the height of the card in view (see update()).
+          Set it here, while the page is still parsing, so it doesn't shrink when
+          this component hydrates on a slow connection and move every section below
+          (CLS 0.07-0.14 at 360-390). It runs before anything after it is on screen. */}
+      <script dangerouslySetInnerHTML={{ __html: TRACK_HEIGHT_BOOT }} />
 
       <div className="hp-wrap hp-car-bar">
         <span className="hp-car-progress" aria-hidden="true">
