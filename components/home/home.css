@@ -144,6 +144,9 @@ html[data-motion="paused"] .hp-mq-track{animation-play-state:paused}
 .hp-motion-frame:nth-child(3){background:var(--navy-800);border-color:rgba(255,255,255,.3)}
 .hp-motion-play{position:relative;display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--accent);color:var(--navy-950)}
 .hp-motion-play svg{width:22px;height:22px;margin-left:3px}
+/* Cards in the carousel share one height. The motion card has the least text, so its art takes the spare
+   height (never less than its usual 480:260) and the link stays close to the text. */
+.hp-card--motion > .hp-card-art{flex:1 0 auto}
 
 /* Hover: the card lifts and its art drifts a little (pointer devices, motion on) */
 @media (hover:hover) and (prefers-reduced-motion:no-preference){

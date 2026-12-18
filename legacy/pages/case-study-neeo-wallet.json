@@ -1,0 +1,48 @@
+{
+  "title": "Neeo Wallet Case Study — Muhammad Dawood, Product Designer (UI/UX)",
+  "description": "Neeo Wallet case study: UX and UI design for a mobile crypto wallet with several wallets, adding tokens, an in-app exchange for pairs such as ETH/NEEO, and the BEEC teaser.",
+  "canonical": "https://dawood-portfolio.dawoodusman07.workers.dev/case-study/neeo-wallet/",
+  "robots": "index, follow, max-image-preview:large",
+  "ogType": "article",
+  "ogTitle": "Neeo Wallet Case Study — Muhammad Dawood, Product Designer (UI/UX)",
+  "ogDescription": "UX and UI design for a mobile crypto wallet: several wallets, adding tokens, an in-app exchange for pairs such as ETH/NEEO, and the BEEC teaser.",
+  "ogUrl": "https://dawood-portfolio.dawoodusman07.workers.dev/case-study/neeo-wallet/",
+  "twitterTitle": "Neeo Wallet Case Study — Muhammad Dawood, Product Designer (UI/UX)",
+  "twitterDescription": "UX and UI design for a mobile crypto wallet: several wallets, adding tokens, an in-app exchange for pairs such as ETH/NEEO, and the BEEC teaser.",
+  "jsonld": [
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Muhammad Dawood Usman Farooq",
+      "alternateName": "Dawood",
+      "jobTitle": "Product Designer (UI/UX)",
+      "description": "Product designer (UI/UX) in Lahore, Pakistan, with 7+ years designing web and mobile journeys, design systems and conversion improvements for fintech and insurance. Working remotely with teams worldwide.",
+      "url": "https://dawood-portfolio.dawoodusman07.workers.dev/",
+      "image": "https://dawood-portfolio.dawoodusman07.workers.dev/images/og-image.png",
+      "email": "mailto:dawoodusman07@gmail.com",
+      "sameAs": [
+        "https://www.linkedin.com/in/muhammad-dawood-usman-farooq",
+        "https://www.behance.net/dawoodusman"
+      ],
+      "knowsAbout": [
+        "Product design",
+        "UX design",
+        "UI design",
+        "Fintech UX",
+        "Insurance UX",
+        "Design systems",
+        "Figma",
+        "Working HTML prototypes",
+        "AI-assisted design workflows",
+        "Conversion rate optimisation",
+        "Mobile app UX",
+        "Lottie animation"
+      ],
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Lahore",
+        "addressCountry": "PK"
+      }
+    }
+  ]
+}
