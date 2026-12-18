@@ -10,7 +10,12 @@ export const jakarta = localFont({
     { path: "../public/fonts/plus-jakarta-sans-latin-800-normal.woff2", weight: "800", style: "normal" },
   ],
   variable: "--font-jakarta",
-  display: "swap",
+  /* "optional", not "swap" (stage 3.9): the fonts are preloaded, so they are
+     normally ready before the first paint. If they are not (a slow first visit),
+     the size-adjusted fallback stays for that page view instead of swapping a
+     second later. A late swap re-wrapped tight headings (/process/ title fits
+     with 1% to spare) and moved the whole page by about 75px (CLS 0.15-0.21). */
+  display: "optional",
   preload: true,
 });
 

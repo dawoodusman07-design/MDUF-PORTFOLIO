@@ -362,7 +362,7 @@ export function Work() {
       <div className="hp-wrap">
         <SectionHead
           id="work-heading"
-          eyebrow="Selected work"
+          eyebrow="Work"
           lead="Selected"
           accent="work"
           intro={WORK_INTRO}
