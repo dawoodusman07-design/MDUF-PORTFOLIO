@@ -59,7 +59,7 @@
 
 .oh-world{position:absolute;inset:0;transform-style:preserve-3d}
 .oh-scene--lg .oh-world{perspective:calc(2000 * var(--u));perspective-origin:calc(720 * var(--u)) calc(290 * var(--u))}
-.oh-scene--sm .oh-world{z-index:1} /* the portrait sits between the back chips (z 0) and the front chips (z 3) */
+.oh-scene--sm .oh-world{perspective:calc(1100 * var(--u));perspective-origin:calc(300 * var(--u)) calc(215 * var(--u))}
 .oh-portrait{display:contents}
 .oh-portrait img{position:absolute;height:auto;max-width:none;transform:translateZ(0)}
 .oh-ringwrap{position:absolute;width:0;height:0;transform-style:preserve-3d}
@@ -90,6 +90,7 @@
 .oh-scene--sm .oh-glow{left:calc(40 * var(--u));top:0;width:calc(440 * var(--u));height:calc(420 * var(--u))}
 .oh-scene--sm .oh-rim{left:calc(140 * var(--u));top:calc(64 * var(--u));width:calc(240 * var(--u));height:calc(280 * var(--u))}
 .oh-scene--sm .oh-portrait img{left:calc(60 * var(--u));top:calc(50 * var(--u));width:calc(400 * var(--u))}
+.oh-scene--sm .oh-ringwrap{left:calc(260 * var(--u));top:calc(264 * var(--u))}
 .oh-scene--sm .oh-fade{height:calc(64 * var(--u))}
 
 /* ---------- Ring cards ---------- */
@@ -113,20 +114,11 @@
 .oh-card--cream b{color:var(--ink)}
 .oh-card--cream small{color:#5A544E}
 
-/* Small screens: flat chips on a tilted ellipse (orbit-flat.ts). Each chip's transform, opacity and
-   z-index are inline: set on the server at rest, then updated by orbit-motion.tsx as the ring turns. */
-.oh-flat{position:absolute;inset:0;pointer-events:none} /* no z-index: chips stack against the portrait */
-.oh-chip{position:absolute;left:0;top:0;height:calc(40 * var(--u));gap:calc(7 * var(--u));padding:0 calc(10 * var(--u)) 0 calc(8 * var(--u));
-  border-radius:calc(12 * var(--u));white-space:nowrap;transform-origin:50% 50%;will-change:transform,opacity}
-.oh-chip .oh-card-chip{width:calc(20 * var(--u));height:calc(20 * var(--u));border-radius:calc(6 * var(--u))}
-.oh-chip .oh-card-chip svg{width:calc(12 * var(--u));height:calc(12 * var(--u))}
-.oh-chip b{font-size:calc(20 * var(--u))}
-.oh-chip.oh-card--glass{box-shadow:inset 0 0 0 calc(1 * var(--u)) rgba(247,148,29,.4),inset 0 calc(1 * var(--u)) 0 rgba(255,255,255,.16),0 calc(8 * var(--u)) calc(18 * var(--u)) rgba(0,0,0,.35)}
-.oh-chip.oh-card--orange,.oh-chip.oh-card--cream{box-shadow:0 calc(8 * var(--u)) calc(18 * var(--u)) rgba(0,0,0,.35)}
-.oh-chip.is-front.oh-card--glass{box-shadow:inset 0 0 0 calc(1.5 * var(--u)) rgba(247,148,29,.9),inset 0 0 calc(18 * var(--u)) rgba(247,148,29,.24),0 calc(8 * var(--u)) calc(18 * var(--u)) rgba(0,0,0,.35)}
-.oh-track{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
-.oh-track path{fill:none;stroke:rgba(255,255,255,.14);stroke-width:1.2}
-.oh-track--front{z-index:2}
+/* Compact cards on small screens: title only */
+.oh-scene--sm .oh-card{gap:calc(10 * var(--u));padding:0 calc(14 * var(--u));border-radius:calc(14 * var(--u))}
+.oh-scene--sm .oh-card-chip{width:calc(26 * var(--u));height:calc(26 * var(--u));border-radius:calc(8 * var(--u))}
+.oh-scene--sm .oh-card-chip svg{width:calc(14 * var(--u));height:calc(14 * var(--u))}
+.oh-scene--sm .oh-card b{font-size:calc(19 * var(--u))}
 
 /* Front: full strength with an orange rim light. Side: dimmer. Back: flat silhouette, nothing readable. */
 .oh-pnl.is-front .oh-card{box-shadow:inset 0 0 0 calc(1.5 * var(--u)) rgba(247,148,29,.9),inset 0 0 calc(22 * var(--u)) rgba(247,148,29,.28)}
@@ -140,6 +132,7 @@
 .oh-st{transition:opacity .35s ease}
 .oh-pnl.is-back .oh-st{opacity:0}
 .oh-sil{position:absolute;border-radius:calc(16 * var(--u));background:rgba(255,255,255,.07);opacity:0;transition:opacity .35s ease;pointer-events:none}
+.oh-scene--sm .oh-sil{border-radius:calc(14 * var(--u))}
 .oh-pnl.is-back .oh-sil{opacity:1}
 
 /* ---------- Desktop extras: side cards and connector lines ---------- */
@@ -165,7 +158,7 @@
 /* Hover area for "slow the ring to a stop" */
 .oh-hit{position:absolute;z-index:3;pointer-events:auto}
 .oh-scene--lg .oh-hit{left:260px;top:60px;width:680px;height:460px}
-.oh-scene--sm .oh-hit{inset:0;z-index:4}
+.oh-scene--sm .oh-hit{inset:0}
 
 /* ---------- Motion (CSS part). orbit-motion.tsx runs the ring and parallax. ----------
    Keyframes only set the start ("from") and use backwards fill, so after each animation the
@@ -180,7 +173,6 @@
   /* The portrait has no intro: it is the LCP image and shows from the first frame. */
   .oh-ringwrap{animation:oh-ringin 1.4s var(--ease-out) .6s backwards}
   .oh-st{animation:oh-fade 1s ease .7s backwards}
-  .oh-chip,.oh-track{animation:oh-fade 1s ease .7s backwards} /* on each chip, not .oh-flat: an animating opacity there would make it a stacking context and pull the front chips behind the portrait */
   .oh-side--left{animation:oh-pop 1s cubic-bezier(.2,1.25,.35,1) 1.1s backwards}
   .oh-side--right{animation:oh-pop 1s cubic-bezier(.2,1.25,.35,1) 1.25s backwards}
     .oh-line{animation:oh-fade 1s ease 1.4s backwards}
