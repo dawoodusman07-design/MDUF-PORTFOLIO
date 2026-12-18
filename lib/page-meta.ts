@@ -10,6 +10,7 @@ export type LegacyHead = {
   description: string;
   canonical: string;
   robots: string;
+  ogType?: "website" | "article";
   ogTitle: string;
   ogDescription: string;
   ogUrl: string;
@@ -29,7 +30,7 @@ export function legacyMetadata(h: LegacyHead): Metadata {
     robots: { index: true, follow: true, "max-image-preview": "large" },
     alternates: { canonical: h.canonical },
     openGraph: {
-      type: "website",
+      type: h.ogType ?? "website",
       siteName: "Muhammad Dawood Usman Farooq",
       title: h.ogTitle,
       description: h.ogDescription,
