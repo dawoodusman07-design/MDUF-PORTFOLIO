@@ -15,3 +15,6 @@ Collected during stages 3.3 to 3.5 so nothing lives only in session notes.
 
 ## Checks
 - Google verification file: /google8cff7d4273918673.html returns 307 to the extensionless URL (the old site did the same). Google's HTML-file method may not follow redirects. Check whether verification still works, or serve the file without the redirect.
+
+## Decide
+- /brand-guidelines.html: still an old static page (public/brand-guidelines.html, served at /brand-guidelines, with a 301 from the .html address). It isn't in the sitemap or the nav. Decide whether to rebuild it in React, keep it as it is, or remove it.

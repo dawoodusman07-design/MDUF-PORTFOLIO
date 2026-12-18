@@ -133,7 +133,7 @@ export function CvPage() {
             <section aria-labelledby="cv-certification">
               <h2 id="cv-certification">Certification and training</h2>
               <p>Certified AI Practitioner, VJAL Institute, Sep 2025.</p>
-              <p>myAlfred internal product and compliance courses, Apr–Jul 2026.</p>
+              <p>myAlfred internal product and compliance courses.</p>
             </section>
           </article>
         </div>
