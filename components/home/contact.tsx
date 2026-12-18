@@ -3,13 +3,14 @@ import { ContactForm } from "./contact-form";
 import { CopyEmail } from "./copy-email";
 
 export const EMAIL = "dawoodusman07@gmail.com";
-type ConnectLink = { label: string; value: string; href: string; external: boolean; name?: string };
+type ConnectLink = { label: string; value: string; href: string; external: boolean };
 const LINKS: ConnectLink[] = [
   { label: "Email", value: EMAIL, href: `mailto:${EMAIL}`, external: false },
   { label: "WhatsApp", value: "+92 321 8876265", href: "https://wa.me/923218876265", external: true },
-  // Profiles show "View profile"; the link keeps the full URL and a clear name.
-  { label: "LinkedIn", value: "View profile", href: "https://www.linkedin.com/in/muhammad-dawood-usman-farooq", external: true, name: "LinkedIn profile" },
-  { label: "Behance", value: "View profile", href: "https://www.behance.net/dawoodusman", external: true, name: "Behance profile" },
+  // Profiles show "View profile"; the visible label ("LinkedIn View profile") is the link's name,
+  // so speech users can say what they see (WCAG 2.5.3).
+  { label: "LinkedIn", value: "View profile", href: "https://www.linkedin.com/in/muhammad-dawood-usman-farooq", external: true },
+  { label: "Behance", value: "View profile", href: "https://www.behance.net/dawoodusman", external: true },
 ];
 
 /* Contact (id="contact", navy): today's copy, the Web3Forms form and the direct links. */
@@ -40,7 +41,6 @@ export function Contact() {
                 <a
                   href={l.href}
                   {...(l.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                  {...(l.name ? { "aria-label": `${l.name} (opens in a new tab)` } : {})}
                 >
                   <span className="hp-connect-label">{l.label}</span>
                   <span className="hp-connect-val">

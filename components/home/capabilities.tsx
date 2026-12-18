@@ -146,6 +146,18 @@ export function Capabilities() {
             <div className="hp-groups-grid">
               {TOOL_GROUPS.map((g) => (
                 <section key={g.stage} id={"id" in g ? g.id : undefined} className="hp-group" aria-label={g.stage}>
+                  {/* Decorative: the heading below names the stage. 256 px source for 1x, 512 px for 2x and up. */}
+                  <img
+                    className="hp-group-icon"
+                    src={`/images/icons/stages/${g.icon}-256.webp`}
+                    srcSet={`/images/icons/stages/${g.icon}-256.webp 256w, /images/icons/stages/${g.icon}-512.webp 512w`}
+                    sizes="(min-width: 768px) 72px, 56px"
+                    width={72}
+                    height={72}
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                  />
                   <h5 className="hp-group-title">{g.stage}</h5>
                   <ul>
                     {g.tools.map((t) => (

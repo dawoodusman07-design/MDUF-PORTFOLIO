@@ -40,10 +40,12 @@ export const PIPELINE_TEXT =
 export const TOOL_GROUPS = [
   {
     stage: "Design",
+    icon: "design",
     tools: [{ name: "Figma", line: "UI, prototypes and token-based design systems." }],
   },
   {
     stage: "Build with AI",
+    icon: "build-ai",
     tools: [
       { name: "Claude / Claude Code", line: "Turns Figma frames and tokens into working, accessible HTML prototypes." },
       { name: "ChatGPT", line: "Copy and ideation." },
@@ -52,6 +54,7 @@ export const TOOL_GROUPS = [
   },
   {
     stage: "Ship prototypes",
+    icon: "ship",
     tools: [
       { name: "GitHub", line: "Version control for every prototype and for this site." },
       { name: "Vercel", line: "Quick preview links for prototypes." },
@@ -62,6 +65,7 @@ export const TOOL_GROUPS = [
   {
     id: "tools-measure",
     stage: "Measure and improve",
+    icon: "measure",
     tools: [
       { name: "Microsoft Clarity", line: "Heatmaps and session recordings." },
       { name: "Google Analytics", line: "Behaviour data after launch." },
@@ -70,6 +74,7 @@ export const TOOL_GROUPS = [
   },
   {
     stage: "Motion",
+    icon: "motion",
     tools: [
       { name: "After Effects", line: "Motion design and product animation." },
       { name: "Premiere Pro", line: "Video editing for product and promo videos." },
