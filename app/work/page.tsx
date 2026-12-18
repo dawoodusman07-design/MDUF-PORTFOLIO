@@ -23,7 +23,7 @@ export default function WorkPage() {
       <JsonLd data={(head as LegacyHead).jsonld} />
       <SiteShell current="/work/">
         <div className="hp-stage pg-stage">
-          <PageHero eyebrow="Selected work" lead="Live products I have" accent="designed for" intro={WORK_INTRO} />
+          <PageHero eyebrow="Selected work" lead="Selected" accent="work" intro={WORK_INTRO} />
           <section className="hp-panel hp-panel--navy900 pg-section on-navy" aria-label="Products and case studies">
             <ul className="hp-wrap pg-work-grid" role="list">
               {WORK_CARDS.map((c, i) => (

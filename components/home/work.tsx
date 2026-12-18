@@ -363,8 +363,8 @@ export function Work() {
         <SectionHead
           id="work-heading"
           eyebrow="Selected work"
-          lead="Live products I have"
-          accent="designed for"
+          lead="Selected"
+          accent="work"
           intro={WORK_INTRO}
         />
       </div>
