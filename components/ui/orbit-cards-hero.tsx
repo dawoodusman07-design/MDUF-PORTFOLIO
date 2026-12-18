@@ -2,7 +2,6 @@ import type { ReactNode } from "react";
 import { Smartphone, Workflow } from "lucide-react";
 import { OrbitMotion } from "./orbit-motion";
 import { RING_ICONS, type RingIcon } from "./orbit-icons";
-import { FLAT, flatPose, flatStyle } from "./orbit-flat";
 import "./orbit-cards-hero.css";
 
 /*
@@ -16,13 +15,9 @@ import "./orbit-cards-hero.css";
   cards behind the head turn into flat, faded shapes. Its text, fonts, images,
   avatars, badge and colours are not used.
 
-  Below 1024 the curved cards are replaced by flat chips on a tilted ellipse
-  (orbit-flat.ts): curved cards wide enough to read overlapped at phone widths.
-
-  Both rings are rendered at rest on the server, so they show without JavaScript.
-  orbit-motion.tsx turns .oh-spin (desktop) and the flat chips (small screens),
-  updates each desktop card's is-front / is-side / is-back class and adds pointer
-  parallax. The load sequence, line pulse
+  The ring is rendered at rest on the server, so it shows without JavaScript.
+  orbit-motion.tsx turns .oh-spin, updates each card's is-front / is-side /
+  is-back class and adds pointer parallax. The load sequence, line pulse
   and status blink are CSS. All of it stops with "Pause all
   motion" and prefers-reduced-motion.
 
@@ -71,15 +66,26 @@ const RING_LG: RingSpec = {
   ],
 };
 
-// Small screens (below 1024): five flat chips, evenly spaced, on a tilted ellipse (orbit-flat.ts).
-// "Fintech & Insurtech", the longest title, is left out: six chips can't keep a clear gap at 360 px.
-const FLAT_SKILLS = [0, 1, 3, 4, 7];
+// Small screens: all six cards, titles only, larger relative to the scene. Evenly spaced (60°), with the
+// two narrow cards (Claude AI, CRO) either side of the widest (Fintech & Insurtech), so readable cards keep
+// at least 8px between them at every angle down to 360px. y follows the ring's tilt: 6 in front, −40 behind.
+const SM_ORDER = [0, 3, 4, 7, 2, 1]; // Design System, Design Tokens, Lottie Motion, CRO, Fintech & Insurtech, Claude AI
+const RING_SM: RingSpec = {
+  radius: 228,
+  height: 54,
+  compact: true,
+  placements: SM_ORDER.map((skill, i) => {
+    const phi = i * 60;
+    return { skill, phi, y: -17 + 23 * Math.cos((phi * Math.PI) / 180) };
+  }),
+};
 
 const RAD = Math.PI / 180;
 // One strip per ≤ this many degrees of arc. The flat strips stay within about half a
-// design pixel of the true curve (sagitta R·(1 − cos(θ/2))): 0.6px at 6°, so the cards
-// still read as smoothly curved with half the DOM of 4° strips.
-const MAX_STRIP_DEG = { lg: 6 };
+// design pixel of the true curve (sagitta R·(1 − cos(θ/2))): 0.6px for the large ring
+// at 6°, 0.46u for the small ring at 8°, so the cards still read as smoothly curved
+// with half the DOM of 4° strips.
+const MAX_STRIP_DEG = { lg: 6, sm: 8 };
 
 const u = (n: number) => `calc(${n.toFixed(2)} * var(--u))`;
 
@@ -97,7 +103,7 @@ function stateFor(phi: number) {
 const esc = (t: string) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
 // Card layout in design px, used to leave the icon out of strips it never shows in.
-const CHIP = { lg: { pad: 18, size: 30 } };
+const CHIP = { lg: { pad: 18, size: 30 }, sm: { pad: 14, size: 26 } };
 
 function cardHtml(s: Skill, compact: boolean, withIcon: boolean) {
   const icon = withIcon
@@ -154,63 +160,21 @@ function ringHtml(spec: RingSpec, maxStripDeg: number, chip: { pad: number; size
   return html;
 }
 
-function Ring() {
-  return <div className="oh-spin" dangerouslySetInnerHTML={{ __html: ringHtml(RING_LG, MAX_STRIP_DEG.lg, CHIP.lg) }} />;
-}
-
-// Flat ring for small screens. Rendered at rest on the server; orbit-motion.tsx turns it.
-function FlatChips() {
-  const step = 360 / FLAT_SKILLS.length;
-  return (
-    <div className="oh-flat" aria-hidden="true">
-      {FLAT_SKILLS.map((k, i) => {
-        const s = SKILLS[k];
-        const phi = i * step;
-        const pose = flatPose(phi);
-        return (
-          <div
-            key={s.title}
-            className={`oh-chip oh-card oh-card--${s.variant}${pose.front ? " is-front" : ""}`}
-            data-phi={phi}
-            style={flatStyle(pose)}
-          >
-            <span
-              className="oh-card-chip"
-              dangerouslySetInnerHTML={{
-                __html: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">${RING_ICONS[s.icon]}</svg>`,
-              }}
-            />
-            <b>{s.title}</b>
-          </div>
-        );
-      })}
-    </div>
-  );
-}
-
-// The ellipse the flat chips travel on: the back half behind the portrait, the front half over it.
-function FlatTrack({ half }: { half: "back" | "front" }) {
-  const { cx, cy, rx, ry } = FLAT;
-  const d = `M ${cx - rx} ${cy} A ${rx} ${ry} 0 0 ${half === "back" ? 1 : 0} ${cx + rx} ${cy}`;
-  return (
-    <svg className={`oh-track oh-track--${half}`} viewBox="0 0 520 430" aria-hidden="true" focusable="false">
-      <path d={d} />
-    </svg>
-  );
+function Ring({ size }: { size: "lg" | "sm" }) {
+  const spec = size === "lg" ? RING_LG : RING_SM;
+  return <div className="oh-spin" dangerouslySetInnerHTML={{ __html: ringHtml(spec, MAX_STRIP_DEG[size], CHIP[size]) }} />;
 }
 
 // Both scenes list the same sources and sizes, so the browser fetches one file whichever scene is shown.
 const SIZES = "(min-width: 1024px) 600px, (min-width: 600px) 470px, 78vw";
 
 function Scene({ size }: { size: "lg" | "sm" }) {
-  const pathR = RING_LG.radius + 3;
-  const flat = size === "sm";
+  const spec = size === "lg" ? RING_LG : RING_SM;
+  const pathR = spec.radius + 3;
   return (
     <div className={`oh-scene oh-scene--${size}`}>
       <div className="oh-glow" aria-hidden="true" />
       <div className="oh-rim" aria-hidden="true" />
-      {flat && <FlatTrack half="back" />}
-      {flat && <FlatChips />}
       <div className="oh-world">
         <picture className="oh-portrait">
           <source
@@ -231,16 +195,13 @@ function Scene({ size }: { size: "lg" | "sm" }) {
             fetchPriority="high"
           />
         </picture>
-        {!flat && (
-          <div className="oh-ringwrap" aria-hidden="true">
-            <div className="oh-orb">
-              <div className="oh-path" style={{ width: u(pathR * 2), height: u(pathR * 2), left: u(-pathR), top: u(-pathR) }} />
-              <Ring />
-            </div>
+        <div className="oh-ringwrap" aria-hidden="true">
+          <div className="oh-orb">
+            <div className="oh-path" style={{ width: u(pathR * 2), height: u(pathR * 2), left: u(-pathR), top: u(-pathR) }} />
+            <Ring size={size} />
           </div>
-        )}
+        </div>
       </div>
-      {flat && <FlatTrack half="front" />}
       <div className="oh-fade" aria-hidden="true" />
       <div className="oh-hit" aria-hidden="true" />
     </div>

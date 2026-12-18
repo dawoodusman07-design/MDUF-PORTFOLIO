@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect } from "react";
-import { flatPose, flatStyle } from "./orbit-flat";
 
 /*
   Orbit hero motion (rendered inside the hero, draws nothing).
@@ -25,8 +24,6 @@ const DEG_PER_MS = 360 / (TURN_SECONDS * 1000);
 
 type Panel = { el: HTMLElement; phi: number; state: string };
 type Ring = { spin: HTMLElement; world: HTMLElement; panels: Panel[]; scene: HTMLElement };
-type Chip = { el: HTMLElement; phi: number; front: boolean };
-type Flat = { scene: HTMLElement; chips: Chip[] };
 
 function stateFor(deg: number) {
   const c = Math.cos((deg * Math.PI) / 180);
@@ -41,8 +38,7 @@ export function OrbitMotion() {
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
     const finePointer = matchMedia("(hover: hover) and (pointer: fine)");
 
-    // Desktop: the curved 3D ring. Small screens: flat chips (orbit-flat.ts).
-    const rings: Ring[] = Array.from(hero.querySelectorAll<HTMLElement>(".oh-scene--lg")).map((scene) => ({
+    const rings: Ring[] = Array.from(hero.querySelectorAll<HTMLElement>(".oh-scene")).map((scene) => ({
       scene,
       spin: scene.querySelector<HTMLElement>(".oh-spin")!,
       world: scene.querySelector<HTMLElement>(".oh-world")!,
@@ -50,14 +46,6 @@ export function OrbitMotion() {
         el,
         phi: Number(el.dataset.phi) || 0,
         state: el.classList.contains("is-front") ? "is-front" : el.classList.contains("is-side") ? "is-side" : "is-back",
-      })),
-    }));
-    const flats: Flat[] = Array.from(hero.querySelectorAll<HTMLElement>(".oh-scene--sm")).map((scene) => ({
-      scene,
-      chips: Array.from(scene.querySelectorAll<HTMLElement>(".oh-chip")).map((el) => ({
-        el,
-        phi: Number(el.dataset.phi) || 0,
-        front: el.classList.contains("is-front"),
       })),
     }));
     const drifters = Array.from(hero.querySelectorAll<HTMLElement>(".oh-side"));
@@ -70,19 +58,6 @@ export function OrbitMotion() {
 
     const motionOff = () => root.dataset.motion === "paused" || reduced.matches;
     const visibleRings = () => rings.filter((r) => r.scene.offsetParent !== null);
-    const visibleFlats = () => flats.filter((f) => f.scene.offsetParent !== null);
-
-    // Same direction as the desktop ring: the front chip moves to the right.
-    function placeFlat(f: Flat) {
-      for (const c of f.chips) {
-        const pose = flatPose(c.phi + angle);
-        Object.assign(c.el.style, flatStyle(pose));
-        if (pose.front !== c.front) {
-          c.el.classList.toggle("is-front", pose.front);
-          c.front = pose.front;
-        }
-      }
-    }
 
     function place(r: Ring) {
       r.spin.style.transform = `rotateY(${angle.toFixed(2)}deg)`;
@@ -106,7 +81,6 @@ export function OrbitMotion() {
         place(r);
         r.world.style.transform = `rotateX(${(-py * 3).toFixed(3)}deg) rotateY(${(px * 4).toFixed(3)}deg)`;
       }
-      for (const f of visibleFlats()) placeFlat(f);
       drifters.forEach((el, i) => {
         const k = i === drifters.length - 1 ? 6 : 10;
         el.style.translate = `${(px * k).toFixed(2)}px ${(py * k * 0.6).toFixed(2)}px`;
