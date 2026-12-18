@@ -14,6 +14,7 @@ import { WaysFaq } from "@/components/home/ways-faq";
 import { FAQ_JSONLD } from "@/components/home/faq-data";
 import { Contact } from "@/components/home/contact";
 import { ScrollVars } from "@/components/home/scroll-vars";
+import { HashScroll } from "@/components/home/hash-scroll";
 import "./site-base.css";
 import "@/components/home/home.css";
 
@@ -77,6 +78,7 @@ export default function HomePage() {
       </SiteShell>
       <HomeReveal />
       <ScrollVars />
+      <HashScroll />
     </>
   );
 }

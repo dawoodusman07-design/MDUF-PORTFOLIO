@@ -1,7 +1,8 @@
 """Build public/cv/Muhammad-Dawood-Usman-Farooq-CV.pdf from the /cv/ page.
 
-The PDF uses the exact <article class="cv-sheet"> markup from public/cv/index.html
-and the shared stylesheet public/css/cv.css, so the page and the PDF never drift.
+The PDF uses the exact <article class="cv-sheet"> markup of the built /cv/ page
+(out/cv/index.html, from components/cv/cv-page.tsx) and the shared stylesheet
+components/cv/cv-sheet.css, so the page and the PDF never drift. Run `npm run build` first.
 Text is real, selectable text (Chrome print-to-PDF), not a screenshot.
 
 Usage:  python3 scripts/build-cv-pdf.py [--chrome /path/to/chrome]
@@ -17,7 +18,7 @@ from playwright.sync_api import sync_playwright
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PUBLIC = ROOT / "public"
-SRC = PUBLIC / "cv" / "index.html"
+SRC = ROOT / "out" / "cv" / "index.html"
 OUT = PUBLIC / "cv" / "Muhammad-Dawood-Usman-Farooq-CV.pdf"
 
 FONT_WEIGHTS = (400, 600, 700, 800)
@@ -27,14 +28,14 @@ def build_html() -> str:
     page = SRC.read_text(encoding="utf-8")
     m = re.search(r'<article class="cv-sheet">.*?</article>\s*(?=</div>)', page, re.S)
     if not m:
-        raise SystemExit("cv-sheet article not found in public/cv/index.html")
+        raise SystemExit("cv-sheet article not found in out/cv/index.html (run npm run build first)")
     sheet = m.group(0)
     fonts = "\n".join(
         f'@font-face{{font-family:"Plus Jakarta Sans";font-weight:{w};font-style:normal;'
         f'src:url("{(PUBLIC / "fonts" / f"plus-jakarta-sans-latin-{w}-normal.woff2").as_uri()}") format("woff2")}}'
         for w in FONT_WEIGHTS
     )
-    css = (PUBLIC / "css" / "cv.css").read_text(encoding="utf-8")
+    css = (ROOT / "components" / "cv" / "cv-sheet.css").read_text(encoding="utf-8")
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Muhammad Dawood Usman Farooq - CV</title>
