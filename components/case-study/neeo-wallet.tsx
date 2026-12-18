@@ -1,4 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
+import { ArrowRight } from "lucide-react";
+import { PathScroller } from "./path-scroller";
 import "./case-study.css";
 
 /*
@@ -315,8 +317,13 @@ export function NeeoWalletCaseStudy() {
             <div className="cs-path-head" data-rv>
               <h3 className="cs-label">The main path</h3>
               <p>From first launch to the BEEC teaser, in seven screens.</p>
+              <p className="cs-path-hint">
+                Swipe to see all seven screens
+                <ArrowRight aria-hidden="true" />
+              </p>
             </div>
-            <ol className="cs-path" tabIndex={0} aria-label="Main path through the app, seven screens" data-rv>
+            <div className="cs-path-wrap" data-rv>
+              <PathScroller label="Main path through the app, seven screens">
               {PATH.map((s) => (
                 <li key={s.shot} className="cs-step">
                   <div className="cs-phone cs-phone--sm">
@@ -328,7 +335,8 @@ export function NeeoWalletCaseStudy() {
                   <p className="cs-step-text">{s.text}</p>
                 </li>
               ))}
-            </ol>
+            </PathScroller>
+            </div>
           </section>
 
           {/* 05 Style guide */}

@@ -126,8 +126,29 @@
 .cs-path-head h3{margin:0}
 .cs-path-head p{margin-top:8px;color:#3F3A35}
 .cs-path{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(144px,1fr);gap:16px;margin:0;padding:4px 4px 16px;list-style:none;
-  overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;border-radius:16px}
+  overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:4px;overscroll-behavior-x:contain;border-radius:16px}
 .cs-path:focus-visible{outline:3px solid var(--accent-ink);outline-offset:4px}
+/* Below 1024 the strip scrolls sideways: a visible hint plus a fade on the edge that has more screens.
+   From 1024 all seven fit in one row, so neither shows. */
+.cs-path::-webkit-scrollbar{height:6px}
+.cs-path::-webkit-scrollbar-thumb{border-radius:3px;background:#CFC7B3}
+.cs-path-hint{display:flex;align-items:center;gap:8px;margin-top:12px;font:600 .875rem/1.4 var(--font-body);color:var(--accent-ink)}
+.cs-path-hint svg{width:16px;height:16px}
+@media (prefers-reduced-motion:no-preference){
+  html:not([data-motion="paused"]) .cs-path-hint svg{animation:cs-nudge 1.6s var(--ease-out) infinite}
+}
+@keyframes cs-nudge{0%,100%{translate:0 0}50%{translate:4px 0}}
+.cs-path-wrap{position:relative}
+.cs-path-wrap::before,.cs-path-wrap::after{content:"";position:absolute;top:0;bottom:16px;width:40px;pointer-events:none;opacity:0;transition:opacity .2s;z-index:1}
+.cs-path-wrap::before{left:0;background:linear-gradient(270deg,rgba(251,249,241,0),var(--bg))}
+.cs-path-wrap::after{right:0;background:linear-gradient(90deg,rgba(251,249,241,0),var(--bg))}
+.cs-path-wrap[data-scrolls="true"][data-start="false"]::before,.cs-path-wrap[data-scrolls="true"][data-end="false"]::after{opacity:1}
+/* Before the script runs: assume there is more to the right. */
+.cs-path-wrap:not([data-scrolls])::after{opacity:1}
+@media (min-width:1024px){
+  .cs-path{grid-auto-flow:row;grid-template-columns:repeat(7,minmax(0,1fr));overflow:visible}
+  .cs-path-hint,.cs-path-wrap::before,.cs-path-wrap::after{display:none}
+}
 .cs-step{scroll-snap-align:start}
 .cs-step-label{margin:12px 0 0;font:700 .75rem/1.4 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent-ink)}
 .cs-step-text{margin:4px 0 0;font-size:.875rem;line-height:1.5;color:#3F3A35}
