@@ -1,0 +1,29 @@
+/* /services/product-design/ (Stage 3.5). Panels, titles and buttons come from home.css and pages.css. */
+.sv-hero-cta{margin-top:32px}
+.sv-hero-cta .hp-btn{margin:0}
+.sv-hero-cta .hp-btn svg{width:18px;height:18px;transition:transform .25s var(--ease-out)}
+.sv-hero-cta .hp-btn:hover svg{transform:translateX(3px)}
+
+.sv-receive{display:grid;gap:12px;margin:40px 0 0;padding:0;list-style:none}
+@media (min-width:768px){.sv-receive{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}}
+@media (min-width:1024px){.sv-receive{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:56px}}
+.sv-receive li{display:flex;align-items:flex-start;gap:16px;padding:20px 24px;border-radius:16px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);font-weight:600;line-height:1.5;color:var(--ink)}
+.sv-receive li > svg{flex:none;width:28px;height:28px;padding:6px;border-radius:50%;background:var(--accent-soft);color:var(--accent-ink);stroke-width:3}
+.sv-receive li p{margin:0}
+.sv-receive li p span{font-weight:400;color:#4A4540}
+@media (min-width:768px){.sv-receive-wide{grid-column:1 / -1}}
+
+.sv-lead{margin-top:16px;max-width:62ch}
+.sv-steps{display:grid;gap:16px;margin:40px 0 0;padding:0;list-style:none}
+@media (min-width:768px){.sv-steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}}
+@media (min-width:1024px){.sv-steps{margin-top:56px}}
+.sv-step{position:relative;display:grid;align-content:start;gap:12px;padding:24px;border-radius:24px;background:var(--navy-800);box-shadow:inset 0 0 0 1px var(--line-navy)}
+@media (min-width:1024px){.sv-step{padding:32px}}
+.sv-num{font:800 2rem/1 var(--font-body);letter-spacing:-.02em;color:var(--accent)}
+.sv-step h3{margin:0;font:800 1.375rem/1.2 var(--font-body);letter-spacing:-.01em;color:var(--on-navy)}
+.sv-step > p{margin:0;line-height:1.65;color:var(--slate-300)}
+.sv-step dl{display:grid;gap:8px;margin:8px 0 0}
+@media (min-width:1440px){.sv-step dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sv-step dl div{padding:16px;border-radius:16px;background:var(--navy-900)}
+.sv-step dt{margin-bottom:4px;font:700 .75rem/1.3 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--orange-200)}
+.sv-step dd{margin:0;line-height:1.55;color:var(--on-navy)}

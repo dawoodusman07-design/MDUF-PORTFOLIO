@@ -1,0 +1,53 @@
+{
+  "title": "Product Design (UI/UX) & Design Systems | Muhammad Dawood Usman Farooq",
+  "description": "End-to-end UX/UI design for fintech, insurance, and SaaS teams: user flows, Figma design token systems, working HTML prototypes, and developer handoff.",
+  "canonical": "https://dawood-portfolio.dawoodusman07.workers.dev/services/product-design/",
+  "robots": "index, follow, max-image-preview:large",
+  "ogTitle": "Product Design (UI/UX) & Design Systems | Muhammad Dawood Usman Farooq",
+  "ogDescription": "End-to-end UX/UI design for fintech, insurance, and SaaS teams: user flows, Figma design token systems, working HTML prototypes, and developer handoff.",
+  "ogUrl": "https://dawood-portfolio.dawoodusman07.workers.dev/services/product-design/",
+  "twitterTitle": "Product Design (UI/UX) & Design Systems | Muhammad Dawood Usman Farooq",
+  "twitterDescription": "End-to-end UX/UI design for fintech, insurance, and SaaS teams: user flows, Figma design token systems, working HTML prototypes, and developer handoff.",
+  "jsonld": [
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Muhammad Dawood Usman Farooq",
+      "alternateName": "Dawood",
+      "jobTitle": "Product Designer (UI/UX)",
+      "description": "Product designer (UI/UX) in Lahore, Pakistan, with 7+ years designing web and mobile journeys, design systems and conversion improvements for fintech and insurance. Working remotely with teams worldwide.",
+      "url": "https://dawood-portfolio.dawoodusman07.workers.dev/",
+      "image": "https://dawood-portfolio.dawoodusman07.workers.dev/images/og-image.png",
+      "email": "mailto:dawoodusman07@gmail.com",
+      "sameAs": [
+        "https://www.linkedin.com/in/muhammad-dawood-usman-farooq",
+        "https://www.behance.net/dawoodusman"
+      ],
+      "knowsAbout": [
+        "Product design",
+        "UX design",
+        "UI design",
+        "Fintech UX",
+        "Insurance UX",
+        "Design systems",
+        "Figma",
+        "Working HTML prototypes",
+        "AI-assisted design workflows",
+        "Conversion rate optimisation",
+        "Mobile app UX",
+        "Lottie animation"
+      ],
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Lahore",
+        "addressCountry": "PK"
+      }
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Muhammad Dawood Usman Farooq | Product Designer (UI/UX), Fintech & Insurance",
+      "url": "https://dawood-portfolio.dawoodusman07.workers.dev/"
+    }
+  ]
+}
