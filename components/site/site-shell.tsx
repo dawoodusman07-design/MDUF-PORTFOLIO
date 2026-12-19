@@ -1,6 +1,7 @@
 import { SiteHeader } from "./site-header";
 import { SiteFooter } from "./site-footer";
 import { GridInspector } from "./grid-inspector";
+import { AssistantLoader } from "./assistant-loader";
 
 /*
   The shared page frame for every React page (Stage 3.2): skip link, header,
@@ -10,6 +11,9 @@ import { GridInspector } from "./grid-inspector";
 
   home     the home page ("#about" links instead of "/#about")
   current  the header link to mark as the current page, e.g. "/work/"
+
+  "Ask about my work" (stage 3.11) is mounted here once, so it is on every page;
+  AssistantLoader loads it after the page has loaded and the browser is idle.
 */
 export function SiteShell({ children, home = false, current }: { children: React.ReactNode; home?: boolean; current?: string }) {
   return (
@@ -23,6 +27,7 @@ export function SiteShell({ children, home = false, current }: { children: React
         <SiteFooter home={home} />
       </div>
       <GridInspector />
+      <AssistantLoader />
     </>
   );
 }
