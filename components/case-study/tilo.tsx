@@ -1,0 +1,407 @@
+import type { CSSProperties, ReactNode } from "react";
+import { ArrowUpRight } from "lucide-react";
+import "./case-study.css";
+import "./tilo.css";
+
+/*
+  /case-study/tilo/ (Stage 3.12). Copy is the approved Part 1 of the Claude Doc
+  "Tilo case study copy and AI chat prompt", word for word; the fictional notice
+  is exactly as written there and on the prototype. Screens are captured from the
+  live prototype only (tilo-car-insurance.dawoodusman07.workers.dev), at 390 px
+  (2x) and 1536 px, in English and Arabic, with its own "Fill sample data" button.
+  Captions and alt text name what each screen shows; they add no claims.
+*/
+
+const PROTOTYPE = "https://tilo-car-insurance.dawoodusman07.workers.dev/";
+const NOTICE = "Concept project informed by my experience designing insurance/fintech journeys in the UAE. Brand, content and data are fictional.";
+
+type DeskShot = "en-car-1536" | "en-quotes-1536" | "en-compare-1536" | "en-next-1536" | "ar-car-1536";
+type PhoneShot = "en-car-390" | "en-quotes-390" | "en-explainer-390" | "en-declined-390" | "ar-car-390" | "ar-quotes-390";
+
+const BASE = "/images/case-study/tilo/";
+
+function Browser({ shot, alt, caption, eager = false, sizes = "(min-width: 1024px) 760px, 92vw", lang }: { shot: DeskShot; alt: string; caption: string; eager?: boolean; sizes?: string; lang?: string }) {
+  const set = (ext: string) => [768, 1536].map((w) => `${BASE}${shot}-${w}.${ext} ${w}w`).join(", ");
+  return (
+    <figure className="tl-browser">
+      <div className="tl-browser-frame">
+        <span className="tl-browser-bar" aria-hidden="true">
+          <i />
+          <i />
+          <i />
+        </span>
+        <picture>
+          <source type="image/avif" srcSet={set("avif")} sizes={sizes} />
+          <img
+            src={`${BASE}${shot}-768.webp`}
+            srcSet={set("webp")}
+            sizes={sizes}
+            width={1536}
+            height={960}
+            alt={alt}
+            lang={lang}
+            loading={eager ? "eager" : "lazy"}
+            decoding="async"
+            {...(eager ? { fetchPriority: "high" as const } : {})}
+          />
+        </picture>
+      </div>
+      <figcaption>{caption}</figcaption>
+    </figure>
+  );
+}
+
+function Phone({ shot, alt, caption, sizes = "(min-width: 1024px) 280px, 56vw", lang, className = "" }: { shot: PhoneShot; alt: string; caption: string; sizes?: string; lang?: string; className?: string }) {
+  const set = (ext: string) => [390, 780].map((w) => `${BASE}${shot}-${w}.${ext} ${w}w`).join(", ");
+  return (
+    <figure className={`cs-phone tl-phone ${className}`}>
+      <div className="cs-phone-screen">
+        <picture>
+          <source type="image/avif" srcSet={set("avif")} sizes={sizes} />
+          <img src={`${BASE}${shot}-390.webp`} srcSet={set("webp")} sizes={sizes} width={780} height={1688} alt={alt} lang={lang} loading="lazy" decoding="async" />
+        </picture>
+      </div>
+      <figcaption>{caption}</figcaption>
+    </figure>
+  );
+}
+
+function SecHead({ n, id, children }: { n: string; id: string; children: ReactNode }) {
+  return (
+    <div className="cs-sec-head" data-rv>
+      <span className="cs-num" data-n={n} aria-hidden="true" />
+      <h2 id={id} className="cs-h2">
+        {children}
+      </h2>
+    </div>
+  );
+}
+
+function ProtoLink({ className = "hp-btn" }: { className?: string }) {
+  return (
+    <a className={`${className} tl-proto-btn`} href={PROTOTYPE} target="_blank" rel="noopener noreferrer">
+      Open the prototype
+      <span className="sr-only"> (opens in a new tab)</span>
+      <ArrowUpRight aria-hidden="true" />
+    </a>
+  );
+}
+
+const GLANCE: [string, string][] = [
+  ["Role", "concept, UX, UI and prototype, on my own"],
+  ["Type", "self-initiated concept, not client work"],
+  ["Platform", "responsive web, designed from 390 px to 1536 px"],
+  ["Languages", "English and Arabic, with a full right-to-left layout"],
+  ["Prototype", "a working single-file HTML prototype, live on the web"],
+];
+
+const QUESTIONS = [
+  "How quickly can someone see a real price?",
+  "Can they see the difference between plans without reading the small print?",
+  "Does the price on the first quote stay the same at payment?",
+  "Does the journey work as well in Arabic as in English?",
+];
+
+const PROCESS: { h: string; p: ReactNode }[] = [
+  {
+    h: "Patterns from public UAE comparison sites.",
+    p: (
+      <>
+        I noted what people already expect: car details before driver details, side-by-side comparison, agency or garage repair as a headline choice, add-ons such as roadside assistance and Oman
+        cover, and &ldquo;nothing to pay until you choose&rdquo;. I copied no layout, wording, brand or data.
+      </>
+    ),
+  },
+  { h: "Direction A: a guided journey.", p: "Six steps, one decision at a time, for a careful purchase on a phone." },
+  {
+    h: "Direction B: three steps.",
+    p: "Based on UAE Design System guidance to split a form only when it has more than eight questions, and to keep it to three steps or fewer. The steps are Your car, About you, and Choose and buy. Choosing, extras, review and payment sit on one page that grows as each decision is made.",
+  },
+  {
+    h: "One system with my portfolio.",
+    p: "I took Direction B forward as the live prototype and styled it with my own design system: navy, cream, an orange accent and Plus Jakarta Sans.",
+  },
+  {
+    h: "States and checks.",
+    p: (
+      <>I designed the loading, error, declined payment and &ldquo;not available&rdquo; states, then checked keyboard use, screen readers and the Arabic layout.</>
+    ),
+  },
+];
+
+const DECISIONS: { h: string; p: ReactNode }[] = [
+  { h: "The first price is the final price.", p: "Prices include VAT from the first quote, and nothing is paid until a plan is chosen." },
+  { h: "Cover type comes first.", p: "Choosing third-party cover hides the car value question, so people answer fewer questions." },
+  { h: "Help with the car value.", p: "The prototype shows an estimated range for the chosen model and year, and the field stays editable." },
+  {
+    h: "Compare what matters.",
+    p: "Quotes lead with price, repair type and excess. Tags mark the lowest price, the lowest excess and the most cover, so the trade-off is visible at a glance. On wide screens the quotes form one comparison table; on smaller screens they become cards.",
+  },
+  { h: "Compare up to three plans", p: "side by side, with plan details one tap away." },
+  { h: "Plain-language explainers", p: "for excess, agency repair, insured value and takaful, placed where people make the choice." },
+  { h: "No silent gaps.", p: <>Insurers that cannot quote are listed under &ldquo;Not available for you&rdquo; instead of disappearing.</> },
+  {
+    h: "Check before paying.",
+    p: "The review step says why: wrong details can make a claim harder later. The car and driver details an insurer needs to issue the policy come after a plan is chosen, followed by the key facts and a declaration.",
+  },
+  { h: "Clear payment errors.", p: "A declined card says plainly that no money was taken and what to try next." },
+  { h: "Documents after payment.", p: "People can upload documents straight away or choose to upload them later, then see what happens next and the policy schedule." },
+  { h: "The total is always visible.", p: "On phones a sticky bar shows the total including VAT, with a breakdown." },
+  { h: "Saved on this device.", p: "Answers stay in the browser so people can come back. Emirates ID, licence, plate and chassis numbers are not saved." },
+];
+
+/* Two decisions in the copy run on from their bold lead ("Compare up to three plans side by side…"), so they keep a space, not a full stop. */
+function Decision({ d, i }: { d: (typeof DECISIONS)[number]; i: number }) {
+  return (
+    <li className="tl-decision" data-rv style={{ "--i": i % 3 } as CSSProperties}>
+      <p>
+        <strong>{d.h}</strong> {d.p}
+      </p>
+    </li>
+  );
+}
+
+const A11Y = [
+  "Designed to WCAG 2.2 AA, mobile-first, on an 8 pt grid",
+  "Arabic uses a true right-to-left layout built with logical CSS properties",
+  "Touch targets of at least 44 px, visible focus, and a skip link",
+  "An error summary links to each field; fields validate when you leave them and when you continue, never while you type",
+  "Price changes are announced to screen readers",
+  "Respects reduced motion, with a \u201cPause all motion\u201d button",
+];
+
+function Arcs() {
+  return (
+    <svg className="cs-arcs" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+      <g fill="none" stroke="currentColor" strokeWidth="1">
+        <circle cx="100" cy="100" r="40" />
+        <circle cx="100" cy="100" r="60" />
+        <circle cx="100" cy="100" r="80" />
+        <circle cx="100" cy="100" r="99" />
+      </g>
+    </svg>
+  );
+}
+
+export function TiloCaseStudy() {
+  return (
+    <>
+      {/* Hero */}
+      <header className="hp-panel hp-panel--navy900 cs-hero tl-hero on-navy">
+        <Arcs />
+        <div className="hp-wrap">
+          <nav className="cs-crumbs" aria-label="Breadcrumb" data-rv>
+            <ol role="list">
+              <li>
+                <a href="/work/">Work</a>
+              </li>
+              <li aria-current="page">Tilo</li>
+            </ol>
+          </nav>
+          <div className="tl-hero-grid">
+            <div className="tl-hero-copy">
+              <p className="hp-eyebrow" data-rv>
+                Concept project · Live prototype · English and Arabic
+              </p>
+              <h1 className="tl-title" data-rv>
+                Tilo: car insurance, from quote to purchase
+              </h1>
+              <p className="cs-tag tl-intro" data-rv>
+                A self-initiated concept for a fictional UAE car insurer. I designed and prototyped the full journey, from the first question about the car to an issued policy, in English and Arabic.
+              </p>
+              <blockquote className="tl-notice" data-rv>
+                <p>{NOTICE}</p>
+              </blockquote>
+              <p className="tl-hero-cta" data-rv>
+                <ProtoLink />
+              </p>
+            </div>
+            <div className="tl-hero-art" data-rv>
+              <Browser
+                shot="en-car-1536"
+                eager
+                sizes="(min-width: 1024px) 640px, 92vw"
+                alt="Tilo prototype at 1536 px: Your car, step 1 of 3, with the intro panel, the cover choice and the quote summary"
+                caption="Your car, 1536 px"
+              />
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div className="hp-panel hp-panel--cream cs-body">
+        <div className="hp-wrap">
+          {/* At a glance */}
+          <section className="tl-glance" aria-labelledby="tl-glance" data-rv>
+            <h2 id="tl-glance" className="cs-label">
+              At a glance
+            </h2>
+            <ul role="list">
+              {GLANCE.map(([k, v]) => (
+                <li key={k}>
+                  <strong>{k}:</strong> {v}
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          {/* 01 Problem */}
+          <section className="cs-sec" aria-labelledby="tl-problem">
+            <SecHead n="01" id="tl-problem">
+              The problem I set myself
+            </SecHead>
+            <p className="tl-lead" data-rv>
+              I wanted to design a car insurance journey that answers four questions well:
+            </p>
+            <ul className="tl-questions" role="list">
+              {QUESTIONS.map((q, i) => (
+                <li key={q} data-rv style={{ "--i": i } as CSSProperties}>
+                  {q}
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          {/* 02 Audience */}
+          <section className="cs-sec" aria-labelledby="tl-who">
+            <SecHead n="02" id="tl-who">
+              Who it is for
+            </SecHead>
+            <div className="cs-two">
+              <div className="cs-copy" data-rv>
+                <p className="tl-lead tl-lead--flush">
+                  UAE drivers buying or renewing cover for one car, mostly on a phone, who want a clear price fast and an Arabic journey that works as well as the English one. This audience is a design
+                  assumption for a concept, not the result of user research.
+                </p>
+              </div>
+              <div className="tl-pair" data-rv>
+                <Phone shot="en-car-390" alt="Your car at 390 px in English: cover type, then the car's make, model and year, with a sticky Continue bar" caption="Your car, 390 px" />
+                <Phone shot="ar-car-390" lang="ar" alt="Your car at 390 px in Arabic, laid out right to left" caption="Your car in Arabic, 390 px" />
+              </div>
+            </div>
+          </section>
+
+          {/* 03 Process */}
+          <section className="cs-sec" aria-labelledby="tl-process">
+            <SecHead n="03" id="tl-process">
+              Process
+            </SecHead>
+            <ol className="tl-process" role="list">
+              {PROCESS.map((s, i) => (
+                <li key={s.h} data-rv style={{ "--i": i % 3 } as CSSProperties}>
+                  <span className="tl-step-n" aria-hidden="true">
+                    {i + 1}
+                  </span>
+                  <p>
+                    <strong>{s.h}</strong> {s.p}
+                  </p>
+                </li>
+              ))}
+            </ol>
+          </section>
+
+          {/* 04 Key decisions */}
+          <section className="cs-sec" aria-labelledby="tl-decisions">
+            <SecHead n="04" id="tl-decisions">
+              Key decisions
+            </SecHead>
+
+            <ul className="tl-decisions" role="list">
+              {DECISIONS.slice(0, 4).map((d, i) => (
+                <Decision key={d.h} d={d} i={i} />
+              ))}
+            </ul>
+            <div className="tl-figs tl-figs--wide" data-rv>
+              <Browser
+                shot="en-quotes-1536"
+                alt="Choose and buy at 1536 px: quote cards led by price, insured value, repair type and excess, with Lowest price and Takaful tags"
+                caption="Quotes, 1536 px"
+              />
+              <Phone shot="en-quotes-390" alt="Quote cards at 390 px with price, insured value, repair and excess, a Choose this plan button and a Compare box" caption="Quote cards, 390 px" />
+            </div>
+
+            <ul className="tl-decisions" role="list">
+              {DECISIONS.slice(4, 8).map((d, i) => (
+                <Decision key={d.h} d={d} i={i} />
+              ))}
+            </ul>
+            <div className="tl-figs tl-figs--wide" data-rv>
+              <Browser shot="en-compare-1536" alt="Compare plans popup at 1536 px: three insurers side by side, with an Only show differences option" caption="Compare popup, 1536 px" />
+              <Phone shot="en-explainer-390" alt="What is an excess? explainer at 390 px, with a worked example and a Got it button" caption="Plain-language explainer, 390 px" />
+            </div>
+
+            <ul className="tl-decisions" role="list">
+              {DECISIONS.slice(8).map((d, i) => (
+                <Decision key={d.h} d={d} i={i} />
+              ))}
+            </ul>
+            <div className="tl-figs tl-figs--flip" data-rv>
+              <Browser shot="en-next-1536" alt="Your policy is ready at 1536 px: What happens next, from policy paid to renewal" caption="What happens next, 1536 px" />
+              <Phone shot="en-declined-390" alt="Payment at 390 px after a declined card: Your bank declined this payment. You have not been charged." caption="Payment with the declined state, 390 px" />
+            </div>
+          </section>
+
+          {/* 05 Accessibility and Arabic */}
+          <section className="cs-sec" aria-labelledby="tl-a11y">
+            <SecHead n="05" id="tl-a11y">
+              Accessibility and Arabic
+            </SecHead>
+            <ul className="cs-points tl-points" data-rv>
+              {A11Y.map((a) => (
+                <li key={a}>{a}</li>
+              ))}
+            </ul>
+            <div className="tl-figs tl-figs--wide tl-figs--a11y" data-rv>
+              <Browser shot="ar-car-1536" lang="ar" alt="Your car at 1536 px in Arabic, with the layout mirrored right to left" caption="Your car in Arabic, 1536 px" />
+              <Phone shot="ar-quotes-390" lang="ar" alt="Quote cards at 390 px in Arabic, right to left" caption="Quotes in Arabic, 390 px" />
+            </div>
+          </section>
+
+          {/* 06 Outcome */}
+          <section className="cs-sec" aria-labelledby="tl-outcome">
+            <SecHead n="06" id="tl-outcome">
+              Outcome
+            </SecHead>
+            <p className="tl-lead" data-rv>
+              A working, bilingual prototype that anyone can try. It shows how I handle a regulated purchase journey end to end: comparison, extras, underwriting questions, payment, documents and the
+              steps after purchase. As a concept it has no usage data, and I have not tested it with users yet.
+            </p>
+          </section>
+
+          {/* 07 Next and learned */}
+          <div className="tl-close">
+            <section className="cs-sec" aria-labelledby="tl-next">
+              <SecHead n="07" id="tl-next">
+                What I would do next
+              </SecHead>
+              <ul className="cs-points" data-rv>
+                <li>Test the three-step journey with a small group of UAE drivers on their phones</li>
+                <li>Compare Direction A and Direction B with real tasks, not only design reasoning</li>
+              </ul>
+            </section>
+            <section className="cs-sec" aria-labelledby="tl-learned">
+              <SecHead n="08" id="tl-learned">
+                What I learned
+              </SecHead>
+              <p className="tl-lead tl-lead--flush" data-rv>
+                Fewer steps only help if the last one is strong. Putting every decision on one growing page shortened the journey, but it made the review step the place where trust is won, so I designed it
+                to show everything in one view before payment.
+              </p>
+            </section>
+          </div>
+
+          {/* Call to action */}
+          <div className="cs-thanks tl-cta on-navy" data-rv>
+            <Arcs />
+            <div className="cs-thanks-copy">
+              <p className="tl-cta-notice">{NOTICE}</p>
+              <p className="tl-hero-cta">
+                <ProtoLink />
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </>
+  );
+}

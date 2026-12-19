@@ -56,6 +56,8 @@
 @media (min-width:1024px){.cs-sec{padding-top:128px}}
 .cs-sec-head{position:relative;display:flex;align-items:flex-end;gap:16px;margin-bottom:40px;min-height:88px}
 @media (min-width:1024px){.cs-sec-head{margin-bottom:56px;min-height:128px}}
+/* Decorative watermark: the digits come from data-n in CSS, so they are not page text (WCAG 1.4.3 exempts pure decoration). */
+.cs-num::before{content:attr(data-n)}
 .cs-num{position:absolute;left:-4px;bottom:-12px;font:800 clamp(5.5rem,3.5rem + 7vw,10rem)/1 var(--font-body);letter-spacing:-.06em;color:rgba(22,21,19,.06);pointer-events:none;user-select:none}
 .cs-h2{position:relative;margin:0;padding-left:clamp(40px,4vw,72px);font:800 clamp(2rem,1.25rem + 2.6vw,3.5rem)/1.06 var(--font-body);letter-spacing:-.03em;color:var(--ink);text-wrap:balance}
 .cs-h3{margin:12px 0 0;font:800 clamp(1.5rem,1.2rem + 1vw,2rem)/1.15 var(--font-body);letter-spacing:-.02em;color:var(--ink);text-wrap:balance}

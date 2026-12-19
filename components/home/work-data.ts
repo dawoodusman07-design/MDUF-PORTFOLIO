@@ -76,6 +76,9 @@ export type WorkCard =
       shot: { base: string; widths: [number, number]; width: number; height: number; alt: string; caption: string };
       href: string;
       cta: string;
+      /* Optional case study on this site: becomes the card's main link; the prototype link stays beside it. */
+      caseHref?: string;
+      caseCta?: string;
     }
   | {
       id: string;
@@ -202,6 +205,8 @@ export const WORK_CARDS: WorkCard[] = [
     },
     href: "https://tilo-car-insurance.dawoodusman07.workers.dev/",
     cta: "Open prototype",
+    caseHref: "/case-study/tilo/",
+    caseCta: "Read case study",
   },
   {
     id: "motion",
