@@ -4,6 +4,8 @@
    - the Google Search Console file, served with a 200 at its .html path;
    - POST /api/ask, the "Ask about my work" assistant (stage 3.11), grounded
      only in worker/assistant-facts.md and run on Workers AI.
+     It answers only while vars.ASSISTANT_ENABLED is "true" in wrangler.jsonc;
+     otherwise every /api/* path returns 404.
 
    The assistant code below is ported unchanged from the old site's
    src/worker.js (branch ai-assistant, PR #7). Rules it enforces:
@@ -31,7 +33,7 @@ const DAILY_LIMIT = 60;
 const CONTACT = "email Dawoodusman07@gmail.com or message him on WhatsApp";
 
 const FALLBACK =
-  "I cannot answer right now. Please " + CONTACT + " — the WhatsApp link is in the footer.";
+  "I cannot answer right now. Please " + CONTACT + " — the WhatsApp link is in the header and the \"Get in touch\" section.";
 const TOO_MANY =
   "That is a lot of questions for one visit. Please " +
   CONTACT +
@@ -103,6 +105,8 @@ Rules you must follow without exception:
 10. The same limit applies to InsuranceMarket.ae, HolidayMarket.ae and CreditMarket.ae: he designed the pages and journeys named in the facts, not the whole site. Say which journeys or pages he designed, never "he designed CreditMarket.ae" or any wording that claims a whole site. The myAlfred app is the only whole product he designed.
 
 11. When an answer covers both the myAlfred app and the myAlfred website, use two separate sentences, one for each, and never join them with "and". Use this shape: "He designed the whole myAlfred mobile app. On the myAlfred website he designed the home page, the insurance product pages, and the Rewards and AlfredCoins pages."
+
+12. When the APPROVED FACTS give a link for what the visitor asks about, write the full URL in plain text. Never refer to "the provided link" or "the link on the site" instead.
 
 APPROVED FACTS
 <facts>
@@ -229,7 +233,9 @@ export default {
       const res = await env.ASSETS.fetch(new URL(GOOGLE_FILE.slice(0, -5), url));
       return new Response(res.body, { status: res.status, headers: res.headers });
     }
-    if (url.pathname === "/api/ask") return handleAsk(request, env);
+    // The on/off switch: vars.ASSISTANT_ENABLED in wrangler.jsonc. Anything but
+    // "true" answers 404, so the model cannot be called while the chat is hidden.
+    if (url.pathname === "/api/ask" && env.ASSISTANT_ENABLED === "true") return handleAsk(request, env);
     if (url.pathname.startsWith("/api/")) return json({ error: "Not found." }, 404);
     return env.ASSETS.fetch(request);
   },

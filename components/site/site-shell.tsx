@@ -14,7 +14,10 @@ import { AssistantLoader } from "./assistant-loader";
 
   "Ask about my work" (stage 3.11) is mounted here once, so it is on every page;
   AssistantLoader loads it after the page has loaded and the browser is idle.
+  It renders only when vars.ASSISTANT_ENABLED is "true" in wrangler.jsonc
+  (read at build time by next.config.ts); otherwise no chat code is requested.
 */
+const ASSISTANT_ON = process.env.NEXT_PUBLIC_ASSISTANT_ENABLED === "true";
 export function SiteShell({ children, home = false, current }: { children: React.ReactNode; home?: boolean; current?: string }) {
   return (
     <>
@@ -27,7 +30,7 @@ export function SiteShell({ children, home = false, current }: { children: React
         <SiteFooter home={home} />
       </div>
       <GridInspector />
-      <AssistantLoader />
+      {ASSISTANT_ON && <AssistantLoader />}
     </>
   );
 }

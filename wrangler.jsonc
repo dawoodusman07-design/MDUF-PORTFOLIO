@@ -13,6 +13,13 @@
     "run_worker_first": ["/google8cff7d4273918673.html", "/api/*"],
     "not_found_handling": "404-page"
   },
+  // The "Ask about my work" switch, default off. "true" turns on both the Worker
+  // route /api/ask and, at build time, the chat UI (next.config.ts reads this
+  // value into NEXT_PUBLIC_ASSISTANT_ENABLED). Anything else: /api/ask is 404
+  // and the site renders no launcher and requests no chat code.
+  "vars": {
+    "ASSISTANT_ENABLED": "false"
+  },
   "ai": {
     "binding": "AI"
   },

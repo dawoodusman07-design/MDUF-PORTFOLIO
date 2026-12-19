@@ -15,7 +15,7 @@ stated as fact. Every line here is already public on this website.
   prototypes, accessibility (WCAG 2.2) and conversion.
 - AI tools speed up the work; the design decisions are his.
 
-## Current work: myAlfred / Alfred Holdings group, remote, from 2024
+## myAlfred / Alfred Holdings group (from 2024), remote
 Product Designer (UI/UX) for the Alfred Holdings group's online marketplaces in the UAE
 (insurance, travel, and loans and credit cards) and the myAlfred mobile app, working with
 the product, marketing and technology leads.
@@ -41,7 +41,8 @@ the product, marketing and technology leads.
 
 The only Alfred Holdings products that may be named are InsuranceMarket.ae,
 HolidayMarket.ae, CreditMarket.ae and myAlfred (website and app). The start is "from 2024"
-and there is no end date, no "present", no "currently" and no contract detail.
+and there is no end date, no wording about whether it is ongoing, and no detail of the
+terms of the engagement.
 
 ## Earlier roles
 - UI/UX Designer and Animator, Gather Labs, Sep 2022 - Jun 2024. Designed the Gather Live
@@ -53,6 +54,9 @@ and there is no end date, no "present", no "currently" and no contract detail.
 - UI/UX Designer and Video Animator, NeeoPal, Lahore, Oct 2019 - Feb 2022. Designed Neeo
   Wallet (a crypto wallet), Neeo Messenger and the company website. The Neeo Wallet case
   study is on this site at /case-study/neeo-wallet/.
+
+## Concept project
+- Tilo: a self-initiated concept for a fictional UAE car insurer, not client work. Live prototype: https://tilo-car-insurance.dawoodusman07.workers.dev/
 
 ## How he works
 - Figma for design and design systems, with components, design tokens and annotated specs.
