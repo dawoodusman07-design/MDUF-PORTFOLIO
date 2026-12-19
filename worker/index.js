@@ -48,6 +48,13 @@ const NO_DETAIL =
 const OFF_LIMITS =
   /(salary|salaries|compensation|pay\s*(scale|range|expectation)|how much (do|would) you (charge|cost)|your (rate|rates|fee|fees|price|pricing|day rate|hourly)|expected pay|ctc|notice period|when can you (start|join)|joining date|start date|availability|available from|visa|sponsorship|relocat|reference(s)?\b|client(?:'s)? name|name (a|your|some|the) client|which clients|list .*clients)/i;
 
+/* Questions about the assistant itself (its model, maker or nature). Answered
+   here with a fixed reply, with no AI call, so no model name can leak. */
+const ABOUT_BOT =
+  /(\b(ai|language)\s+model\b|\bwhich\s+model\b|\bwhat\s+model\b|\bllm\b|are you (an? )?(ai|bot|robot|human|chatgpt|gpt|claude|gemini|llama)\b|who (made|built|created|trained|powers) you|what (powers|runs) you)/i;
+const BOT_REPLY =
+  "I am an AI assistant on Dawood's site. I answer short questions about his work from what is published here. For anything I cannot answer, please email Dawoodusman07@gmail.com.";
+
 /* Wording the brand rules do not allow about the Alfred Holdings work. A prompt
    rule is not enough, so these are removed from every answer before it is sent. */
 const SOFTEN = [
@@ -62,7 +69,7 @@ const SOFTEN = [
 /* If any of these reach an answer, the answer is thrown away. Nothing here is
    approved for publication. */
 const BANNED =
-  /(investmentmarket|investment (product|products|journey|journeys)|\bcrm\b|insurance wallet|expert advisory|\bEAM\b|6\+\s*years|six plus years|customer (portal|account area)|netlify|framer\.website|\bcontract\b|\bstaging\b|\bpreview\b|approved facts|facts file|the facts (provided|given|above|below)|system prompt|my instructions)/i;
+  /(investmentmarket|investment (product|products|journey|journeys)|\bcrm\b|insurance wallet|expert advisory|\bEAM\b|6\+\s*years|six plus years|customer (portal|account area)|netlify|framer\.website|\bcontract\b|\bstaging\b|\bpreview\b|\bfacts?\b|\bnot\s+(been\s+)?listed\b|n't\s+(been\s+)?listed\b|\bunlisted\b|system prompt|my instructions)/i;
 
 /* Overstatement about the myAlfred website, judged one sentence at a time.
    MERGED: the app and the website joined into one scope claim, or the website
@@ -207,6 +214,7 @@ async function handleAsk(request, env) {
   const question = cleanQuestion(body && body.question);
   if (!question) return json({ error: NOT_A_QUESTION }, 400);
   if (OFF_LIMITS.test(question)) return json({ answer: NO_DETAIL });
+  if (ABOUT_BOT.test(question)) return json({ answer: BOT_REPLY });
 
   let answer = "";
   try {
