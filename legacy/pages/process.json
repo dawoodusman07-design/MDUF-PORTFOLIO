@@ -1,12 +1,12 @@
 {
-  "title": "Design process | Muhammad Dawood Usman Farooq, product designer (UI/UX)",
+  "title": "Design process | Muhammad Dawood Usman Farooq",
   "description": "A 14-step end-to-end product design methodology combining Figma design systems and AI-assisted prototyping with Claude.",
   "canonical": "https://dawood-portfolio.dawoodusman07.workers.dev/process/",
   "robots": "index, follow, max-image-preview:large",
-  "ogTitle": "Design process | Muhammad Dawood Usman Farooq, product designer (UI/UX)",
+  "ogTitle": "Design process | Muhammad Dawood Usman Farooq",
   "ogDescription": "A 14-step end-to-end product design methodology combining Figma design systems and AI-assisted prototyping with Claude.",
   "ogUrl": "https://dawood-portfolio.dawoodusman07.workers.dev/process/",
-  "twitterTitle": "Design process | Muhammad Dawood Usman Farooq, product designer (UI/UX)",
+  "twitterTitle": "Design process | Muhammad Dawood Usman Farooq",
   "twitterDescription": "A 14-step end-to-end product design methodology combining Figma design systems and AI-assisted prototyping with Claude.",
   "jsonld": [
     {
@@ -30,6 +30,7 @@
         "Fintech UX",
         "Insurance UX",
         "Design systems",
+        "Accessibility",
         "Figma",
         "Working HTML prototypes",
         "AI-assisted design workflows",

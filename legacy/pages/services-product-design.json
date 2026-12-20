@@ -1,12 +1,12 @@
 {
-  "title": "Product Design (UI/UX) & Design Systems | Muhammad Dawood Usman Farooq",
+  "title": "Product design (UI/UX) & design systems | Muhammad Dawood",
   "description": "End-to-end UX/UI design for fintech, insurance, and SaaS teams: user flows, Figma design token systems, working HTML prototypes, and developer handoff.",
   "canonical": "https://dawood-portfolio.dawoodusman07.workers.dev/services/product-design/",
   "robots": "index, follow, max-image-preview:large",
-  "ogTitle": "Product Design (UI/UX) & Design Systems | Muhammad Dawood Usman Farooq",
+  "ogTitle": "Product design (UI/UX) & design systems | Muhammad Dawood",
   "ogDescription": "End-to-end UX/UI design for fintech, insurance, and SaaS teams: user flows, Figma design token systems, working HTML prototypes, and developer handoff.",
   "ogUrl": "https://dawood-portfolio.dawoodusman07.workers.dev/services/product-design/",
-  "twitterTitle": "Product Design (UI/UX) & Design Systems | Muhammad Dawood Usman Farooq",
+  "twitterTitle": "Product design (UI/UX) & design systems | Muhammad Dawood",
   "twitterDescription": "End-to-end UX/UI design for fintech, insurance, and SaaS teams: user flows, Figma design token systems, working HTML prototypes, and developer handoff.",
   "jsonld": [
     {
@@ -30,6 +30,7 @@
         "Fintech UX",
         "Insurance UX",
         "Design systems",
+        "Accessibility",
         "Figma",
         "Working HTML prototypes",
         "AI-assisted design workflows",

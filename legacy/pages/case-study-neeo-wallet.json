@@ -1,13 +1,13 @@
 {
-  "title": "Neeo Wallet Case Study — Muhammad Dawood, Product Designer (UI/UX)",
+  "title": "Neeo Wallet case study | Muhammad Dawood Usman Farooq",
   "description": "Neeo Wallet case study: UX and UI design for a mobile crypto wallet with several wallets, adding tokens, an in-app ETH/NEEO exchange and the BEEC teaser.",
   "canonical": "https://dawood-portfolio.dawoodusman07.workers.dev/case-study/neeo-wallet/",
   "robots": "index, follow, max-image-preview:large",
   "ogType": "article",
-  "ogTitle": "Neeo Wallet Case Study — Muhammad Dawood, Product Designer (UI/UX)",
+  "ogTitle": "Neeo Wallet case study | Muhammad Dawood Usman Farooq",
   "ogDescription": "UX and UI design for a mobile crypto wallet: several wallets, adding tokens, an in-app exchange for pairs such as ETH/NEEO, and the BEEC teaser.",
   "ogUrl": "https://dawood-portfolio.dawoodusman07.workers.dev/case-study/neeo-wallet/",
-  "twitterTitle": "Neeo Wallet Case Study — Muhammad Dawood, Product Designer (UI/UX)",
+  "twitterTitle": "Neeo Wallet case study | Muhammad Dawood Usman Farooq",
   "twitterDescription": "UX and UI design for a mobile crypto wallet: several wallets, adding tokens, an in-app exchange for pairs such as ETH/NEEO, and the BEEC teaser.",
   "jsonld": [
     {
@@ -31,6 +31,7 @@
         "Fintech UX",
         "Insurance UX",
         "Design systems",
+        "Accessibility",
         "Figma",
         "Working HTML prototypes",
         "AI-assisted design workflows",

@@ -1,12 +1,12 @@
 {
-  "title": "Work | Muhammad Dawood Usman Farooq, product designer (UI/UX)",
+  "title": "Work | Muhammad Dawood Usman Farooq, product designer",
   "description": "Live products of the Alfred Holdings group I have designed for through myAlfred L.L.C., plus the Neeo Wallet case study and motion work.",
   "canonical": "https://dawood-portfolio.dawoodusman07.workers.dev/work/",
   "robots": "index, follow, max-image-preview:large",
-  "ogTitle": "Work | Muhammad Dawood Usman Farooq, product designer (UI/UX)",
+  "ogTitle": "Work | Muhammad Dawood Usman Farooq, product designer",
   "ogDescription": "Live products of the Alfred Holdings group I have designed for through myAlfred L.L.C., plus the Neeo Wallet case study and motion work.",
   "ogUrl": "https://dawood-portfolio.dawoodusman07.workers.dev/work/",
-  "twitterTitle": "Work | Muhammad Dawood Usman Farooq, product designer (UI/UX)",
+  "twitterTitle": "Work | Muhammad Dawood Usman Farooq, product designer",
   "twitterDescription": "Live products of the Alfred Holdings group I have designed for through myAlfred L.L.C., plus the Neeo Wallet case study and motion work.",
   "jsonld": [
     {
@@ -30,6 +30,7 @@
         "Fintech UX",
         "Insurance UX",
         "Design systems",
+        "Accessibility",
         "Figma",
         "Working HTML prototypes",
         "AI-assisted design workflows",

@@ -1,12 +1,12 @@
 {
-  "title": "Motion & video craft | Muhammad Dawood Usman Farooq, product designer (UI/UX)",
+  "title": "Motion & video craft | Muhammad Dawood Usman Farooq",
   "description": "Selected motion graphics, Lottie animations, explainer videos, promotional videos and event edits.",
   "canonical": "https://dawood-portfolio.dawoodusman07.workers.dev/motion/",
   "robots": "index, follow, max-image-preview:large",
-  "ogTitle": "Motion & video craft | Muhammad Dawood Usman Farooq, product designer (UI/UX)",
+  "ogTitle": "Motion & video craft | Muhammad Dawood Usman Farooq",
   "ogDescription": "Selected motion graphics, Lottie animations, explainer videos, promotional videos and event edits.",
   "ogUrl": "https://dawood-portfolio.dawoodusman07.workers.dev/motion/",
-  "twitterTitle": "Motion & video craft | Muhammad Dawood Usman Farooq, product designer (UI/UX)",
+  "twitterTitle": "Motion & video craft | Muhammad Dawood Usman Farooq",
   "twitterDescription": "Selected motion graphics, Lottie animations, explainer videos, promotional videos and event edits.",
   "jsonld": [
     {
@@ -30,6 +30,7 @@
         "Fintech UX",
         "Insurance UX",
         "Design systems",
+        "Accessibility",
         "Figma",
         "Working HTML prototypes",
         "AI-assisted design workflows",
