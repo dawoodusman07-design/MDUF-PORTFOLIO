@@ -1,0 +1,73 @@
+{
+  "title": "Tilo car insurance case study | Muhammad Dawood",
+  "description": "Tilo case study: a self-initiated car insurance concept for a fictional UAE insurer, from quote to purchase, in English and Arabic, with a live prototype.",
+  "canonical": "https://dawood-portfolio.dawoodusman07.workers.dev/case-study/tilo/",
+  "robots": "index, follow, max-image-preview:large",
+  "ogType": "article",
+  "ogTitle": "Tilo car insurance case study | Muhammad Dawood",
+  "ogDescription": "A self-initiated car insurance concept for a fictional UAE insurer, from quote to purchase, in English and Arabic. Brand, content and data are fictional.",
+  "ogUrl": "https://dawood-portfolio.dawoodusman07.workers.dev/case-study/tilo/",
+  "twitterTitle": "Tilo car insurance case study | Muhammad Dawood",
+  "twitterDescription": "A self-initiated car insurance concept for a fictional UAE insurer, from quote to purchase, in English and Arabic. Brand, content and data are fictional.",
+  "jsonld": [
+    {
+      "@context": "https://schema.org",
+      "@type": "CreativeWork",
+      "name": "Tilo: car insurance, from quote to purchase",
+      "description": "A self-initiated concept for a fictional UAE car insurer, designed and prototyped from the first question about the car to an issued policy, in English and Arabic.",
+      "url": "https://dawood-portfolio.dawoodusman07.workers.dev/case-study/tilo/",
+      "inLanguage": "en",
+      "genre": "UX case study",
+      "isFamilyFriendly": true,
+      "author": {
+        "@type": "Person",
+        "name": "Muhammad Dawood Usman Farooq",
+        "url": "https://dawood-portfolio.dawoodusman07.workers.dev/"
+      },
+      "workExample": {
+        "@type": "WebSite",
+        "name": "Tilo car insurance prototype",
+        "url": "https://tilo-car-insurance.dawoodusman07.workers.dev/",
+        "inLanguage": [
+          "en",
+          "ar"
+        ]
+      }
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Muhammad Dawood Usman Farooq",
+      "alternateName": "Dawood",
+      "jobTitle": "Product Designer (UI/UX)",
+      "description": "Product designer (UI/UX) in Lahore, Pakistan, with 7+ years designing web and mobile journeys, design systems and conversion improvements for fintech and insurance. Working remotely with teams worldwide.",
+      "url": "https://dawood-portfolio.dawoodusman07.workers.dev/",
+      "image": "https://dawood-portfolio.dawoodusman07.workers.dev/images/og-image.png",
+      "email": "mailto:dawoodusman07@gmail.com",
+      "sameAs": [
+        "https://www.linkedin.com/in/muhammad-dawood-usman-farooq",
+        "https://www.behance.net/dawoodusman"
+      ],
+      "knowsAbout": [
+        "Product design",
+        "UX design",
+        "UI design",
+        "Fintech UX",
+        "Insurance UX",
+        "Design systems",
+        "Accessibility",
+        "Figma",
+        "Working HTML prototypes",
+        "AI-assisted design workflows",
+        "Conversion rate optimisation",
+        "Mobile app UX",
+        "Lottie animation"
+      ],
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Lahore",
+        "addressCountry": "PK"
+      }
+    }
+  ]
+}

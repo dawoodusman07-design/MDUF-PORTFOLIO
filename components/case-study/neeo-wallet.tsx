@@ -48,9 +48,7 @@ function Phone({ shot, alt, caption, eager, sizes, className = "" }: { shot: Sho
 function SecHead({ n, id, children }: { n: string; id: string; children: ReactNode }) {
   return (
     <div className="cs-sec-head" data-rv>
-      <span className="cs-num" aria-hidden="true">
-        {n}
-      </span>
+      <span className="cs-num" data-n={n} aria-hidden="true" />
       <h2 id={id} className="cs-h2">
         {children}
       </h2>

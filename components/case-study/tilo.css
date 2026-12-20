@@ -1,0 +1,100 @@
+/*
+  /case-study/tilo/ (Stage 3.12). Builds on case-study.css (Neeo Wallet): same
+  navy hero, cream body, section heads and phone frame. Adds a browser frame for
+  the 1536 px captures. 8 pt spacing; widths in em, not ch, so a fallback font
+  never re-wraps text (stage 3.10).
+*/
+
+/* ---------- Hero ---------- */
+.tl-hero-grid{position:relative;display:grid;gap:48px;align-items:center}
+@media (min-width:1024px){.tl-hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px}}
+.tl-title{margin:0;max-width:13em;font:800 clamp(2.5rem,1.6rem + 3.6vw,4.5rem)/1.02 var(--font-body);letter-spacing:-.035em;color:var(--on-navy);text-wrap:balance}
+.tl-intro{max-width:30em}
+.tl-notice{margin:24px 0 0;max-width:32em;padding:16px 24px;border-radius:16px;background:rgba(247,148,29,.1);box-shadow:inset 0 0 0 1px rgba(247,148,29,.35)}
+.tl-notice p{margin:0;font:500 1rem/1.6 var(--font-body);color:var(--on-navy)}
+.tl-hero-cta{margin:32px 0 0}
+.tl-proto-btn{margin-top:0}
+.tl-proto-btn:hover svg{transform:translate(2px,-2px)}
+.tl-hero-art{position:relative}
+.tl-hero-art .tl-browser figcaption{color:var(--slate-300)}
+
+/* ---------- Browser frame (1536 px captures) ---------- */
+.tl-browser{margin:0;min-width:0}
+.tl-browser-frame{overflow:hidden;border-radius:16px;background:#fff;box-shadow:0 0 0 1px rgba(10,22,40,.12),0 24px 48px -24px rgba(6,14,26,.45)}
+.on-navy .tl-browser-frame{box-shadow:0 0 0 1px rgba(255,255,255,.16),0 32px 64px -24px rgba(0,0,0,.6)}
+.tl-browser-bar{display:flex;gap:6px;padding:10px 12px;background:#EDE8DC}
+.tl-browser-bar i{width:10px;height:10px;border-radius:50%;background:#CFC7B3}
+.tl-browser img{display:block;width:100%;height:auto}
+.tl-browser figcaption,.tl-phone figcaption{margin-top:12px;font:600 .875rem/1.4 var(--font-body);color:var(--ink-muted)}
+.tl-browser figcaption{text-align:start}
+.tl-phone{max-width:280px}
+
+/* ---------- Body ---------- */
+.tl-glance{margin-top:48px;padding:24px;border-radius:24px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)}
+@media (min-width:1024px){.tl-glance{margin-top:64px;padding:32px 40px}}
+.tl-glance ul{display:grid;gap:12px;margin:16px 0 0;padding:0;list-style:none}
+@media (min-width:768px){.tl-glance ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 40px}}
+@media (min-width:1440px){.tl-glance ul{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tl-glance li{line-height:1.6;color:#3F3A35}
+.tl-glance strong{color:var(--ink)}
+
+.tl-lead{margin:0;max-width:40em;font:500 clamp(1.125rem,1rem + .4vw,1.3125rem)/1.6 var(--font-body);color:var(--ink)}
+.tl-lead--flush{max-width:none}
+
+.tl-questions{display:grid;gap:16px;margin:32px 0 0;padding:0;list-style:none}
+@media (min-width:768px){.tl-questions{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}}
+.tl-questions li{position:relative;padding:24px 24px 24px 64px;border-radius:24px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);
+  font:700 1.125rem/1.45 var(--font-body);color:var(--ink)}
+.tl-questions li::before{content:"?";position:absolute;left:24px;top:22px;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;
+  background:var(--accent);color:var(--navy-950);font:800 1rem/1 var(--font-body)}
+
+.tl-pair{display:flex;justify-content:center;gap:16px}
+.tl-pair .tl-phone{max-width:min(42vw,260px)}
+.tl-pair .tl-phone:last-child{margin-top:48px}
+.tl-pair figcaption{text-align:center}
+
+/* Process: a real sequence, so it keeps its numbers. */
+.tl-process{display:grid;gap:16px;margin:0;padding:0;list-style:none}
+@media (min-width:1024px){.tl-process{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}}
+.tl-process li{display:flex;gap:16px;align-items:flex-start;padding:24px;border-radius:24px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)}
+@media (min-width:1024px){.tl-process li{padding:32px}}
+.tl-process p{margin:0;line-height:1.7;color:#3F3A35}
+.tl-process strong{display:block;margin-bottom:4px;font-size:1.125rem;color:var(--ink)}
+.tl-step-n{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--navy-900);color:var(--on-navy);font:800 1rem/1 var(--font-body)}
+
+/* Key decisions: cards, then the screens that show them. */
+.tl-decisions{display:grid;gap:16px;margin:0;padding:0;list-style:none}
+@media (min-width:768px){.tl-decisions{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}}
+.tl-decisions + .tl-figs{margin-top:48px}
+.tl-figs + .tl-decisions{margin-top:80px}
+@media (min-width:1024px){.tl-figs + .tl-decisions{margin-top:112px}}
+.tl-decision{padding:24px;border-radius:24px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)}
+@media (min-width:1024px){.tl-decision{padding:32px}}
+.tl-decision p{margin:0;line-height:1.7;color:#3F3A35}
+.tl-decision strong{color:var(--ink)}
+
+.tl-figs{display:grid;gap:32px;align-items:end}
+.tl-figs .tl-phone{margin-inline:auto;max-width:min(64vw,280px)}
+@media (min-width:1024px){
+  .tl-figs--wide,.tl-figs--flip{grid-template-columns:minmax(0,1fr) 260px;gap:48px}
+  .tl-figs--flip{grid-template-columns:260px minmax(0,1fr)}
+  .tl-figs--flip .tl-browser{order:2}
+  .tl-figs .tl-phone{max-width:none;margin:0}
+}
+.tl-points{margin:0}
+@media (min-width:1024px){.tl-points{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 48px}}
+.tl-figs--a11y{margin-top:48px}
+
+@media (min-width:1024px){.tl-close{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:64px}}
+
+/* Call to action */
+.tl-cta{grid-template-columns:1fr}
+@media (min-width:1024px){.tl-cta{grid-template-columns:1fr}}
+.tl-cta-notice{margin:0;max-width:40em;font:500 clamp(1.0625rem,1rem + .3vw,1.25rem)/1.6 var(--font-body);color:var(--on-navy)}
+.tl-cta .tl-hero-cta{margin-top:24px}
+
+/* Hover: screens lift slightly (motion on, fine pointers only). */
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  html:not([data-motion="paused"]) .tl-figs .cs-phone-screen,html:not([data-motion="paused"]) .tl-pair .cs-phone-screen{transition:translate .45s var(--ease-out)}
+  html:not([data-motion="paused"]) .tl-figs .tl-phone:hover .cs-phone-screen,html:not([data-motion="paused"]) .tl-pair .tl-phone:hover .cs-phone-screen{translate:0 -8px}
+}

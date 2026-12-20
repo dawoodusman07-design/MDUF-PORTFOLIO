@@ -283,7 +283,7 @@ export function WorkCardView({ c, index, level = 3 }: { c: WorkCard; index: numb
   if (c.kind === "concept") {
     const { shot } = c;
     return (
-      <article className="hp-card hp-card--concept" data-cursor="Open">
+      <article className="hp-card hp-card--concept" data-cursor={c.caseHref ? "View case" : "Open"}>
         <div className="hp-card-art hp-card-art--shots">
           <figure className="hp-mock hp-mock--browser">
             <div className="hp-mock-stage">
@@ -318,8 +318,15 @@ export function WorkCardView({ c, index, level = 3 }: { c: WorkCard; index: numb
           <p className="hp-card-text">{c.body}</p>
         </div>
         <p className="hp-card-links">
+          {c.caseHref && (
+            <a className="hp-card-main hp-link" href={c.caseHref}>
+              {c.caseCta}
+              <span className="sr-only">: {c.title}</span>
+              <ArrowRight aria-hidden="true" />
+            </a>
+          )}
           <a
-            className="hp-card-main hp-link"
+            className={c.caseHref ? "hp-link hp-link--quiet" : "hp-card-main hp-link"}
             href={c.href}
             target="_blank"
             rel="noopener noreferrer"
