@@ -16,9 +16,9 @@ stated as fact. Every line here is already public on this website.
 - AI tools speed up the work; the design decisions are his.
 
 ## myAlfred / Alfred Holdings group (from 2024), remote
-Product Designer (UI/UX) for the Alfred Holdings group's online marketplaces in the UAE
-(insurance, travel, and loans and credit cards) and the myAlfred mobile app, working with
-the product, marketing and technology leads.
+From 2024, Dawood has worked as a Product Designer (UI/UX) for the Alfred Holdings group's
+online marketplaces in the UAE (insurance, travel, and loans and credit cards) and the
+myAlfred mobile app, with the product, marketing and technology leads.
 - InsuranceMarket.ae (online insurance marketplace): designed the business, car, travel,
   savings and cyber insurance journeys.
 - myAlfred app (the mobile app on Google Play and the App Store): designed the whole app,
