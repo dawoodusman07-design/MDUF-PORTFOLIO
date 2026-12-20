@@ -13,7 +13,7 @@
 .sv-receive li p span{font-weight:400;color:#4A4540}
 @media (min-width:768px){.sv-receive-wide{grid-column:1 / -1}}
 
-.sv-lead{margin-top:16px;max-width:62ch}
+.sv-lead{margin-top:16px;max-width:45.384em}
 .sv-steps{display:grid;gap:16px;margin:40px 0 0;padding:0;list-style:none}
 @media (min-width:768px){.sv-steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}}
 @media (min-width:1024px){.sv-steps{margin-top:56px}}

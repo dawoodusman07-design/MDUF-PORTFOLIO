@@ -12,6 +12,7 @@ import "@/components/status/status.css";
 */
 export const metadata: Metadata = {
   title: "Message sent | Muhammad Dawood Usman Farooq",
+  description: "Your message to Muhammad Dawood Usman Farooq has been sent.",
   robots: { index: false },
 };
 

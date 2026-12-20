@@ -5,8 +5,11 @@
 .pg-hero.hp-panel{margin-top:0;padding:48px 0 56px}
 @media (min-width:768px){.pg-hero.hp-panel{margin-top:0;padding:72px 0 80px}}
 @media (min-width:1024px){.pg-hero.hp-panel{padding:96px 0 104px}}
-.pg-title{margin:0;max-width:18ch;font:800 clamp(2.25rem,1.4rem + 3.4vw,4.5rem)/1.04 var(--font-body);letter-spacing:-.035em;color:var(--on-navy);text-wrap:balance}
-.pg-lead{margin:24px 0 0;max-width:60ch;font-size:1.0625rem;line-height:1.65;color:var(--slate-300)}
+/* Max widths are in em, not ch (stage 3.10): ch is the width of the font's "0", so it changed
+   with the fallback font and re-wrapped titles when the web font arrived. Values = the old
+   ch width in Plus Jakarta Sans ("0" = .732em at 400, .724em at 500, .7em at 800). */
+.pg-title{margin:0;max-width:12.6em;font:800 clamp(2.25rem,1.4rem + 3.4vw,4.5rem)/1.04 var(--font-body);letter-spacing:-.035em;color:var(--on-navy);text-wrap:balance}
+.pg-lead{margin:24px 0 0;max-width:43.92em;font-size:1.0625rem;line-height:1.65;color:var(--slate-300)}
 @media (min-width:768px){.pg-lead{font-size:1.125rem}}
 
 .pg-section.hp-panel{padding:56px 0}

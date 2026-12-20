@@ -17,6 +17,14 @@ export const jakarta = localFont({
      with 1% to spare) and moved the whole page by about 75px (CLS 0.15-0.21). */
   display: "optional",
   preload: true,
+  /* Stage 3.10 tested going back to "swap" with the fallback below: on a slow
+     first visit (400 kbps) /motion/ at 390 still shifted by CLS 0.142, because a
+     line that wraps one word differently moves everything under it. So "optional"
+     stays; the fallback makes that slow first view look close to the final page.
+     Our own metric-matched fallback (app/globals.css, "Jakarta Fallback"):
+     one face per weight, regular weights on Arial, 600-800 on Arial Bold. */
+  adjustFontFallback: false,
+  fallback: ["Jakarta Fallback"],
 });
 
 export const caveat = localFont({

@@ -1,12 +1,12 @@
 {
-  "title": "CV — Muhammad Dawood Usman Farooq | Product Designer (UI/UX)",
+  "title": "CV | Muhammad Dawood Usman Farooq, product designer (UI/UX)",
   "description": "Curriculum Vitae of Muhammad Dawood Usman Farooq, Product Designer (UI/UX) with 7+ years in fintech and insurance.",
   "canonical": "https://dawood-portfolio.dawoodusman07.workers.dev/cv/",
   "robots": "index, follow, max-image-preview:large",
-  "ogTitle": "CV — Muhammad Dawood Usman Farooq | Product Designer (UI/UX)",
+  "ogTitle": "CV | Muhammad Dawood Usman Farooq, product designer (UI/UX)",
   "ogDescription": "Curriculum Vitae of Muhammad Dawood Usman Farooq, Product Designer (UI/UX) with 7+ years in fintech and insurance.",
   "ogUrl": "https://dawood-portfolio.dawoodusman07.workers.dev/cv/",
-  "twitterTitle": "CV — Muhammad Dawood Usman Farooq | Product Designer (UI/UX)",
+  "twitterTitle": "CV | Muhammad Dawood Usman Farooq, product designer (UI/UX)",
   "twitterDescription": "Curriculum Vitae of Muhammad Dawood Usman Farooq, Product Designer (UI/UX) with 7+ years in fintech and insurance.",
   "jsonld": [
     {
@@ -30,6 +30,7 @@
         "Fintech UX",
         "Insurance UX",
         "Design systems",
+        "Accessibility",
         "Figma",
         "Working HTML prototypes",
         "AI-assisted design workflows",

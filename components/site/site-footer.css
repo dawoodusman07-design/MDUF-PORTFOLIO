@@ -39,5 +39,5 @@
 html:not(.js) .hp-footer-motion{display:none} /* needs JavaScript */
 .hp-footer-bottom{display:grid;gap:12px;padding-top:24px;font-size:.875rem;line-height:1.6}
 @media (min-width:1024px){.hp-footer-bottom{grid-template-columns:minmax(0,1fr) auto;gap:48px}}
-.hp-footer-bottom p{margin:0;max-width:72ch}
+.hp-footer-bottom p{margin:0;max-width:52.704em}
 

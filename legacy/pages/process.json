@@ -1,13 +1,13 @@
 {
-  "title": "Design process | Muhammad Dawood Usman Farooq, product designer (UI/UX)",
-  "description": "A 14-step end-to-end product design methodology combining Figma design systems and Claude AI prototyping workflows.",
+  "title": "Design process | Muhammad Dawood Usman Farooq",
+  "description": "A 14-step end-to-end product design methodology combining Figma design systems and AI-assisted prototyping with Claude.",
   "canonical": "https://dawood-portfolio.dawoodusman07.workers.dev/process/",
   "robots": "index, follow, max-image-preview:large",
-  "ogTitle": "Design process | Muhammad Dawood Usman Farooq, product designer (UI/UX)",
-  "ogDescription": "A 14-step end-to-end product design methodology combining Figma design systems and Claude AI prototyping workflows.",
+  "ogTitle": "Design process | Muhammad Dawood Usman Farooq",
+  "ogDescription": "A 14-step end-to-end product design methodology combining Figma design systems and AI-assisted prototyping with Claude.",
   "ogUrl": "https://dawood-portfolio.dawoodusman07.workers.dev/process/",
-  "twitterTitle": "Design process | Muhammad Dawood Usman Farooq, product designer (UI/UX)",
-  "twitterDescription": "A 14-step end-to-end product design methodology combining Figma design systems and Claude AI prototyping workflows.",
+  "twitterTitle": "Design process | Muhammad Dawood Usman Farooq",
+  "twitterDescription": "A 14-step end-to-end product design methodology combining Figma design systems and AI-assisted prototyping with Claude.",
   "jsonld": [
     {
       "@context": "https://schema.org",
@@ -30,6 +30,7 @@
         "Fintech UX",
         "Insurance UX",
         "Design systems",
+        "Accessibility",
         "Figma",
         "Working HTML prototypes",
         "AI-assisted design workflows",
@@ -53,7 +54,7 @@
       "@context": "https://schema.org",
       "@type": "HowTo",
       "name": "Figma + Claude AI Design & Prototyping Process",
-      "description": "A 14-step end-to-end design methodology combining Figma design systems and Claude AI prototyping workflows.",
+      "description": "A 14-step end-to-end design methodology combining Figma design systems and AI-assisted prototyping with Claude.",
       "step": [
         {
           "@type": "HowToStep",
