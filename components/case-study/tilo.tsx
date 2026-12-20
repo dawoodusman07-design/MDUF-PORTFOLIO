@@ -135,11 +135,11 @@ const DECISIONS: { h: string; p: ReactNode }[] = [
   { h: "Help with the car value.", p: "The prototype shows an estimated range for the chosen model and year, and the field stays editable." },
   {
     h: "Compare what matters.",
-    p: "Quotes lead with price, repair type and excess. Tags mark the lowest price, the lowest excess and the most cover, so the trade-off is visible at a glance. On wide screens the quotes form one comparison table; on smaller screens they become cards.",
+    p: "Quotes lead with price, repair type and excess. Tags mark the lowest price, the most cover and Takaful plans. Quotes can also be sorted by lowest excess. Quotes appear as cards at every screen width. A Compare view puts chosen quotes side by side in a table.",
   },
   { h: "Compare up to three plans", p: "side by side, with plan details one tap away." },
   { h: "Plain-language explainers", p: "for excess, agency repair, insured value and takaful, placed where people make the choice." },
-  { h: "No silent gaps.", p: <>Insurers that cannot quote are listed under &ldquo;Not available for you&rdquo; instead of disappearing.</> },
+  { h: "No silent gaps.", p: <>When an insurer can&rsquo;t quote for an answer, such as a non-GCC car, it is listed under &ldquo;Not available for you&rdquo; instead of disappearing.</> },
   {
     h: "Check before paying.",
     p: "The review step says why: wrong details can make a claim harder later. The car and driver details an insurer needs to issue the policy come after a plan is chosen, followed by the key facts and a declaration.",
