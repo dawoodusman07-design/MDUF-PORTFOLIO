@@ -1,3 +1,4 @@
+@import "./card-lines.css"; /* reserved line counts, home carousel on phones; part of this file so it adds no request */
 /*
   Home sections after the hero (Stage 2). Large rounded panels on a navy-950
   stage, alternating navy and cream. 8pt spacing; breakpoints 390 / 768 / 1024 /
