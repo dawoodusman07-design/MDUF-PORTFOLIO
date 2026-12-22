@@ -34,7 +34,6 @@
 @media (min-width:1024px){.pr-phase + .pr-phase{margin-top:96px}}
 .pr-phase-head{margin-bottom:24px}
 .pr-kicker{margin:0 0 8px;font:600 .875rem/1.4 var(--font-body);color:var(--accent-ink)}
-.pr-phase-name{margin:0;font:800 clamp(1.75rem,1.3rem + 1.6vw,2.75rem)/1.1 var(--font-body);letter-spacing:-.025em;color:var(--ink)}
 .pr-phase-label{margin:8px 0 0;font-size:1.0625rem;line-height:1.5;color:#4A4540}
 
 .pr-steps{display:grid;gap:16px;margin:0;padding:0;list-style:none}
@@ -42,8 +41,7 @@
 @media (min-width:768px){.pr-step{gap:32px;padding:32px}}
 .pr-num{font:800 2rem/1 var(--font-body);letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--accent-ink)}
 @media (min-width:768px){.pr-num{font-size:2.75rem}}
-.pr-step-title{margin:4px 0 16px;font:800 1.25rem/1.3 var(--font-body);letter-spacing:-.01em;color:var(--ink)}
-@media (min-width:768px){.pr-step-title{font-size:1.375rem}}
+.pr-step-title{margin:4px 0 16px}
 .pr-dl{display:grid;gap:16px;margin:0}
 @media (min-width:768px){.pr-dl{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px}}
 .pr-dl dt{margin:0 0 4px;font:700 .75rem/1.4 var(--font-body);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-muted)}

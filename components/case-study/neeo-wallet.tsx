@@ -203,7 +203,7 @@ export function NeeoWalletCaseStudy() {
                 { h: "BEEC", items: ["Project introduction", "Coming soon state", "Fourth tab in the bottom bar"] },
               ].map((b, i) => (
                 <article key={b.h} className="cs-box" data-rv style={{ "--i": i } as CSSProperties}>
-                  <h3>{b.h}</h3>
+                  <h3 className="t-card">{b.h}</h3>
                   <ul>
                     {b.items.map((it) => (
                       <li key={it}>{it}</li>
@@ -359,7 +359,7 @@ export function NeeoWalletCaseStudy() {
                 { h: "Cards for holding, rows for trading", p: "Rounded cards give wallets weight. Compact rows keep long order lists easy to scan." },
               ].map((r, i) => (
                 <article key={r.h} data-rv style={{ "--i": i } as CSSProperties}>
-                  <h3>{r.h}</h3>
+                  <h3 className="t-card">{r.h}</h3>
                   <p>{r.p}</p>
                 </article>
               ))}
@@ -375,7 +375,7 @@ export function NeeoWalletCaseStudy() {
             <div className="cs-group">
               <div className="cs-copy" data-rv>
                 <p className="cs-label">Onboarding, wallets and tokens</p>
-                <h3 className="cs-h3">One promise, then wallets you can tell apart</h3>
+                <h3 className="t-large cs-h3">One promise, then wallets you can tell apart</h3>
                 <p className="cs-intro">The welcome screen says one thing: private keys and transactions stay safe. After that, each wallet is a card with its own colour.</p>
                 <ul className="cs-points">
                   <li>
@@ -408,7 +408,7 @@ export function NeeoWalletCaseStudy() {
             <div className="cs-group">
               <div className="cs-copy" data-rv>
                 <p className="cs-label">Exchange</p>
-                <h3 className="cs-h3">Trading without leaving the wallet</h3>
+                <h3 className="t-large cs-h3">Trading without leaving the wallet</h3>
                 <p className="cs-intro">The flow gets narrower at each step: find a pair, read the market, place a request.</p>
                 <ul className="cs-points">
                   <li>
@@ -432,7 +432,7 @@ export function NeeoWalletCaseStudy() {
             <div className="cs-group">
               <div className="cs-copy" data-rv>
                 <p className="cs-label">BEEC</p>
-                <h3 className="cs-h3">A teaser that explains itself</h3>
+                <h3 className="t-large cs-h3">A teaser that explains itself</h3>
                 <p className="cs-intro">BEEC gets its own tab. The screen says what the coin is, in two short paragraphs, and marks it as coming soon.</p>
                 <ul className="cs-points">
                   <li>
@@ -460,7 +460,7 @@ export function NeeoWalletCaseStudy() {
             <div className="cs-refine">
               {REFINE.map((r, i) => (
                 <article key={r.h} data-rv style={{ "--i": i % 3 } as CSSProperties}>
-                  <h3>{r.h}</h3>
+                  <h3 className="t-card">{r.h}</h3>
                   <p>{r.p}</p>
                 </article>
               ))}

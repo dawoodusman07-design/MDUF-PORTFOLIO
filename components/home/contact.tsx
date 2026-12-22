@@ -32,7 +32,7 @@ export function Contact() {
         </div>
 
         <aside className="hp-connect" aria-labelledby="connect-heading" data-rv>
-          <h3 id="connect-heading" className="hp-connect-title">
+          <h3 id="connect-heading" className="t-card hp-connect-title">
             Connect with Muhammad Dawood
           </h3>
           <ul className="hp-connect-list" role="list">

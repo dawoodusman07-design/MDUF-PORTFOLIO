@@ -106,7 +106,7 @@ export function ProductDesignPage() {
                 <span className="sv-num" aria-hidden="true">
                   {s.n}
                 </span>
-                <h3>{s.h}</h3>
+                <h3 className="t-card">{s.h}</h3>
                 <p>{s.p}</p>
                 <dl>
                   <div>

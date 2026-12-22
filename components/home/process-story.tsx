@@ -72,7 +72,7 @@ export function ProcessStory() {
                   <p className="hp-proc-kicker">
                     Phase {p.n} · Steps {p.range}
                   </p>
-                  <h3 id={`phase-${p.id}-h`} className="hp-proc-title">
+                  <h3 id={`phase-${p.id}-h`} className="t-large hp-proc-title">
                     {p.name}
                   </h3>
                   <p className="hp-proc-label">{p.label}</p>

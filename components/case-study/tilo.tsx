@@ -220,7 +220,7 @@ function Steps({ items, label, numbered = false }: { items: { h: string; p: stri
     <List className="tl-journey" role="list" tabIndex={0} aria-label={label}>
       {items.map((s, i) => (
         <li key={s.h}>
-          <h3>
+          <h3 className="t-card">
             {numbered && `${i + 1}. `}
             {s.h}
           </h3>
@@ -348,7 +348,7 @@ export function TiloCaseStudy() {
             <dl>
               {SUMMARY.map(([k, v]) => (
                 <div key={k}>
-                  <dt>{k}</dt>
+                  <dt className="t-card">{k}</dt>
                   <dd>{v}</dd>
                 </div>
               ))}
@@ -432,12 +432,12 @@ export function TiloCaseStudy() {
               ))}
             </ol>
 
-            <h3 className="tl-sub" data-rv>
+            <h3 className="t-large tl-sub" data-rv>
               First version and current version
             </h3>
             {COMPARE.map((c) => (
               <div key={c.h} className="tl-compare" data-rv>
-                <h4>{c.h}</h4>
+                <h4 className="t-card">{c.h}</h4>
                 <p>{c.p}</p>
                 <div className="tl-figs tl-figs--even">
                   <Browser shot={c.first} sizes="(min-width: 1024px) 600px, 92vw" alt={c.firstAlt} caption="First version" />
@@ -483,7 +483,7 @@ export function TiloCaseStudy() {
             {GROUPS.map((g) => (
               <div key={g.h} className="tl-group" data-rv>
                 <div>
-                  <h3>{g.h}</h3>
+                  <h3 className="t-large">{g.h}</h3>
                   <ul role="list">
                     {g.items.map((n) => (
                       <li key={n}>

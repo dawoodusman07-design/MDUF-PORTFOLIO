@@ -66,7 +66,6 @@
 @media (min-width:1024px){.tl-short{margin-top:64px}}
 .tl-short dl{display:grid;gap:24px;margin:16px 0 0}
 @media (min-width:768px){.tl-short dl{grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}}
-.tl-short dt{font:700 1.25rem/1.4 var(--font-body);color:var(--ink)}
 .tl-short dd{margin:8px 0 0;font-size:1.125rem;line-height:1.6;color:#3F3A35}
 .tl-short nav ul{display:flex;flex-wrap:wrap;gap:8px 24px;margin:32px 0 0;padding:0;list-style:none}
 .tl-short nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--accent-ink);text-decoration:underline;text-underline-offset:4px}
@@ -79,7 +78,6 @@
 @media (min-width:1024px){.tl-group{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:64px;align-items:center}
   .tl-group:nth-of-type(even) > div{order:2}.tl-group:nth-of-type(even){grid-template-columns:minmax(0,6fr) minmax(0,5fr)}
   .tl-group + .tl-group{margin-top:112px}}
-.tl-group h3,.tl-sub{margin:0;font:700 clamp(1.5rem,1.3rem + .8vw,2rem)/1.2 var(--font-body);letter-spacing:-.02em;color:var(--ink)}
 .tl-group ul{margin:16px 0 0;padding:0;list-style:none}
 .tl-group li{padding:16px 0;line-height:1.7;color:#3F3A35}
 .tl-group li + li{border-top:1px solid var(--line)}
@@ -113,7 +111,6 @@
 
 /* First version and current version */
 .tl-compare + .tl-compare{margin-top:64px}
-.tl-compare h4,.tl-journey h3{margin:0;font:700 1.25rem/1.4 var(--font-body);color:var(--ink)}
 .tl-compare > p{margin:8px 0 24px;max-width:44em;line-height:1.7;color:#3F3A35}
 
 /* Five steps: a row that scrolls sideways until all five fit. */

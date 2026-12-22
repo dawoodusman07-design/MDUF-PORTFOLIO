@@ -81,6 +81,11 @@ button{font:inherit}
    Font, size, weight and spacing live here; colour, margin and max-width stay with each component. */
 /* H1 of every inner page and case study (not the home hero, CV, thanks or 404) */
 .t-h1{font:800 clamp(2.25rem,1.4rem + 3.4vw,4.5rem)/1.04 var(--font-body);letter-spacing:-.035em;text-wrap:balance}
+/* Headings below H2, three steps: large (24 to 36px) opens a part of a section, medium (22 to 28px) names a
+   work card, card (20px) names any other card or row. The tool plates and the stack map keep their own. */
+.t-large{font:800 clamp(1.5rem,1.1rem + 1.6vw,2.25rem)/1.15 var(--font-body);letter-spacing:-.02em;text-wrap:balance}
+.t-medium{font:800 clamp(1.375rem,1.1rem + .9vw,1.75rem)/1.2 var(--font-body);letter-spacing:-.02em}
+.t-card{font:800 1.25rem/1.25 var(--font-body);letter-spacing:-.01em}
 
 
 /* ---------- Buttons ----------

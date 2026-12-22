@@ -30,7 +30,7 @@ export function MotionGrid() {
               </div>
               <div className="hp-card-body">
                 <p className="hp-card-label">{m.label}</p>
-                <h2 className="hp-card-title">{m.title}</h2>
+                <h2 className="t-medium hp-card-title">{m.title}</h2>
                 <p className="hp-card-text">{m.body}</p>
               </div>
               <p className="hp-card-links">
