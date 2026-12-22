@@ -43,7 +43,7 @@ export function Capabilities() {
           <header className="hp-head">
             <div className="hp-head-main" data-rv>
               <p className="hp-eyebrow">Tools I design with</p>
-              <h3 id="tools-heading" className="hp-title">
+              <h3 id="tools-heading" className="hp-subtitle">
                 From design to <span className="hp-title-accent">working prototypes</span>
               </h3>
             </div>

@@ -201,8 +201,12 @@ html[data-motion="paused"] .hp-mq-track{animation-play-state:paused}
 /* ---------- Tools: five stacked plates (tool-plates.tsx) ---------- */
 .hp-tools{margin-top:96px}
 @media (min-width:1024px){.hp-tools{margin-top:128px}}
+.hp-tools .hp-head{gap:16px;margin-bottom:24px}
+@media (min-width:768px){.hp-tools .hp-head{gap:24px;margin-bottom:48px}}
+@media (min-width:1024px){.hp-tools .hp-head{gap:64px;margin-bottom:64px;align-items:start}.hp-tools .hp-intro{margin-top:4px}}   /* 4px: first line on the eyebrow's baseline */
 .hp-tools .hp-intro strong{font-weight:700;color:var(--ink)}
 .hp-tools>.hp-note{margin-top:24px;font-size:.875rem}
+@media (max-width:767.98px){.hp-tools .hp-disclosure{margin-top:24px}.hp-tools>.hp-note{margin-top:16px}}
 
 .hp-plates{display:flex;flex-direction:column;margin:0;padding:0;list-style:none}
 .hp-plates>li{display:contents}
@@ -210,44 +214,78 @@ html[data-motion="paused"] .hp-mq-track{animation-play-state:paused}
 .hp-plate-at{flex:none;height:0;margin-top:calc(-28px - var(--hold,0px))}
 .hp-plates>li:first-child .hp-plate-at{margin-top:0}
 .hp-plate{--pt:var(--ink);--ps:var(--ink-soft);--pa:var(--accent-ink);
-  position:relative;flex:none;display:grid;gap:24px;padding:32px 20px 64px;border-radius:28px 28px 0 0;background:var(--surface);color:var(--pt);
+  position:relative;flex:none;display:grid;gap:8px;padding:24px 20px 48px;border-radius:28px 28px 0 0;background:var(--surface);color:var(--pt);
   box-shadow:0 -12px 32px -20px rgba(6,14,26,.45),inset 0 0 0 1px rgba(107,101,95,.16)}
-.hp-plates>li:last-child .hp-plate{padding-bottom:32px;border-radius:28px}
+.hp-plates>li:last-child .hp-plate{padding-bottom:24px;border-radius:28px}
 .hp-plate--build-ai{--pt:#fff;--ps:var(--slate-300);--pa:var(--accent);background:var(--navy-900)}
 .hp-plate--ship{--pa:var(--accent-ink-deep);background:var(--orange-200)}
 .hp-plate--measure{background:var(--bg-3)}
 .hp-plate--motion{--pt:#fff;--ps:var(--slate-200);background:var(--navy-700)}
 
-.hp-plate-stage{display:flex;align-items:flex-start;gap:16px}
-.hp-plate-stage img{flex:none;width:64px;height:64px;object-fit:contain}
-.hp-plate-stage>div{padding-top:8px}
+.hp-plate-stage{display:flex;align-items:flex-start;gap:12px}
+.hp-plate-stage img{flex:none;width:48px;height:48px;object-fit:contain}
+.hp-plate-stage>div{padding-top:12px}
 .hp-plate-stage h4{margin:0;font:800 1.25rem/1.2 var(--font-body);letter-spacing:-.02em;color:var(--pt)}
-.hp-plate-stage p{margin:8px 0 0;font:600 .9375rem/1.5 var(--font-body);color:var(--pa)}
-.hp-plate-tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));align-content:start;gap:16px 24px;margin:0;padding:0;list-style:none;font-size:.9375rem;line-height:1.5;color:var(--ps)}
-.hp-plate-tools strong{display:block;font-size:1rem;font-weight:700;color:var(--pt)}
-.hp-plate-visual{container-type:inline-size;display:grid;place-items:center;min-width:0;padding:8px 0}
+.hp-plate-stage p{margin:4px 0 0;font:600 .9375rem/1.5 var(--font-body);color:var(--pa)}
+.hp-plate-tools{display:none}
+.hp-plate-visual{container-type:inline-size;display:grid;place-items:center;min-width:0}
 /* The phone stands on the plate's bottom edge; the next plate covers its last 28px. */
-.hp-plate--ship .hp-plate-visual{place-items:end center;margin-bottom:-64px;padding:0;overflow:clip}
+.hp-plate--ship .hp-plate-visual{place-items:end center;margin-bottom:-48px;overflow:clip}
+
+/* Below 768: the tools fold. See tool-plates.tsx for the two matching layers. */
+.hp-fold{position:relative;font-size:.9375rem;line-height:1.5;color:var(--ps)}
+.hp-fold summary{display:flex;align-items:flex-start;gap:8px;min-height:44px;padding:8px 0;cursor:pointer;list-style:none;border-radius:8px}
+.hp-fold summary::-webkit-details-marker{display:none}
+.hp-panel--cream .hp-fold summary:focus-visible{outline-color:var(--pt);outline-offset:2px}
+.hp-fold summary svg{flex:none;width:24px;height:24px;color:var(--pt);transition:transform .25s var(--ease-out)}
+.hp-fold[open] summary svg{transform:rotate(180deg)}
+.hp-fold-names{flex:1;display:block;min-width:0;font-size:1rem;font-weight:700;color:var(--pt)}
+.hp-fold-names i{font-style:normal}
+.hp-fold[open] .hp-fold-names{display:grid;gap:12px}
+.hp-fold[open] .hp-fold-names i{display:none}
+.hp-fold strong,.hp-fold li::before{font-size:1rem;font-weight:700;line-height:1.5;color:var(--pt)}
+.hp-fold strong{white-space:nowrap}
+.hp-fold[open] strong,.hp-fold li::before{display:block}
+.hp-fold[open] .hp-fold-names>span::after{content:attr(data-line);display:block;visibility:hidden;font-size:.9375rem;font-weight:400}
+.hp-fold ul{position:absolute;inset:8px 32px auto 0;display:grid;gap:12px;margin:0;padding:0;list-style:none;pointer-events:none}
+.hp-fold li::before{content:attr(data-name);visibility:hidden}
+.hp-fold li span{display:block;pointer-events:auto}
+
 @media (min-width:768px){
-  .hp-plate{grid-template:"stage tools" auto "visual tools" 1fr / minmax(0,280px) minmax(0,1fr);gap:24px 32px;padding-inline:24px}
-  .hp-plate-stage{grid-area:stage}
-  .hp-plate-tools{grid-area:tools;padding-top:8px}
-  .hp-plate-visual{grid-area:visual}
+  .hp-fold{display:none}
+  .hp-plate{grid-template:"stage tools" auto "visual tools" 1fr / minmax(0,280px) minmax(0,1fr);gap:24px 32px;padding:32px 24px 64px}
+  .hp-plates>li:last-child .hp-plate{padding-bottom:32px}
+  .hp-plate-stage{grid-area:stage;gap:16px}
+  .hp-plate-stage img{width:64px;height:64px}
+  .hp-plate-stage>div{padding-top:8px}
+  .hp-plate-stage p{margin-top:8px}
+  .hp-plate-tools{grid-area:tools;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));align-content:start;gap:16px 24px;margin:0;padding:8px 0 0;list-style:none;font-size:.9375rem;line-height:1.5;color:var(--ps)}
+  .hp-plate-tools strong{display:block;font-size:1rem;font-weight:700;color:var(--pt)}
+  .hp-plate-visual{grid-area:visual;padding:8px 0}
+  .hp-plate--ship .hp-plate-visual{margin-bottom:-64px;padding:0}
 }
+/* Strips. When plates are stacked only the top 72px of a covered plate shows, scaled to .96, so the first
+   75px hold whole elements only: icon (24 to 72), stage name and first tool names (to 65). The step line,
+   the descriptions (10px lower) and the visual (84) start below that edge. plate-stack.ts has the 72. */
 @media (min-width:1024px){
-  .hp-plate{grid-template:"stage tools visual" 1fr / 264px minmax(0,1fr) 248px;gap:24px}
+  .hp-plate{grid-template:"stage tools visual" 1fr / 258px minmax(334px,1fr) minmax(224px,248px);gap:16px;padding:24px 20px 64px}
   .hp-plate-stage{gap:8px}
   .hp-plate-stage img{width:48px;height:48px}
-  .hp-plate-stage h4{white-space:nowrap}
-  .hp-plate-tools{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .hp-plate-stage>div{padding-top:12px}
+  .hp-plate-stage h4{white-space:nowrap;line-height:1.8rem}
+  .hp-plate-stage p{margin-top:10px}
+  .hp-plate-tools{grid-template-columns:176px minmax(0,1fr);gap:16px;padding-top:16px}   /* 176: "Claude / Claude Code" on one line */
   .hp-plate-tools li:only-child{grid-column:1/-1}
+  .hp-plate-tools strong{margin-bottom:10px}
+  .hp-plate-visual{padding:60px 0 0}
+  .hp-plate--ship .hp-plate-visual{padding-top:60px}
+  .hp-plates>li:last-child .hp-plate-visual{padding-top:16px}
 }
 @media (min-width:1280px){
   .hp-plate{grid-template-columns:320px minmax(0,1fr) 288px;gap:40px;padding-inline:48px}
   .hp-plate-stage{gap:16px}
-  .hp-plate-stage img{width:64px;height:64px}
-  .hp-plate-stage h4{font-size:1.5rem}
-  .hp-plate-tools{gap:16px 24px}
+  .hp-plate-stage h4{font-size:1.5rem;line-height:1.8rem}
+  .hp-plate-tools{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 24px}
 }
 
 /* The visuals: the same Email / Continue form at each stage. */
@@ -288,6 +326,25 @@ html[data-motion="paused"] .hp-mq-track{animation-play-state:paused}
 .hp-v-line{stroke:var(--accent);stroke-width:4;stroke-dasharray:1}
 .hp-v-handles{stroke:var(--orange-200);stroke-width:1.5;stroke-dasharray:4 5}
 .hp-v-knob{fill:var(--orange-200)}
+
+/* Compact on phones: the frame lays the form out in one row, the rest gets shorter. */
+@media (max-width:767.98px){
+  .hp-v-frame{display:grid;grid-template-columns:minmax(0,1fr) 12px 96px;width:min(100%,280px);margin:6px 0;padding:8px 16px 16px}
+  .hp-v-frame .hp-v-label{grid-column:1/-1}
+  .hp-v-frame .hp-v-input,.hp-v-frame .hp-v-btn,.hp-v-frame .hp-v-gap{height:40px;margin:0}
+  .hp-v-code{line-height:1.5}
+  .hp-v-phone{height:168px;padding:8px 8px 0;border-radius:32px 32px 0 0}
+  .hp-v-phone>div{padding-top:8px;border-radius:24px 24px 0 0}
+  .hp-v-notch{height:10px;margin-bottom:4px}
+  .hp-v-phone .hp-v-input{height:36px;margin:4px 0 8px}
+  .hp-v-phone .hp-v-btn{height:36px}
+  .hp-v-page-name{margin-bottom:4px}
+  .hp-v-page{height:112px;padding-top:8px}
+  .hp-v-page .hp-v-input{height:26px;margin-top:0}
+  .hp-v-page .hp-v-btn{height:26px;margin-top:calc(28px - 20px*var(--n))}
+  .hp-v-heat{left:calc(50% - 24px);top:calc(69px - 20px*var(--n));width:48px;height:48px}
+  .hp-v-curve{width:168px}
+}
 
 /* Each visual plays once, in under a second, when reveal.tsx marks it is-in. The start states need
    that script (rv-ready) and motion on; in every other case the visual is simply finished. */

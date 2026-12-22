@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { ChevronDown } from "lucide-react";
 import { TOOL_STAGES } from "./capabilities-data";
 
 /*
@@ -11,6 +12,13 @@ import { TOOL_STAGES } from "./capabilities-data";
   through data-stack on the list. A sticky plate has no fixed place in the page,
   so every plate has a zero-height, non-sticky .hp-plate-at in front of it: it
   marks where the plate sits in the flow and carries the stage's id.
+
+  Tools: from 768 up a plain list with every description. Below 768 a native
+  <details>, closed by default, with the tool names in its summary; only one of
+  the two is displayed. Open, each description shows under its name, yet nothing
+  is announced twice: the summary holds the names, the list holds the descriptions,
+  and each leaves an invisible CSS copy of the other's text (data-line, data-name)
+  so both lay out the same, one on top of the other (home.css, .hp-fold).
 */
 const T = ({ children }: { children: ReactNode }) => <b>{children}</b>;
 const V = ({ children }: { children: ReactNode }) => <s>{children}</s>;
@@ -112,6 +120,26 @@ export function ToolPlates() {
                 </li>
               ))}
             </ul>
+            <details className="hp-fold">
+              <summary>
+                <span className="hp-fold-names">
+                  {s.tools.map((t, n) => (
+                    <span key={t.name} data-line={t.line}>
+                      <strong>{t.name}</strong>
+                      {n < s.tools.length - 1 && <i>, </i>}
+                    </span>
+                  ))}
+                </span>
+                <ChevronDown aria-hidden="true" />
+              </summary>
+              <ul>
+                {s.tools.map((t) => (
+                  <li key={t.name} data-name={t.name}>
+                    <span>{t.line}</span>
+                  </li>
+                ))}
+              </ul>
+            </details>
             <div className="hp-plate-visual" aria-hidden="true" data-play>
               {VISUALS[s.icon]}
             </div>

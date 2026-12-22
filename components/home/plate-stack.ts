@@ -4,9 +4,11 @@ import { getMotion } from "@/lib/motion";
   Scroll stacking for the tool plates (tool-plates.tsx), driven by scroll-vars.tsx.
   The sticking itself is CSS (position: sticky under [data-stack]); this decides
   when it may run and feeds it three numbers:
-    --step  how much lower each plate sticks than the one before: 80px, or down to
-            72px when a plate would not fit in the viewport. Below that the stage
-            names would be covered, so stacking stays off.
+    --step  how much lower each plate sticks than the one before: the strip of a
+            covered plate that stays visible. It holds the icon, the stage name and
+            the first row of tool names; home.css keeps everything else below it.
+            If those names don't fit in it (larger text), or a plate doesn't fit in
+            the viewport, stacking stays off.
     --hold  extra bottom margin that makes all plates let go at the same moment, so
             the stack leaves as one block. The next plate's marker takes the same
             amount off again, so the page's height and positions never change.
@@ -14,8 +16,7 @@ import { getMotion } from "@/lib/motion";
   Switching on waits until it moves nothing on screen. Switching off (Pause all
   motion, a smaller window) keeps the plate being read where it is.
 */
-const STEP = 80;
-const MIN_STEP = 72; // a stage name ends 69px below its plate's top edge
+const STEP = 72;
 const OVERLAP = 28;
 const GAP = 8;
 
@@ -37,9 +38,13 @@ export function plateStack(list: HTMLElement) {
     if (!room.matches || userPaused || reduced) return;
     first = (parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--header-h")) || 0) + GAP;
     h = plates.map((p) => p.offsetHeight);
-    const free = window.innerHeight - GAP - first;
-    const fit = Math.min(STEP, ...h.map((v, i) => (i ? Math.floor((free - v) / i) : free >= v ? STEP : 0)));
-    if (fit >= MIN_STEP) step = fit;
+    const fits = h.every((v, i) => first + i * STEP + v + GAP <= window.innerHeight);
+    const named = plates.every((p) =>
+      [p.querySelector("h4"), ...Array.from(p.querySelectorAll(".hp-plate-tools li:nth-child(-n+2) strong"))].every(
+        (el) => !el || el.getBoundingClientRect().bottom - p.getBoundingClientRect().top <= STEP,
+      ),
+    );
+    if (fits && named) step = STEP;
   };
 
   const write = () => {
