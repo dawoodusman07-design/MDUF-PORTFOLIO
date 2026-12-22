@@ -102,9 +102,7 @@
 .tl-figs{display:grid;gap:32px;align-items:end}
 .tl-figs .tl-phone{margin-inline:auto;max-width:min(64vw,280px)}
 @media (min-width:1024px){
-  .tl-figs--wide,.tl-figs--flip{grid-template-columns:minmax(0,1fr) 260px;gap:48px}
-  .tl-figs--flip{grid-template-columns:260px minmax(0,1fr)}
-  .tl-figs--flip .tl-browser{order:2}
+  .tl-figs--wide{grid-template-columns:minmax(0,1fr) 260px;gap:48px}
   .tl-figs .tl-phone{max-width:none;margin:0}
 }
 @media (min-width:1024px){.tl-figs--even{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}}
