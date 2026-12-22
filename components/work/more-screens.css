@@ -1,0 +1,47 @@
+/* "More screens" on /work/: thumbnails under a product card, and the dialog that enlarges them. */
+.pg-work-grid > .has-screens{flex-direction:column;gap:8px;min-width:0}
+.has-screens > .hp-card{flex:1 0 auto}
+@media (max-width:1023.98px){.pg-work-grid > .has-screens:not(:last-child){margin-bottom:24px}}
+@media (min-width:1024px){.pg-work-grid > .has-screens{margin-bottom:32px}}
+
+.ms{min-width:0;padding:16px 0 0;border-radius:24px;overflow:hidden;background:var(--navy-950);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+@media (min-width:768px){.ms{padding-top:24px}}
+.ms-title{margin:0;padding:0 24px;font:700 1rem/1.5 var(--font-body);color:var(--on-navy)}
+/* The row scrolls sideways inside its own box; its padding leaves room for the focus ring. */
+.ms-row{display:flex;align-items:flex-end;gap:16px;margin:0;padding:16px 24px;list-style:none;overflow-x:auto;overscroll-behavior-x:contain;
+  scroll-snap-type:x proximity;scroll-padding-inline:24px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.4) transparent}
+.ms-row > li{flex:none;scroll-snap-align:start}
+.ms-fig--desktop{width:256px}
+.ms-fig--mobile{width:128px}
+@media (min-width:768px){.ms-title{padding:0 32px}.ms-row{padding:16px 32px 24px;scroll-padding-inline:32px}.ms-fig--desktop{width:320px}}
+.ms-thumb{position:relative;display:block;width:100%;padding:0;border:0;border-radius:8px;overflow:hidden;background:var(--navy-800);cursor:zoom-in;box-shadow:0 0 0 1px rgba(255,255,255,.16)}
+.ms-thumb img{width:100%;height:auto}
+.ms-fig--desktop img{aspect-ratio:800/500}
+.ms-fig--mobile img{aspect-ratio:390/844}
+.ms-zoom{position:absolute;right:8px;bottom:8px;display:grid;place-items:center;width:24px;height:24px;border-radius:999px;color:#fff;background:var(--navy-950)}
+.ms-zoom svg{width:12px;height:12px}
+/* Room for two lines, so both rows in a pair of cards end level. */
+.ms-cap{min-height:2.8em;margin-top:8px;font:500 .75rem/1.4 var(--font-body);color:var(--slate-300);overflow-wrap:break-word}
+.ms-note{margin-top:32px;font-size:.875rem;line-height:1.6;color:var(--slate-300)}
+
+.ms-dialog{position:fixed;inset:0;width:100%;height:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:8px 16px 16px;border:0;color:var(--on-navy);background:var(--navy-950);overscroll-behavior:contain}
+.ms-dialog[open]{display:flex;flex-direction:column;gap:8px}
+@media (min-width:768px){.ms-dialog{padding:16px 32px 24px}.ms-dialog[open]{gap:16px}}
+.ms-top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex:none}
+/* Always two lines tall, so a short or long caption moves nothing. */
+.ms-now{flex:1;display:flex;align-items:center;min-height:3em;margin:0;font:600 1rem/1.5 var(--font-body)}
+.ms-stage{flex:1 1 0;min-height:0;display:grid;place-items:center}
+.ms-stage picture{display:contents}
+.ms-stage img{min-height:0;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:8px}
+.ms-nav{display:flex;justify-content:center;gap:16px;flex:none}
+.ms-btn{display:grid;place-items:center;flex:none;width:48px;height:48px;padding:0;border-radius:999px;border:1px solid rgba(255,255,255,.55);color:var(--on-navy);background:var(--navy-900);cursor:pointer}
+.ms-btn:hover{background:var(--navy-700)}
+.ms-btn svg{width:20px;height:20px}
+
+/* Motion: a short fade only, and none when motion is paused or reduced. */
+@media (prefers-reduced-motion:no-preference){
+  html:not([data-motion="paused"]) .ms-dialog[open],html:not([data-motion="paused"]) .ms-stage{animation:ms-in .2s var(--ease-out)}
+  html:not([data-motion="paused"]) .ms-thumb{transition:box-shadow .2s var(--ease-out)}
+}
+.ms-thumb:hover{box-shadow:0 0 0 2px var(--accent)}
+@keyframes ms-in{from{opacity:0}}

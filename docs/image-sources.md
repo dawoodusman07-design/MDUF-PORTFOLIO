@@ -13,7 +13,7 @@ The InsuranceMarket.ae and HolidayMarket.ae home pages were retaken on 22 Decemb
 | myalfred-desktop-400 / -800 (.avif, .webp) | https://www.myalfred.com/ | 1440×900, desktop |
 | myalfred-app-store-1-130 / -260 / -520 (.avif, .webp) | App Store listing https://apps.apple.com/ae/app/myalfred-insurance-rewards/id6443714956, screenshot 1: https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/0d/0b/11/0d0b11aa-a397-c9f3-02dd-7f89e33945a5/Apple_Store_Screen_1_1260__U00d7_2736.png/630x1368bb.png | The listing's own image (630×1368), resized only |
 
-The myAlfred website was also captured at 390×844 (mobile; now saved as myalfred-mobile, below); it is not used on the page, because the phone slot of the myAlfred card shows the app's App Store screenshot instead.
+The myAlfred website was also captured at 390×844 (mobile; now saved as myalfred-mobile, below); it is shown in the "More screens" gallery on /work/. The phone slot of the myAlfred card itself still shows the app's App Store screenshot.
 
 Google Play listing (https://play.google.com/store/apps/details?id=com.myalfred.app): checked and reachable; no image taken from it.
 
