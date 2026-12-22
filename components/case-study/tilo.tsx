@@ -1,5 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
 import { ArrowUpRight } from "lucide-react";
+import { TiloStage } from "./tilo-stage";
 import "./case-study.css";
 import "./tilo.css";
 
@@ -7,7 +8,7 @@ import "./tilo.css";
   /case-study/tilo/ (Stage 3.12, refreshed for the five-step redesign of the
   prototype, December 2026). Copy started as the approved Part 1 of the Claude Doc
   "Tilo case study copy and AI chat prompt"; the refresh changed only what the
-  redesign made untrue, plus section 04. The fictional notice is unchanged. Screens are captured from the
+  redesign made untrue, plus sections 04 to 06. The scene in 06 is live code (tilo-stage.tsx). The fictional notice is unchanged. Screens are captured from the
   live prototype only (tilo-car-insurance.dawoodusman07.workers.dev), at 390 px
   (2x) and 1536 px, in English and Arabic, with its own "Fill sample data" button.
   Captions and alt text name what each screen shows; they add no claims.
@@ -16,8 +17,8 @@ import "./tilo.css";
 const PROTOTYPE = "https://tilo-car-insurance.dawoodusman07.workers.dev/";
 const NOTICE = "Concept project informed by my experience designing insurance/fintech journeys in the UAE. Brand, content and data are fictional.";
 
-type DeskShot = "en-car-1536" | "en-suv-1536" | "en-quotes-1536" | "en-compare-1536" | "en-details-1536" | "en-next-1536" | "ar-car-1536";
-type PhoneShot = "en-car-390" | "en-quotes-390" | "en-explainer-390" | "en-declined-390" | "ar-car-390" | "ar-quotes-390";
+type DeskShot = "first-car-1536" | "first-quotes-1536" | "en-car-1536" | "en-quotes-1536" | "en-compare-1536" | "en-details-1536" | "en-next-1536" | "ar-car-1536";
+type PhoneShot = "step2-390" | "step3-390" | "step4-390" | "step5-390" | "en-car-390" | "en-quotes-390" | "en-explainer-390" | "en-declined-390" | "ar-car-390" | "ar-quotes-390";
 
 const BASE = "/images/case-study/tilo/";
 
@@ -62,7 +63,7 @@ function Phone({ shot, alt, caption, sizes = "(min-width: 1024px) 280px, 56vw", 
           <img src={`${BASE}${shot}-390.webp`} srcSet={set("webp")} sizes={sizes} width={780} height={1688} alt={alt} lang={lang} loading="lazy" decoding="async" />
         </picture>
       </div>
-      <figcaption>{caption}</figcaption>
+      {caption && <figcaption>{caption}</figcaption>}
     </figure>
   );
 }
@@ -165,6 +166,33 @@ function Decision({ d, i }: { d: (typeof DECISIONS)[number]; i: number }) {
     </li>
   );
 }
+
+const COMPARE: { h: string; first: DeskShot; now: DeskShot; firstAlt: string; nowAlt: string; p: string }[] = [
+  {
+    h: "Your car",
+    first: "first-car-1536",
+    now: "en-car-1536",
+    firstAlt: "First version of Your car, step 1 of 3: an intro panel, the cover choice and a quote summary, in navy and cream",
+    nowAlt: "Current version of Your car, step 1 of 5: the form on the left and the drawn car in a city scene on the right",
+    p: "The first version kept a text summary beside the form. Now the car itself carries that summary.",
+  },
+  {
+    h: "Prices",
+    first: "first-quotes-1536",
+    now: "en-quotes-1536",
+    firstAlt: "First version of the quotes, inside Choose and buy, step 3 of 3: two cards side by side with a quote summary",
+    nowAlt: "Current version of the quotes, on their own Your prices step",
+    p: "Prices moved out of the long page to a step of their own. Each quote is now one full-width card, so prices line up in a single column.",
+  },
+];
+
+const JOURNEY: { h: string; p: string; shot: PhoneShot; alt: string }[] = [
+  { h: "Your car", p: "Cover, car, value and start date.", shot: "en-car-390", alt: "Step 1 of 5 at 390 px: the drawn car, then the cover choice" },
+  { h: "About you", p: "The main driver, driving history and contact details.", shot: "step2-390", alt: "Step 2 of 5 at 390 px: About you, with the main driver's details" },
+  { h: "Prices", p: "Sort, compare up to three and choose.", shot: "step3-390", alt: "Step 3 of 5 at 390 px: Your prices, with the cover type and sort controls" },
+  { h: "Extras", p: "Optional cover, then what the insurer needs.", shot: "step4-390", alt: "Step 4 of 5 at 390 px: Extras and details, with the total fixed at the bottom" },
+  { h: "Pay", p: "Check everything, read the key facts, pay.", shot: "step5-390", alt: "Step 5 of 5 at 390 px: Check and pay, with the details to review" },
+];
 
 const A11Y = [
   "Designed to WCAG 2.2 AA, mobile-first, on an 8 pt grid",
@@ -305,39 +333,63 @@ export function TiloCaseStudy() {
             </ol>
           </section>
 
-          {/* 04 The drawn car */}
+          {/* 04 First version and current version */}
+          <section className="cs-sec" aria-labelledby="tl-versions">
+            <SecHead n="04" id="tl-versions">
+              First version and current version
+            </SecHead>
+            {COMPARE.map((c) => (
+              <div key={c.h} className="tl-compare" data-rv>
+                <h3>{c.h}</h3>
+                <p>{c.p}</p>
+                <div className="tl-figs tl-figs--even">
+                  <Browser shot={c.first} sizes="(min-width: 1024px) 600px, 92vw" alt={c.firstAlt} caption="First version" />
+                  <Browser shot={c.now} sizes="(min-width: 1024px) 600px, 92vw" alt={c.nowAlt} caption="Current version" />
+                </div>
+              </div>
+            ))}
+          </section>
+
+          {/* 05 Journey */}
+          <section className="cs-sec" aria-labelledby="tl-journey">
+            <SecHead n="05" id="tl-journey">
+              The journey in five steps
+            </SecHead>
+            <ol className="tl-journey" role="list" tabIndex={0} aria-label="The five steps, with a screen for each">
+              {JOURNEY.map((s, i) => (
+                <li key={s.h}>
+                  <h3>
+                    {i + 1}. {s.h}
+                  </h3>
+                  <p>{s.p}</p>
+                  <Phone shot={s.shot} sizes="(min-width: 1024px) 220px, 240px" alt={s.alt} caption="" />
+                </li>
+              ))}
+            </ol>
+          </section>
+
+          {/* 06 The drawn car */}
           <section className="cs-sec" aria-labelledby="tl-car">
-            <SecHead n="04" id="tl-car">
+            <SecHead n="06" id="tl-car">
               The car takes shape as you answer
             </SecHead>
             <div className="cs-copy" data-rv>
               <p className="tl-lead">
                 Insurance forms are abstract, so I put the car beside the questions. Choose a model and it drives in. The plate, cover, value and start date fill in above it, and the same scene returns in
-                the quote summary.
+                the quote summary. Try it here.
               </p>
               <p className="tl-note">
                 The cars are four drawn body shapes, not exact models. Nothing loops: the scene moves only after an answer or a new step, and stays still with reduced motion or &ldquo;Pause all motion&rdquo;.
               </p>
             </div>
-            <div className="tl-figs tl-figs--even" data-rv>
-              <Browser
-                shot="en-suv-1536"
-                sizes="(min-width: 1024px) 600px, 92vw"
-                alt="Your car at 1536 px with a Toyota Land Cruiser chosen: the drawing is now a 4x4, under its plate, cover, spec, value and start date"
-                caption="A different model, a different body shape, 1536 px"
-              />
-              <Browser
-                shot="en-details-1536"
-                sizes="(min-width: 1024px) 600px, 92vw"
-                alt="Extras and details at 1536 px: optional extras on the left, and a quote summary with the same car scene and the total on the right"
-                caption="Extras with the quote summary, 1536 px"
-              />
+            <div data-rv>
+              <TiloStage />
             </div>
           </section>
 
-          {/* 05 Key decisions */}
+          {/* 07 Key decisions */}
           <section className="cs-sec" aria-labelledby="tl-decisions">
-            <SecHead n="05" id="tl-decisions">
+            <SecHead n="07" id="tl-decisions">
               Key decisions
             </SecHead>
 
@@ -348,9 +400,9 @@ export function TiloCaseStudy() {
             </ul>
             <div className="tl-figs tl-figs--wide" data-rv>
               <Browser
-                shot="en-quotes-1536"
-                alt="Your prices at 1536 px: quote cards with repair type, excess, insured value, what is included and the price, with Lowest price and Takaful tags"
-                caption="Quotes, 1536 px"
+                shot="en-details-1536"
+                alt="Extras and details at 1536 px: optional extras on the left, and a quote summary with the car scene, the price lines and the total on the right"
+                caption="Extras with the quote summary, 1536 px"
               />
               <Phone shot="en-quotes-390" alt="Quote cards at 390 px with price, insured value, repair and excess, a Choose this plan button and a Compare box" caption="Quote cards, 390 px" />
             </div>
@@ -376,9 +428,9 @@ export function TiloCaseStudy() {
             </div>
           </section>
 
-          {/* 06 Accessibility and Arabic */}
+          {/* 08 Accessibility and Arabic */}
           <section className="cs-sec" aria-labelledby="tl-a11y">
-            <SecHead n="06" id="tl-a11y">
+            <SecHead n="08" id="tl-a11y">
               Accessibility and Arabic
             </SecHead>
             <ul className="cs-points tl-points" data-rv>
@@ -392,9 +444,9 @@ export function TiloCaseStudy() {
             </div>
           </section>
 
-          {/* 07 Outcome */}
+          {/* 09 Outcome */}
           <section className="cs-sec" aria-labelledby="tl-outcome">
-            <SecHead n="07" id="tl-outcome">
+            <SecHead n="09" id="tl-outcome">
               Outcome
             </SecHead>
             <p className="tl-lead" data-rv>
@@ -403,10 +455,10 @@ export function TiloCaseStudy() {
             </p>
           </section>
 
-          {/* 08 Next and 09 learned */}
+          {/* 10 Next and 11 learned */}
           <div className="tl-close">
             <section className="cs-sec" aria-labelledby="tl-next">
-              <SecHead n="08" id="tl-next">
+              <SecHead n="10" id="tl-next">
                 What I would do next
               </SecHead>
               <ul className="cs-points" data-rv>
@@ -415,7 +467,7 @@ export function TiloCaseStudy() {
               </ul>
             </section>
             <section className="cs-sec" aria-labelledby="tl-learned">
-              <SecHead n="09" id="tl-learned">
+              <SecHead n="11" id="tl-learned">
                 What I learned
               </SecHead>
               <p className="tl-lead tl-lead--flush" data-rv>
