@@ -51,7 +51,7 @@
 /* ---------- Body (cream) ---------- */
 .cs-body.hp-panel{padding:24px 0 48px}
 @media (min-width:768px){.cs-body.hp-panel{padding:32px 0 80px}}
-.cs-label{margin:0;font:700 .75rem/1.4 var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent-ink)}
+.cs-label{color:var(--accent-ink)}
 
 .cs-sec{padding-top:72px}
 @media (min-width:768px){.cs-sec{padding-top:96px}}
@@ -72,7 +72,7 @@
 .cs-copy > p:not(.cs-label){margin-top:16px;font-size:1.0625rem;line-height:1.7;color:#3F3A35}
 .cs-copy > .cs-label + p{margin-top:12px}
 .cs-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin:32px 0 0;padding-top:24px;border-top:1px solid var(--line)}
-.cs-facts dt{font:700 .75rem/1.4 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-muted)}
+.cs-facts dt{color:var(--ink-muted)}
 .cs-facts dd{margin:4px 0 0;font-weight:600;color:var(--ink)}
 
 /* Two phones in a slight 3D tilt (overview). Static: no motion needed. */
@@ -154,7 +154,7 @@
   .cs-path-hint,.cs-path-wrap::before,.cs-path-wrap::after{display:none}
 }
 .cs-step{scroll-snap-align:start}
-.cs-step-label{margin:12px 0 0;font:700 .75rem/1.4 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent-ink)}
+.cs-step-label{margin:12px 0 0;color:var(--accent-ink)}
 .cs-step-text{margin:4px 0 0;font-size:.875rem;line-height:1.5;color:#3F3A35}
 
 /* Style guide */
@@ -207,7 +207,7 @@
 .cs-thanks-copy > p{margin-top:16px;font-size:1.0625rem;color:var(--slate-300)}
 .cs-thanks-meta{display:grid;gap:16px;margin:32px 0 0;padding-top:24px;border-top:1px solid var(--line-navy)}
 @media (min-width:768px){.cs-thanks-meta{grid-template-columns:repeat(3,minmax(0,auto));gap:32px}}
-.cs-thanks-meta dt{font:700 .75rem/1.4 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--orange-200)}
+.cs-thanks-meta dt{color:var(--orange-200)}
 .cs-thanks-meta dd{margin:4px 0 0;font-weight:500;color:var(--on-navy)}
 .cs-thanks-meta a{display:inline-flex;align-items:center;min-height:24px;color:var(--on-navy);text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(255,255,255,.4)}
 .cs-thanks-meta a:hover{text-decoration-color:var(--accent)}

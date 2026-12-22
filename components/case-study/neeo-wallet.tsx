@@ -141,7 +141,7 @@ export function NeeoWalletCaseStudy() {
                 <li>Designed in Figma</li>
               </ul>
               <div className="cs-glance" data-rv>
-                <p className="cs-label">At a glance</p>
+                <p className="t-label cs-label">At a glance</p>
                 <p>iOS and Android · 7 core screens · Wallet and exchange in one app</p>
               </div>
             </div>
@@ -162,24 +162,24 @@ export function NeeoWalletCaseStudy() {
             </SecHead>
             <div className="cs-two">
               <div className="cs-copy" data-rv>
-                <p className="cs-label">Description</p>
+                <p className="t-label cs-label">Description</p>
                 <p>Neeo Wallet is a mobile crypto wallet with an exchange inside it. People can keep several wallets, add tokens, and trade pairs such as ETH/NEEO without leaving the app.</p>
                 <p>This case study covers seven screens: the welcome screen, the wallets overview, token search, the exchange pair list, a pair chart, the buy and create-request view, and BEEC, the project&rsquo;s upcoming coin.</p>
                 <dl className="cs-facts">
                   <div>
-                    <dt>Product</dt>
+                    <dt className="t-label">Product</dt>
                     <dd>Neeo Wallet</dd>
                   </div>
                   <div>
-                    <dt>Platform</dt>
+                    <dt className="t-label">Platform</dt>
                     <dd>iOS and Android</dd>
                   </div>
                   <div>
-                    <dt>Discipline</dt>
+                    <dt className="t-label">Discipline</dt>
                     <dd>UX and UI design</dd>
                   </div>
                   <div>
-                    <dt>Tool</dt>
+                    <dt className="t-label">Tool</dt>
                     <dd>Figma</dd>
                   </div>
                 </dl>
@@ -295,7 +295,7 @@ export function NeeoWalletCaseStudy() {
                   { h: "BEEC", nodes: ["BEEC tab", "Read about the coin", "Coming soon"], last: false },
                 ].map((lane) => (
                   <div key={lane.h} className="cs-lane">
-                    <p className="cs-label">{lane.h}</p>
+                    <p className="t-label cs-label">{lane.h}</p>
                     {lane.nodes.map((n, i) => (
                       <span key={n} className="cs-lane-step">
                         <span className={`cs-node${lane.last && i === lane.nodes.length - 1 ? " cs-node--decision" : ""}`}>{n}</span>
@@ -313,7 +313,7 @@ export function NeeoWalletCaseStudy() {
             </div>
 
             <div className="cs-path-head" data-rv>
-              <h3 className="cs-label">The main path</h3>
+              <h3 className="t-label cs-label">The main path</h3>
               <p>From first launch to the BEEC teaser, in seven screens.</p>
               <p className="cs-path-hint">
                 Swipe to see all seven screens
@@ -329,7 +329,7 @@ export function NeeoWalletCaseStudy() {
                       <Screen shot={s.shot} alt={s.alt} sizes="(max-width: 767px) 40vw, 180px" />
                     </div>
                   </div>
-                  <p className="cs-step-label">{s.label}</p>
+                  <p className="t-label cs-step-label">{s.label}</p>
                   <p className="cs-step-text">{s.text}</p>
                 </li>
               ))}
@@ -374,7 +374,7 @@ export function NeeoWalletCaseStudy() {
 
             <div className="cs-group">
               <div className="cs-copy" data-rv>
-                <p className="cs-label">Onboarding, wallets and tokens</p>
+                <p className="t-label cs-label">Onboarding, wallets and tokens</p>
                 <h3 className="t-large cs-h3">One promise, then wallets you can tell apart</h3>
                 <p className="cs-intro">The welcome screen says one thing: private keys and transactions stay safe. After that, each wallet is a card with its own colour.</p>
                 <ul className="cs-points">
@@ -407,7 +407,7 @@ export function NeeoWalletCaseStudy() {
 
             <div className="cs-group">
               <div className="cs-copy" data-rv>
-                <p className="cs-label">Exchange</p>
+                <p className="t-label cs-label">Exchange</p>
                 <h3 className="t-large cs-h3">Trading without leaving the wallet</h3>
                 <p className="cs-intro">The flow gets narrower at each step: find a pair, read the market, place a request.</p>
                 <ul className="cs-points">
@@ -431,7 +431,7 @@ export function NeeoWalletCaseStudy() {
 
             <div className="cs-group">
               <div className="cs-copy" data-rv>
-                <p className="cs-label">BEEC</p>
+                <p className="t-label cs-label">BEEC</p>
                 <h3 className="t-large cs-h3">A teaser that explains itself</h3>
                 <p className="cs-intro">BEEC gets its own tab. The screen says what the coin is, in two short paragraphs, and marks it as coming soon.</p>
                 <ul className="cs-points">
@@ -477,17 +477,17 @@ export function NeeoWalletCaseStudy() {
               <p>Questions and feedback on the Neeo Wallet screens are welcome.</p>
               <dl className="cs-thanks-meta">
                 <div>
-                  <dt>Designer</dt>
+                  <dt className="t-label">Designer</dt>
                   <dd>Muhammad Dawood Usman Farooq, Product Designer (UI/UX)</dd>
                 </div>
                 <div>
-                  <dt>Email</dt>
+                  <dt className="t-label">Email</dt>
                   <dd>
                     <a href="mailto:dawoodusman07@gmail.com">dawoodusman07@gmail.com</a>
                   </dd>
                 </div>
                 <div>
-                  <dt>Based in</dt>
+                  <dt className="t-label">Based in</dt>
                   <dd>Lahore, Pakistan · Working remotely with teams worldwide</dd>
                 </div>
               </dl>

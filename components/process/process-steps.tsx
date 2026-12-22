@@ -42,15 +42,15 @@ export function ProcessSteps() {
                       </h3>
                       <dl className="pr-dl">
                         <div>
-                          <dt>What I do</dt>
+                          <dt className="t-label">What I do</dt>
                           <dd>{s.doing}</dd>
                         </div>
                         <div>
-                          <dt>What it produces</dt>
+                          <dt className="t-label">What it produces</dt>
                           <dd>{s.output}</dd>
                         </div>
                         <div className="pr-ai">
-                          <dt>
+                          <dt className="t-label">
                             <Sparkles aria-hidden="true" />
                             Where AI helps
                           </dt>

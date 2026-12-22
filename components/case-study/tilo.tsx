@@ -342,7 +342,7 @@ export function TiloCaseStudy() {
         <div className="hp-wrap">
           {/* In short */}
           <section className="tl-short" aria-labelledby="tl-short" data-rv>
-            <h2 id="tl-short" className="cs-label">
+            <h2 id="tl-short" className="t-label cs-label">
               In short
             </h2>
             <dl>
@@ -366,7 +366,7 @@ export function TiloCaseStudy() {
 
           {/* At a glance */}
           <section className="tl-glance" aria-labelledby="tl-glance" data-rv>
-            <h2 id="tl-glance" className="cs-label">
+            <h2 id="tl-glance" className="t-label cs-label">
               At a glance
             </h2>
             <ul role="list">

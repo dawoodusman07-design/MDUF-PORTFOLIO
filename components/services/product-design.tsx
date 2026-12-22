@@ -110,11 +110,11 @@ export function ProductDesignPage() {
                 <p>{s.p}</p>
                 <dl>
                   <div>
-                    <dt>We need from you</dt>
+                    <dt className="t-label">We need from you</dt>
                     <dd>{s.need}</dd>
                   </div>
                   <div>
-                    <dt>You get</dt>
+                    <dt className="t-label">You get</dt>
                     <dd>{s.get}</dd>
                   </div>
                 </dl>
