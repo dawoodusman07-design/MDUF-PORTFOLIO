@@ -9,13 +9,17 @@ import { useEffect } from "react";
   the hiding CSS only applies once <html> has the rv-ready class, which is added
   here after elements already on screen have been marked as shown.
 
+  [data-play] marks the tool plates' visuals. They get is-in the same way, but only
+  once a good part of the visual itself is on screen, so its one short animation is
+  seen (on phones it sits at the bottom of a tall plate).
+
   Motion off (Pause all motion or prefers-reduced-motion) shows everything at once
   through the same CSS, so nothing here needs to watch it.
 */
 export function HomeReveal() {
   useEffect(() => {
     const root = document.documentElement;
-    const items = Array.from(document.querySelectorAll<HTMLElement>("[data-rv]"));
+    const items = Array.from(document.querySelectorAll<HTMLElement>("[data-rv],[data-play]"));
     if (!items.length || !("IntersectionObserver" in window)) return;
 
     // Anything already in view is shown straight away, before the hiding CSS turns on.
@@ -30,20 +34,25 @@ export function HomeReveal() {
     });
     root.classList.add("rv-ready");
 
+    const show = (entries: IntersectionObserverEntry[], o: IntersectionObserver) => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        e.target.classList.add("is-in");
+        o.unobserve(e.target);
+      }
+    };
     const io = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) {
-          if (!e.isIntersecting) continue;
-          e.target.classList.add("is-in");
-          io.unobserve(e.target);
-        }
-      },
+      show,
       // Reveal as soon as any part of an element is on screen. (A -12% bottom margin used to
       // leave content in the bottom eighth of the screen hidden when scrolling stopped there.)
       { rootMargin: "0px" },
     );
-    pending.forEach((el) => io.observe(el));
-    return () => io.disconnect();
+    const play = new IntersectionObserver(show, { threshold: 0.4 });
+    pending.forEach((el) => (el.hasAttribute("data-play") ? play : io).observe(el));
+    return () => {
+      io.disconnect();
+      play.disconnect();
+    };
   }, []);
   return null;
 }
