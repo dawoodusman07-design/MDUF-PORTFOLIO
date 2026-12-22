@@ -1,11 +1,11 @@
-import { ArrowRight, Check, ChevronDown } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import { SectionHead } from "./section-head";
+import { StackMap } from "./stack-map";
 import { TiltList } from "./tilt";
 import { ToolPlates } from "./tool-plates";
 import {
   CAP_CARDS,
   SPECIALISATIONS,
-  STACK_ROWS,
   TOOLS_INTRO,
   TOOLS_INTRO_END,
 } from "./capabilities-data";
@@ -38,7 +38,7 @@ export function Capabilities() {
           ))}
         </TiltList>
 
-        {/* Tools: five stacked plates, the prototype-stack table and the ownership note. */}
+        {/* Tools: five stacked plates, the prototype-stack map and the ownership note. */}
         <section className="hp-tools" aria-labelledby="tools-heading">
           <header className="hp-head">
             <div className="hp-head-main" data-rv>
@@ -54,32 +54,7 @@ export function Capabilities() {
 
           <ToolPlates />
 
-          <details className="hp-disclosure" id="prototype-stack" data-rv>
-            <summary>
-              <span id="stack-choice-heading">How I choose a prototype stack</span>
-              <ChevronDown aria-hidden="true" />
-            </summary>
-            <div className="hp-disclosure-body">
-              <p>A prototype only has to prove the interaction, so I pick the lightest stack that does that and that the engineers can read.</p>
-              <table className="hp-table" aria-labelledby="stack-choice-heading">
-                <thead>
-                  <tr>
-                    <th scope="col">What I am prototyping</th>
-                    <th scope="col">What I reach for</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {STACK_ROWS.map(([what, use]) => (
-                    <tr key={what}>
-                      <th scope="row">{what}</th>
-                      <td>{use}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-              <p className="hp-note">AI tools speed up the work; the design decisions are mine.</p>
-            </div>
-          </details>
+          <StackMap />
           <p className="hp-note" data-rv>
             Tools I use in my work. Product names belong to their owners.
           </p>

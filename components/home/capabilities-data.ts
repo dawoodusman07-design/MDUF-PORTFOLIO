@@ -1,6 +1,6 @@
 /*
   Copy for Capabilities (id="services"). Card, step-line and paragraph
-  text is the brief's; the tools in the five stages and the stack table are
+  text is the brief's; the tools in the five stages and the stack map are
   today's live copy. "Specialisations & skills" merges the brief's nine
   specialisations with the hero ring's eight skills, each item once.
 */
@@ -82,11 +82,19 @@ export const TOOL_STAGES = [
   },
 ] as const;
 
+/* full: the complete stack as text, for screen readers. base, optional and own: what the map draws. */
+export const STACK_CLOSED_LINE = "Plain HTML, React, Next.js, React Native";
 export const STACK_ROWS = [
-  ["Portfolio or a simple landing page", "Plain HTML, CSS and JavaScript, with Tailwind when it helps"],
-  ["Interactive dashboard or web app", "React with Tailwind"],
-  ["SaaS, e-commerce or an SEO-led site", "Next.js with Tailwind"],
-  ["Mobile app", "React Native with Expo"],
+  {
+    kind: "page",
+    what: "Portfolio or a simple landing page",
+    full: "Plain HTML, CSS and JavaScript, with Tailwind when it helps",
+    base: "Plain HTML, CSS and JavaScript",
+    optional: "when it helps",
+  },
+  { kind: "dashboard", what: "Interactive dashboard or web app", full: "React with Tailwind", base: "React" },
+  { kind: "shop", what: "SaaS, e-commerce or an SEO-led site", full: "Next.js with Tailwind", base: "Next.js" },
+  { kind: "mobile", what: "Mobile app", full: "React Native with Expo", base: "React Native", own: "Expo" },
 ] as const;
 
 /*
