@@ -1,8 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
-import { jakarta, caveat } from "./fonts";
+import { caveat } from "./fonts";
 import { MOTION_BOOT } from "@/lib/motion";
 import "./globals.css";
+
+/* The font is embedded in the CSS, but browsers decode it (15-35ms) only once text needs it. Asking for it here,
+   as soon as the CSS is in, has it ready for the first paint, so no line re-wraps. */
+const FONT_BOOT = `document.fonts&&document.fonts.load('400 1em "Plus Jakarta Sans"').catch(function(){});`;
 
 const SITE = "https://dawood-portfolio.dawoodusman07.workers.dev";
 
@@ -28,11 +32,11 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${jakarta.variable} ${caveat.variable}`} suppressHydrationWarning>
+    <html lang="en" className={caveat.variable} suppressHydrationWarning>
       <head>
         {/* Runs before first paint: html.js (CSS can tell JS is available) and
             data-motion from "Pause all motion" / reduced motion (lib/motion.ts), so paused motion never flashes. */}
-        <script dangerouslySetInnerHTML={{ __html: MOTION_BOOT }} />
+        <script dangerouslySetInnerHTML={{ __html: MOTION_BOOT + FONT_BOOT }} />
       </head>
       <body>
         {children}

@@ -1,6 +1,7 @@
+@import "./jakarta-embedded.css";
 /*
-  Metric-matched fallback for Plus Jakarta Sans (stage 3.10). Shown until the web
-  font is ready, so text takes about the same space in both. Values computed from
+  Metric-matched fallback for Plus Jakarta Sans (stage 3.10). The font is embedded in
+  the CSS, so this shows only if it cannot be used; text takes about the same space. Values computed from
   the font files (average advance width over English text, hhea ascent/descent):
   size-adjust = Jakarta width / Arial width at that weight. Arial is matched by
   name; Liberation Sans and Arimo have the same metrics (Linux, ChromeOS).
@@ -51,8 +52,9 @@
   }
 }
 
-/* next/font/local families (app/layout.tsx) */
+/* Font families: Plus Jakarta Sans from app/jakarta-embedded.css, Caveat from app/fonts.ts */
 html:root {
+  --font-jakarta: "Plus Jakarta Sans", "Jakarta Fallback";
   --font-display: var(--font-jakarta), system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-body: var(--font-jakarta), system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-handwriting: var(--font-caveat), cursive;
