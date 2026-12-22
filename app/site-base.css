@@ -48,6 +48,8 @@
 
   --maxw:1312px;
   --gutter:16px;
+  /* Corners: lg for a card or panel inside a section, md for a small box or a box inside a card.
+     Section panels (32px), tool plates (28px) and device frames keep their own. */
   --radius-sm:8px;--radius-md:16px;--radius-lg:24px;--radius-xl:28px;
   --ease-out:cubic-bezier(.23,1,.32,1);
   --header-h:112px;

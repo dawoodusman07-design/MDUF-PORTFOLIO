@@ -5,7 +5,7 @@
 .pg-work-grid:has(> .has-screens){row-gap:48px}
 @media (min-width:1024px){.pg-work-grid:has(> .has-screens){row-gap:56px}}
 
-.ms{min-width:0;padding:16px 0 0;border-radius:24px;overflow:hidden;background:var(--navy-950);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+.ms{min-width:0;padding:16px 0 0;border-radius:var(--radius-lg);overflow:hidden;background:var(--navy-950);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
 @media (min-width:768px){.ms{padding-top:24px}}
 .ms-title{margin:0;padding:0 24px;font:700 1rem/1.5 var(--font-body);color:var(--on-navy)}
 /* The row scrolls sideways inside its own box; its padding leaves room for the focus ring. */

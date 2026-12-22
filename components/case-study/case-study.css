@@ -36,7 +36,7 @@
 .cs-tag--muted em{color:var(--on-navy);font-weight:600}
 .cs-chips{display:flex;flex-wrap:wrap;gap:8px;margin:32px 0 0;padding:0;list-style:none}
 .cs-chips li{padding:8px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.18);font:500 .875rem/1.4 var(--font-body);color:var(--on-navy)}
-.cs-glance{margin-top:24px;max-width:576px;padding:16px 24px;border-radius:16px;background:rgba(247,148,29,.1);box-shadow:inset 0 0 0 1px rgba(247,148,29,.35)}
+.cs-glance{margin-top:24px;max-width:576px;padding:16px 24px;border-radius:var(--radius-md);background:rgba(247,148,29,.1);box-shadow:inset 0 0 0 1px rgba(247,148,29,.35)}
 .cs-glance .cs-label{color:var(--orange-200)}
 .cs-glance p:last-child{margin-top:4px;color:var(--on-navy);font-weight:500}
 
@@ -84,7 +84,7 @@
 /* Scope boxes */
 .cs-boxes{display:grid;gap:16px}
 @media (min-width:768px){.cs-boxes{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}}
-.cs-box{padding:24px;border-radius:24px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)}
+.cs-box{padding:24px;border-radius:var(--radius-lg);background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)}
 @media (min-width:1024px){.cs-box{padding:32px}}
 .cs-box h3{margin:0 0 16px}
 .cs-box ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
@@ -93,7 +93,7 @@
 
 /* Challenge and response */
 .cs-statements{display:grid;gap:24px}
-.cs-statement{padding:32px 24px 24px;border-radius:24px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)}
+.cs-statement{padding:32px 24px 24px;border-radius:var(--radius-lg);background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)}
 @media (min-width:1024px){.cs-statement{padding:40px 32px 32px}}
 .cs-tab{display:inline-block;margin:0 0 16px;padding:6px 16px;border-radius:999px;font:700 .875rem/1.4 var(--font-body)}
 .cs-tab--warn{background:var(--accent);color:var(--navy-950)}
@@ -104,7 +104,7 @@
 .cs-pair .cs-phone:last-child{margin-top:48px}
 
 /* User flow */
-.cs-flow{position:relative;padding:32px 16px;border-radius:24px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)}
+.cs-flow{position:relative;padding:32px 16px;border-radius:var(--radius-lg);background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)}
 @media (min-width:768px){.cs-flow{padding:48px 32px}}
 .cs-legend{display:flex;flex-wrap:wrap;gap:8px 24px;margin:0 0 32px;padding:0;list-style:none;font:500 .875rem/1.4 var(--font-body);color:var(--ink-soft)}
 .cs-legend li{display:flex;align-items:center;gap:8px}
@@ -130,7 +130,7 @@
 .cs-path-head h3{margin:0}
 .cs-path-head p{margin-top:8px;color:var(--ink-soft)}
 .cs-path{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(144px,1fr);gap:16px;margin:0;padding:4px 4px 16px;list-style:none;
-  overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:4px;overscroll-behavior-x:contain;border-radius:16px}
+  overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:4px;overscroll-behavior-x:contain;border-radius:var(--radius-md)}
 .cs-path:focus-visible{outline:3px solid var(--accent-ink);outline-offset:4px}
 /* Below 1024 the strip scrolls sideways: a visible hint plus a fade on the edge that has more screens.
    From 1024 all seven fit in one row, so neither shows. */
@@ -168,7 +168,7 @@
 .cs-swatch p:last-child{margin-top:4px;font-size:.875rem;line-height:1.5;color:var(--ink-soft)}
 .cs-rules{display:grid;gap:16px;margin-top:56px}
 @media (min-width:768px){.cs-rules{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}}
-.cs-rules article,.cs-refine article{padding:24px;border-radius:24px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)}
+.cs-rules article,.cs-refine article{padding:24px;border-radius:var(--radius-lg);background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)}
 @media (min-width:1024px){.cs-rules article,.cs-refine article{padding:32px}}
 .cs-rules h3,.cs-refine h3{margin:0 0 8px}
 .cs-rules p,.cs-refine p{margin:0;line-height:1.65;color:var(--ink-soft)}
@@ -198,7 +198,7 @@
 @media (min-width:1024px){.cs-refine{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
 /* Thanks */
-.cs-thanks{position:relative;overflow:clip;display:grid;gap:40px;align-items:center;margin-top:96px;padding:40px 24px;border-radius:24px;background:var(--navy-900);color:var(--on-navy)}
+.cs-thanks{position:relative;overflow:clip;display:grid;gap:40px;align-items:center;margin-top:96px;padding:40px 24px;border-radius:var(--radius-lg);background:var(--navy-900);color:var(--on-navy)}
 @media (min-width:768px){.cs-thanks{padding:56px 48px}}
 @media (min-width:1024px){.cs-thanks{grid-template-columns:minmax(0,1fr) 240px;gap:64px;margin-top:128px;padding:64px}}
 .cs-thanks .cs-arcs{right:-200px;top:-200px}
