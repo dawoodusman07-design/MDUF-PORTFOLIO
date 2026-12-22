@@ -4,9 +4,10 @@ import "./case-study.css";
 import "./tilo.css";
 
 /*
-  /case-study/tilo/ (Stage 3.12). Copy is the approved Part 1 of the Claude Doc
-  "Tilo case study copy and AI chat prompt", word for word; the fictional notice
-  is exactly as written there and on the prototype. Screens are captured from the
+  /case-study/tilo/ (Stage 3.12, refreshed for the five-step redesign of the
+  prototype, December 2026). Copy started as the approved Part 1 of the Claude Doc
+  "Tilo case study copy and AI chat prompt"; the refresh changed only what the
+  redesign made untrue, plus section 04. The fictional notice is unchanged. Screens are captured from the
   live prototype only (tilo-car-insurance.dawoodusman07.workers.dev), at 390 px
   (2x) and 1536 px, in English and Arabic, with its own "Fill sample data" button.
   Captions and alt text name what each screen shows; they add no claims.
@@ -15,7 +16,7 @@ import "./tilo.css";
 const PROTOTYPE = "https://tilo-car-insurance.dawoodusman07.workers.dev/";
 const NOTICE = "Concept project informed by my experience designing insurance/fintech journeys in the UAE. Brand, content and data are fictional.";
 
-type DeskShot = "en-car-1536" | "en-quotes-1536" | "en-compare-1536" | "en-next-1536" | "ar-car-1536";
+type DeskShot = "en-car-1536" | "en-suv-1536" | "en-quotes-1536" | "en-compare-1536" | "en-details-1536" | "en-next-1536" | "ar-car-1536";
 type PhoneShot = "en-car-390" | "en-quotes-390" | "en-explainer-390" | "en-declined-390" | "ar-car-390" | "ar-quotes-390";
 
 const BASE = "/images/case-study/tilo/";
@@ -92,7 +93,7 @@ const GLANCE: [string, string][] = [
   ["Type", "self-initiated concept, not client work"],
   ["Platform", "responsive web, designed from 390 px to 1536 px"],
   ["Languages", "English and Arabic, with a full right-to-left layout"],
-  ["Prototype", "a working single-file HTML prototype, live on the web"],
+  ["Prototype", "a working HTML prototype, live on the web"],
 ];
 
 const QUESTIONS = [
@@ -115,16 +116,20 @@ const PROCESS: { h: string; p: ReactNode }[] = [
   { h: "Direction A: a guided journey.", p: "Six steps, one decision at a time, for a careful purchase on a phone." },
   {
     h: "Direction B: three steps.",
-    p: "Based on UAE Design System guidance to split a form only when it has more than eight questions, and to keep it to three steps or fewer. The steps are Your car, About you, and Choose and buy. Choosing, extras, review and payment sit on one page that grows as each decision is made.",
+    p: "Based on UAE Design System guidance to split a form only when it has more than eight questions, and to keep it to three steps or fewer. I built this one first. Choosing, extras, review and payment sat on one page that grew as each decision was made.",
   },
   {
-    h: "One system with my portfolio.",
-    p: "I took Direction B forward as the live prototype and styled it with my own design system: navy, cream, an orange accent and Plus Jakarta Sans.",
+    h: "From three steps to five.",
+    p: "In the current version I split that long page, so prices, extras and payment each have their own step. The steps are Your car, About you, Prices, Extras and Pay. That is more than the guidance suggests, so it is the first thing I would test.",
+  },
+  {
+    h: "A look of its own.",
+    p: "The first version used my portfolio's navy, cream and orange. Tilo now has its own identity: an orange city scene, black and white controls, and Readex Pro, a typeface that covers both Latin and Arabic.",
   },
   {
     h: "States and checks.",
     p: (
-      <>I designed the loading, error, declined payment and &ldquo;not available&rdquo; states, then checked keyboard use, screen readers and the Arabic layout.</>
+      <>I designed the loading, error, declined payment and &ldquo;not available&rdquo; states in both languages. I checked keyboard use and screen readers on the first version, and ran an automated accessibility scan on this one in English and Arabic.</>
     ),
   },
 ];
@@ -164,8 +169,8 @@ function Decision({ d, i }: { d: (typeof DECISIONS)[number]; i: number }) {
 const A11Y = [
   "Designed to WCAG 2.2 AA, mobile-first, on an 8 pt grid",
   "Arabic uses a true right-to-left layout built with logical CSS properties",
-  "Touch targets of at least 44 px, visible focus, and a skip link",
-  "An error summary links to each field; fields validate when you leave them and when you continue, never while you type",
+  "Form fields and main buttons at least 44 px tall, visible focus, and a skip link",
+  "An error summary links to each field; answers are checked when you continue, and each error clears once it is fixed",
   "Price changes are announced to screen readers",
   "Respects reduced motion, with a \u201cPause all motion\u201d button",
 ];
@@ -221,7 +226,7 @@ export function TiloCaseStudy() {
                 shot="en-car-1536"
                 eager
                 sizes="(min-width: 1024px) 640px, 92vw"
-                alt="Tilo prototype at 1536 px: Your car, step 1 of 3, with the intro panel, the cover choice and the quote summary"
+                alt="Tilo prototype at 1536 px: Your car, step 1 of 5, with the cover choice on the left and a drawn Toyota Camry in a city scene on the right"
                 caption="Your car, 1536 px"
               />
             </div>
@@ -275,7 +280,7 @@ export function TiloCaseStudy() {
                 </p>
               </div>
               <div className="tl-pair" data-rv>
-                <Phone shot="en-car-390" alt="Your car at 390 px in English: cover type, then the car's make, model and year, with a sticky Continue bar" caption="Your car, 390 px" />
+                <Phone shot="en-car-390" alt="Your car at 390 px in English: the drawn car with its plate and cover facts, then the cover choice, with a sticky Continue bar" caption="Your car, 390 px" />
                 <Phone shot="ar-car-390" lang="ar" alt="Your car at 390 px in Arabic, laid out right to left" caption="Your car in Arabic, 390 px" />
               </div>
             </div>
@@ -300,9 +305,39 @@ export function TiloCaseStudy() {
             </ol>
           </section>
 
-          {/* 04 Key decisions */}
+          {/* 04 The drawn car */}
+          <section className="cs-sec" aria-labelledby="tl-car">
+            <SecHead n="04" id="tl-car">
+              The car takes shape as you answer
+            </SecHead>
+            <div className="cs-copy" data-rv>
+              <p className="tl-lead">
+                Insurance forms are abstract, so I put the car beside the questions. Choose a model and it drives in. The plate, cover, value and start date fill in above it, and the same scene returns in
+                the quote summary.
+              </p>
+              <p className="tl-note">
+                The cars are four drawn body shapes, not exact models. Nothing loops: the scene moves only after an answer or a new step, and stays still with reduced motion or &ldquo;Pause all motion&rdquo;.
+              </p>
+            </div>
+            <div className="tl-figs tl-figs--even" data-rv>
+              <Browser
+                shot="en-suv-1536"
+                sizes="(min-width: 1024px) 600px, 92vw"
+                alt="Your car at 1536 px with a Toyota Land Cruiser chosen: the drawing is now a 4x4, under its plate, cover, spec, value and start date"
+                caption="A different model, a different body shape, 1536 px"
+              />
+              <Browser
+                shot="en-details-1536"
+                sizes="(min-width: 1024px) 600px, 92vw"
+                alt="Extras and details at 1536 px: optional extras on the left, and a quote summary with the same car scene and the total on the right"
+                caption="Extras with the quote summary, 1536 px"
+              />
+            </div>
+          </section>
+
+          {/* 05 Key decisions */}
           <section className="cs-sec" aria-labelledby="tl-decisions">
-            <SecHead n="04" id="tl-decisions">
+            <SecHead n="05" id="tl-decisions">
               Key decisions
             </SecHead>
 
@@ -314,7 +349,7 @@ export function TiloCaseStudy() {
             <div className="tl-figs tl-figs--wide" data-rv>
               <Browser
                 shot="en-quotes-1536"
-                alt="Choose and buy at 1536 px: quote cards led by price, insured value, repair type and excess, with Lowest price and Takaful tags"
+                alt="Your prices at 1536 px: quote cards with repair type, excess, insured value, what is included and the price, with Lowest price and Takaful tags"
                 caption="Quotes, 1536 px"
               />
               <Phone shot="en-quotes-390" alt="Quote cards at 390 px with price, insured value, repair and excess, a Choose this plan button and a Compare box" caption="Quote cards, 390 px" />
@@ -336,14 +371,14 @@ export function TiloCaseStudy() {
               ))}
             </ul>
             <div className="tl-figs tl-figs--flip" data-rv>
-              <Browser shot="en-next-1536" alt="Your policy is ready at 1536 px: What happens next, from policy paid to renewal" caption="What happens next, 1536 px" />
+              <Browser shot="en-next-1536" alt="Your policy is ready at 1536 px: What happens next, from policy paid to renewal, beside the insured car" caption="What happens next, 1536 px" />
               <Phone shot="en-declined-390" alt="Payment at 390 px after a declined card: Your bank declined this payment. You have not been charged." caption="Payment with the declined state, 390 px" />
             </div>
           </section>
 
-          {/* 05 Accessibility and Arabic */}
+          {/* 06 Accessibility and Arabic */}
           <section className="cs-sec" aria-labelledby="tl-a11y">
-            <SecHead n="05" id="tl-a11y">
+            <SecHead n="06" id="tl-a11y">
               Accessibility and Arabic
             </SecHead>
             <ul className="cs-points tl-points" data-rv>
@@ -357,9 +392,9 @@ export function TiloCaseStudy() {
             </div>
           </section>
 
-          {/* 06 Outcome */}
+          {/* 07 Outcome */}
           <section className="cs-sec" aria-labelledby="tl-outcome">
-            <SecHead n="06" id="tl-outcome">
+            <SecHead n="07" id="tl-outcome">
               Outcome
             </SecHead>
             <p className="tl-lead" data-rv>
@@ -368,24 +403,24 @@ export function TiloCaseStudy() {
             </p>
           </section>
 
-          {/* 07 Next and learned */}
+          {/* 08 Next and 09 learned */}
           <div className="tl-close">
             <section className="cs-sec" aria-labelledby="tl-next">
-              <SecHead n="07" id="tl-next">
+              <SecHead n="08" id="tl-next">
                 What I would do next
               </SecHead>
               <ul className="cs-points" data-rv>
-                <li>Test the three-step journey with a small group of UAE drivers on their phones</li>
-                <li>Compare Direction A and Direction B with real tasks, not only design reasoning</li>
+                <li>Test the five-step journey with a small group of UAE drivers on their phones</li>
+                <li>Compare the three-step and five-step versions with real tasks, not only design reasoning</li>
               </ul>
             </section>
             <section className="cs-sec" aria-labelledby="tl-learned">
-              <SecHead n="08" id="tl-learned">
+              <SecHead n="09" id="tl-learned">
                 What I learned
               </SecHead>
               <p className="tl-lead tl-lead--flush" data-rv>
-                Fewer steps only help if the last one is strong. Putting every decision on one growing page shortened the journey, but it made the review step the place where trust is won, so I designed it
-                to show everything in one view before payment.
+                Fewer steps is not the same as less to do. One growing page kept the step count low, but it put choosing, checking and paying in the same place. Giving each its own step leaves the review free
+                to do one job: show everything in one view before payment.
               </p>
             </section>
           </div>
