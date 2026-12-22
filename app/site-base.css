@@ -77,21 +77,28 @@ button{font:inherit}
 .container{width:min(100% - 2*var(--gutter),var(--maxw));margin-inline:auto}
 
 
-/* ---------- Buttons ---------- */
-.btn{--h:48px;position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:var(--h);padding:0 24px;border-radius:999px;border:1px solid transparent;
+/* ---------- Buttons ----------
+   One set for the whole site. .btn is the shape; .btn-primary is the orange action; .btn-ghost is the
+   outlined second action, for navy panels, and .btn-ghost--cream the same button on cream.
+   Components may place a button (margin, align-self), not restyle it. */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;border:1px solid transparent;
   font:600 .9375rem/1 var(--font-body);text-decoration:none;white-space:nowrap;cursor:pointer;
-  transition:transform .2s var(--ease-out),background-color .2s var(--ease-out),border-color .2s var(--ease-out),color .2s var(--ease-out)}
-.btn-sm{--h:44px;padding:0 16px}
-.btn-primary{background:var(--accent);color:var(--navy-950);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 12px 24px -12px rgba(247,148,29,.8)}
-.btn-primary:hover{background:#FFA23A;transform:translateY(-2px)}
-.btn-ghost,.btn-secondary{color:var(--on-navy);background:rgba(255,255,255,.03);border-color:rgba(255,255,255,.28)}
-.btn-ghost:hover,.btn-secondary:hover{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.55);transform:translateY(-2px)}
-.btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-.on-navy .btn:focus-visible,.site-header .btn:focus-visible{outline-color:var(--orange-200)}
-.btn svg{width:16px;height:16px;flex:none}
-/* arrow micro-interaction: ↗ nudges diagonally */
-.btn-arrow{display:inline-block;transition:transform .2s var(--ease-out)}
-.btn:hover .btn-arrow,.btn:focus-visible .btn-arrow{transform:translate(2px,-2px)}
+  transition:background-color .2s var(--ease-out),border-color .2s var(--ease-out)}
+.btn svg{width:18px;height:18px;flex:none}
+.btn-primary{font-weight:700;background:var(--accent);color:var(--navy-950);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 12px 24px -12px rgba(247,148,29,.8)}
+.btn-primary:hover{background:var(--accent-hover)}
+.btn-primary:disabled{cursor:progress;opacity:.8}
+.btn-ghost{color:var(--on-navy);background:rgba(255,255,255,.03);border-color:rgba(255,255,255,.28)}
+.btn-ghost:hover{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.55)}
+.btn-ghost--cream{color:var(--ink);background:rgba(22,21,19,.03);border-color:rgba(22,21,19,.45)}
+.btn-ghost--cream:hover{background:rgba(22,21,19,.09);border-color:var(--ink)}
+/* On hover an arrow moves the way it points, in buttons and in the text links (home.css). lucide-react
+   puts the icon's name in its class; other icons (copy, print, pause) stay still. */
+:is(.btn,.hp-link,.hp-arrow) svg{transition:transform .25s var(--ease-out)}
+:is(.btn,.hp-link,.hp-arrow):hover .lucide-arrow-right{transform:translateX(3px)}
+:is(.btn,.hp-link,.hp-arrow):hover .lucide-arrow-up-right{transform:translate(2px,-2px)}
+:is(.btn,.hp-link,.hp-arrow):hover :is(.lucide-arrow-down,.lucide-download){transform:translateY(2px)}
+
 
 
 /* ---------- Header ---------- */
@@ -111,10 +118,6 @@ button{font:inherit}
 .motion-toggle .i-play{display:none}
 .motion-toggle[aria-pressed="true"] .i-pause{display:none}
 .motion-toggle[aria-pressed="true"] .i-play{display:block}
-@media (max-width:639px){
-  .header-actions .btn{width:44px;padding:0}
-  .header-actions .btn .label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-}
 @media (min-width:1024px){
   .header-inner{flex-wrap:nowrap;padding:12px 0}
   .brand-link{margin-right:0}

@@ -144,7 +144,7 @@ export function ContactForm() {
         {err("message")}
       </div>
       <div className="hp-form-foot">
-        <button className="hp-btn hp-btn--submit" type="submit" disabled={sending}>
+        <button className="btn btn-primary" type="submit" disabled={sending}>
           <span>{sending ? "Sending…" : "Send message"}</span>
           {sending ? <LoaderCircle className="hp-spin" aria-hidden="true" /> : <ArrowUpRight aria-hidden="true" />}
         </button>

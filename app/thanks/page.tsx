@@ -27,10 +27,10 @@ export default function ThanksPage() {
             </h1>
             <p className="st-text">I&apos;ll reply by email.</p>
             <div className="st-ctas">
-              <a className="hp-btn" href="/">
+              <a className="btn btn-primary" href="/">
                 Back to the home page
               </a>
-              <a className="hp-ghost-btn" href="https://wa.me/923218876265" target="_blank" rel="noopener noreferrer">
+              <a className="btn btn-ghost" href="https://wa.me/923218876265" target="_blank" rel="noopener noreferrer">
                 Message on WhatsApp
                 <ArrowUpRight aria-hidden="true" />
                 <span className="sr-only"> (opens in a new tab)</span>

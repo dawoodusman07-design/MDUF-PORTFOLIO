@@ -274,7 +274,7 @@ export function WorkCardView({ c, index, level = 3 }: { c: WorkCard; index: numb
           {c.scope && <p className="hp-card-scope">{c.scope}</p>}
         </div>
         <p className="hp-card-links">
-          <a className="hp-card-main hp-btn" href={c.href}>
+          <a className="hp-card-main btn btn-primary" href={c.href}>
             <span>{c.cta}</span>
             <span className="sr-only">: {c.title}</span>
             <ArrowRight aria-hidden="true" />

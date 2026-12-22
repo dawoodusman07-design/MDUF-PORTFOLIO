@@ -37,13 +37,13 @@ export default function NotFound() {
               This page doesn&apos;t exist
             </h1>
             <div className="st-ctas">
-              <a className="hp-btn" href="/">
+              <a className="btn btn-primary" href="/">
                 Home
               </a>
-              <a className="hp-ghost-btn" href="/work/">
+              <a className="btn btn-ghost" href="/work/">
                 Work
               </a>
-              <a className="hp-ghost-btn" href="/#contact">
+              <a className="btn btn-ghost" href="/#contact">
                 Contact
               </a>
             </div>

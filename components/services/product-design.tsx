@@ -60,7 +60,7 @@ export function ProductDesignPage() {
         intro="End-to-end UX/UI design for fintech, insurance, and SaaS teams: user flows, Figma design token systems, working HTML prototypes, and developer handoff."
       >
         <div className="sv-hero-cta" data-rv>
-          <a className="hp-btn" href="/#contact">
+          <a className="btn btn-primary" href="/#contact">
             Get in touch
             <ArrowRight aria-hidden="true" />
           </a>

@@ -49,7 +49,7 @@ export function WaysFaq() {
               >
                 <h3 className="hp-cap-title">{w.title}</h3>
                 <p className="hp-cap-text">{w.body}</p>
-                <a className="hp-btn" href="#contact">
+                <a className="btn btn-primary" href="#contact">
                   <span>Get in touch</span>
                   <span className="sr-only">: {w.title}</span>
                   <ArrowDown aria-hidden="true" />

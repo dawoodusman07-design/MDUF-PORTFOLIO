@@ -42,11 +42,11 @@ export function CtaBand() {
           </p>
         </div>
         <div className="pg-cta-btns">
-          <a className="hp-btn pg-btn" href="/#contact">
+          <a className="btn btn-primary" href="/#contact">
             Get in touch
             <ArrowRight aria-hidden="true" />
           </a>
-          <a className="hp-ghost-btn pg-btn" href={WA} target="_blank" rel="noopener noreferrer">
+          <a className="btn btn-ghost" href={WA} target="_blank" rel="noopener noreferrer">
             Message on WhatsApp
             <ArrowUpRight aria-hidden="true" />
             <span className="sr-only"> (opens in a new tab)</span>

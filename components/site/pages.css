@@ -22,9 +22,6 @@
 @media (min-width:1024px){.pg-cta-inner{grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:64px}}
 .pg-cta-text{margin-top:16px}
 .pg-cta-btns{display:flex;flex-wrap:wrap;gap:12px}
-.pg-btn{margin:0}
-.pg-cta .hp-btn svg{transition:transform .25s var(--ease-out)}
-.pg-cta .hp-btn:hover svg{transform:translateX(3px)}
 
 /* Case studies: the "Next case study" card, above the closing band. The link covers the card. */
 .pg-next.hp-panel{padding:48px 0}

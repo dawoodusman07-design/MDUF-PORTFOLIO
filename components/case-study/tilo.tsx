@@ -79,9 +79,9 @@ function SecHead({ n, id, children }: { n: string; id: string; children: ReactNo
   );
 }
 
-function ProtoLink({ className = "hp-btn" }: { className?: string }) {
+function ProtoLink() {
   return (
-    <a className={`${className} tl-proto-btn`} href={PROTOTYPE} target="_blank" rel="noopener noreferrer">
+    <a className="btn btn-primary" href={PROTOTYPE} target="_blank" rel="noopener noreferrer">
       Open the prototype
       <span className="sr-only"> (opens in a new tab)</span>
       <ArrowUpRight aria-hidden="true" />
