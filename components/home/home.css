@@ -378,24 +378,91 @@ html[data-motion="paused"] .hp-mq-track{animation-play-state:paused}
   }
 }
 
-/* ---------- Prototype stack table ---------- */
-.hp-disclosure{margin-top:32px;border-radius:16px;background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
-.hp-disclosure summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;padding:0 24px;cursor:pointer;list-style:none;
-  font:700 1.0625rem/1.4 var(--font-body);color:var(--ink);border-radius:16px}
+/* ---------- Prototype stack: a disclosure with a connection map (stack-map.tsx) ---------- */
+.hp-disclosure{margin-top:32px;border-radius:24px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)}
+.hp-disclosure[data-rv]{translate:none!important}   /* a link target: its reveal only fades, so the link lands exactly */
+.hp-disclosure[open]{box-shadow:0 24px 40px -32px rgba(22,21,19,.35),inset 0 0 0 1px var(--line)}
+.hp-disclosure summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:80px;padding:12px 16px;cursor:pointer;list-style:none;
+  font:800 1.125rem/1.3 var(--font-body);letter-spacing:-.015em;color:var(--ink);border-radius:24px}
 .hp-disclosure summary::-webkit-details-marker{display:none}
-.hp-disclosure summary svg{width:22px;height:22px;flex:none;color:var(--accent-ink);transition:transform .25s var(--ease-out)}
-.hp-disclosure[open] summary svg{transform:rotate(180deg)}
-.hp-disclosure-body{padding:0 24px 24px}
-.hp-disclosure-body>p:first-child{margin:0 0 16px;font-size:.9375rem;line-height:1.6;color:#4A4540}
-.hp-table{width:100%;border-collapse:collapse;font-size:.9375rem;line-height:1.5}
-.hp-table th,.hp-table td{padding:12px 16px 12px 0;text-align:left;vertical-align:top;border-top:1px solid var(--line)}
-.hp-table thead th{padding-top:0;border-top:0;font:600 .8125rem/1.4 var(--font-body);color:var(--ink-muted)}
-.hp-table tbody th{font-weight:700;color:var(--ink)}
-.hp-table td{color:#4A4540}
-@media (max-width:599.98px){
-  .hp-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-  .hp-table tr{display:block;padding:12px 0;border-top:1px solid var(--line)}
-  .hp-table th,.hp-table td{display:block;padding:0;border:0}
+.hp-disclosure summary>span>span{display:block;text-wrap:balance}
+.hp-disclosure summary .hp-disclosure-line{margin-top:4px;font-size:.875rem;font-weight:400;line-height:1.5;letter-spacing:0;color:var(--ink-muted)}
+.hp-disclosure[open] .hp-disclosure-line{display:none}
+.hp-disclosure summary svg{flex:none;width:40px;height:40px;padding:10px;border-radius:50%;background:var(--bg-3);color:var(--accent-ink);stroke-width:2.25;transition:transform .25s var(--ease-out)}
+.hp-disclosure[open] summary svg{background:var(--navy-900);color:#fff;transform:rotate(180deg)}
+.hp-disclosure-body{container-type:inline-size;padding:0 16px 20px}
+.hp-disclosure-body>p:first-child{max-width:47.5rem;margin:0 0 20px;font-size:1rem;line-height:1.55;color:var(--ink-soft)}
+.hp-map-note{display:flex;align-items:center;gap:12px;margin:20px 0 0;font-size:1rem;line-height:1.5;font-weight:700}
+.hp-map-note::before{content:"";flex:none;width:20px;height:2px;background:var(--accent)}
+@media (min-width:768px){
+  .hp-disclosure summary{min-height:88px;padding-inline:32px;font-size:1.375rem}
+  .hp-disclosure summary .hp-disclosure-line{font-size:.9375rem}
+  .hp-disclosure-body{padding:0 32px 32px}
+  .hp-disclosure-body>p:first-child{margin-bottom:32px;font-size:1.125rem}
+  .hp-map-note{margin-top:28px}
+}
+
+/* The map. Two columns: the rows, then the shared Tailwind block. --l2 is the gap between them, which
+   the second line crosses. Default: project name above its navy block (phones and tablets). */
+.hp-map{--l2:1.5rem;--top:6rem;--row:20px;position:relative;display:grid;grid-template-columns:minmax(0,1fr) var(--top);gap:var(--row) var(--l2);margin:0;padding:0;list-style:none}
+.hp-map-row{position:relative;grid-column:1}
+.hp-map-row h4{margin:0 0 8px;font:700 1rem/1.35 var(--font-body);color:var(--ink)}
+.hp-map-row:has(.hp-map-top){grid-column:1/-1;display:grid;grid-template-columns:subgrid}
+.hp-map-row:has(.hp-map-top) h4{grid-column:1/-1}
+.hp-map-colon{opacity:0;margin-right:-1ch}   /* read, not seen; in the text flow, so no space is read before it */
+.hp-map-art{display:none}
+.hp-map-full{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.hp-map-base{position:relative;display:flex;align-items:center;min-height:48px;padding:8px 14px;border-radius:12px;background:var(--navy-900);color:#fff;font:700 .9375rem/1.3 var(--font-body)}
+.hp-map-base::before,.hp-map-base::after{position:absolute;top:50%;margin-top:-1px;border-top:2px solid var(--navy-900);transform-origin:0 50%}
+.hp-map-base::after{content:"";left:100%;width:var(--l2)}
+.hp-map-base.is-optional::after{border-top:2px dashed var(--accent-ink)}
+.hp-map-when{margin-top:6px;font:600 .875rem/1.4 var(--font-body);color:var(--accent-ink-deep)}
+.hp-map-top{display:grid;place-items:center;border-radius:14px;background:var(--orange-200);color:var(--ink);font:800 1rem/1.2 var(--font-body)}
+.hp-map-top--shared{grid-area:1/2/span 3}
+
+/* Very large text on a small screen: no room for a map. Each navy block then holds the full stack. */
+@container (max-width:12.99rem){
+  .hp-map{display:block}
+  .hp-map-row+.hp-map-row{margin-top:var(--row)}
+  .hp-map-row:has(.hp-map-top){display:block}
+  .hp-map :is(.hp-map-base,.hp-map-when,.hp-map-top){display:none}
+  .hp-map-full{position:static;width:auto;height:auto;clip-path:none;white-space:normal;padding:12px 14px;border-radius:12px;background:var(--navy-900);color:#fff;font:700 .9375rem/1.3 var(--font-body)}
+}
+
+/* One line per project type. The rem conditions send enlarged text back to the layout above. */
+@media (min-width:1024px){
+  @container (min-width:50rem){
+    .hp-map{--l1:2.5rem;--l2:9rem;--base:14rem;--top:9rem;--row:16px}
+    .hp-map-row{display:grid;grid-template-columns:80px minmax(0,1fr) var(--base);align-items:center;min-height:80px}
+    .hp-map-row:has(.hp-map-top){grid-template-columns:80px minmax(0,1fr) var(--base) calc(var(--l2) + var(--top))}
+    .hp-map-row h4,.hp-map-row:has(.hp-map-top) h4{grid-column:2;margin:0;padding:0 calc(var(--l1) + var(--air,8px)) 0 16px;font-size:1.125rem;line-height:1.3;letter-spacing:-.01em;text-wrap:balance}
+    .hp-map-art{display:block;width:80px;height:80px;padding:7px 5px 0;border-radius:14px;overflow:hidden;background:var(--bg-3)}
+    .hp-map-art svg{width:100%;height:100%}
+    .hp-map-art--dashboard{background:var(--orange-200)}
+    .hp-map-art--shop{background:var(--navy-700)}
+    .hp-map-base{grid-column:3;min-height:64px;padding:8px 20px;border-radius:14px;font-size:1.125rem}
+    .hp-map-base::before{content:"";right:100%;width:var(--l1)}
+    .hp-map-when{position:absolute;left:calc(100% + var(--l2)/2);top:50%;translate:-50% -50%;margin:0;padding:2px 12px;background:var(--surface);line-height:1.3;white-space:nowrap}
+    .hp-map-when span{display:none}
+    .hp-map-row .hp-map-top{grid-column:4;align-self:stretch;margin-left:var(--l2)}
+    .hp-map-top{border-radius:20px;font-size:1.5rem;letter-spacing:-.015em}
+  }
+}
+@media (min-width:1280px){
+  @container (min-width:66rem){.hp-map{--air:0px;--l1:3rem;--l2:9rem;--base:20rem;--top:12rem}}
+}
+
+/* Plays once, the first time it is opened (reveal.tsx): lines left to right, then the peach blocks; .65s in all. */
+@media (prefers-reduced-motion:no-preference){
+  html.rv-ready:not([data-motion="paused"]) .hp-map:not(.is-in){
+    & .hp-map-base::before,& .hp-map-base::after{transform:scaleX(0)}
+    & :is(.hp-map-top,.hp-map-when){opacity:0}
+  }
+  html.rv-ready:not([data-motion="paused"]) .hp-map.is-in{
+    & .hp-map-base::before{transition:transform .2s var(--ease-out)}
+    & .hp-map-base::after{transition:transform .25s var(--ease-out) .15s}
+    & :is(.hp-map-top,.hp-map-when){transition:opacity .3s var(--ease-out) .35s}
+  }
 }
 
 /* ---------- Specialisations & skills ---------- */
