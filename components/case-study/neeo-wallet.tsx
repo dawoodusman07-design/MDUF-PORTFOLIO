@@ -126,10 +126,10 @@ export function NeeoWalletCaseStudy() {
               <p className="hp-eyebrow" data-rv>
                 UI/UX case study
               </p>
-              <h1 className="cs-title" data-rv>
+              <h1 className="t-h1" data-rv>
                 Neeo <span className="hp-title-accent">Wallet</span>
               </h1>
-              <p className="cs-tag" data-rv>
+              <p className="cs-tag cs-tag--lead" data-rv>
                 More than a place to <em>store</em> crypto: one app to <em>hold</em> and <em>trade</em>.
               </p>
               <p className="cs-tag cs-tag--muted" data-rv>
@@ -147,7 +147,7 @@ export function NeeoWalletCaseStudy() {
             </div>
             <div className="cs-hero-art" data-rv>
               <span className="cs-plate" aria-hidden="true" />
-              <Phone shot="wallets" alt="Neeo Wallet wallets screen with stacked, colour-coded wallet cards" eager sizes="(max-width: 767px) 64vw, 320px" />
+              <Phone shot="wallets" alt="Neeo Wallet wallets screen with stacked, colour-coded wallet cards" eager sizes="(max-width: 767px) 64vw, 300px" />
             </div>
           </div>
         </div>

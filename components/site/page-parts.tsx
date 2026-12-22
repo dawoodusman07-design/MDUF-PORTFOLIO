@@ -14,7 +14,7 @@ export function PageHero({ eyebrow, lead, accent, intro, children }: { eyebrow: 
         <p className="hp-eyebrow" data-rv>
           {eyebrow}
         </p>
-        <h1 id="page-title" className="pg-title" data-rv>
+        <h1 id="page-title" className="t-h1 pg-title" data-rv>
           {lead} <span className="hp-title-accent">{accent}</span>
         </h1>
         <p className="pg-lead" data-rv>

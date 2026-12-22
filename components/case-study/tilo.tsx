@@ -312,7 +312,7 @@ export function TiloCaseStudy() {
               <p className="hp-eyebrow" data-rv>
                 Concept project · Live prototype · English and Arabic
               </p>
-              <h1 className="tl-title" data-rv>
+              <h1 className="t-h1 tl-title" data-rv>
                 Tilo: car insurance, from quote to purchase
               </h1>
               <p className="cs-tag tl-intro" data-rv>

@@ -77,6 +77,12 @@ button{font:inherit}
 .container{width:min(100% - 2*var(--gutter),var(--maxw));margin-inline:auto}
 
 
+/* ---------- Shared type ----------
+   Font, size, weight and spacing live here; colour, margin and max-width stay with each component. */
+/* H1 of every inner page and case study (not the home hero, CV, thanks or 404) */
+.t-h1{font:800 clamp(2.25rem,1.4rem + 3.4vw,4.5rem)/1.04 var(--font-body);letter-spacing:-.035em;text-wrap:balance}
+
+
 /* ---------- Buttons ----------
    One set for the whole site. .btn is the shape; .btn-primary is the orange action; .btn-ghost is the
    outlined second action, for navy panels, and .btn-ghost--cream the same button on cream.

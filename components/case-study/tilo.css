@@ -8,7 +8,7 @@
 /* ---------- Hero ---------- */
 .tl-hero-grid{position:relative;display:grid;gap:48px;align-items:center}
 @media (min-width:1024px){.tl-hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px}}
-.tl-title{margin:0;max-width:13em;font:800 clamp(2.5rem,1.6rem + 3.6vw,4.5rem)/1.02 var(--font-body);letter-spacing:-.035em;color:var(--on-navy);text-wrap:balance}
+.tl-title{max-width:13em}
 .tl-intro{max-width:30em}
 .tl-notice{margin:24px 0 0;max-width:32em;padding:16px 24px;border-radius:16px;background:rgba(247,148,29,.1);box-shadow:inset 0 0 0 1px rgba(247,148,29,.35)}
 .tl-notice p{margin:0;font:500 1rem/1.6 var(--font-body);color:var(--on-navy)}
