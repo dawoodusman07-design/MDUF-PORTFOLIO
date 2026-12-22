@@ -5,6 +5,7 @@ import { SiteShell } from "@/components/site/site-shell";
 import { JsonLd } from "@/components/site/json-ld";
 import { CtaBand } from "@/components/site/page-parts";
 import { NeeoWalletCaseStudy } from "@/components/case-study/neeo-wallet";
+import { NextCase } from "@/components/case-study/next-case";
 import { HomeReveal } from "@/components/home/reveal";
 import "../../site-base.css";
 import "@/components/home/home.css";
@@ -22,6 +23,7 @@ export default function NeeoWalletPage() {
       <SiteShell current="/work/">
         <div className="hp-stage pg-stage">
           <NeeoWalletCaseStudy />
+          <NextCase id="tilo" />
           <CtaBand />
         </div>
       </SiteShell>

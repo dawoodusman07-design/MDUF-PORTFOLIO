@@ -26,6 +26,14 @@
 .pg-cta .hp-btn svg{transition:transform .25s var(--ease-out)}
 .pg-cta .hp-btn:hover svg{transform:translateX(3px)}
 
+/* Case studies: the "Next case study" card, above the closing band. The link covers the card. */
+.pg-next.hp-panel{padding:48px 0}
+@media (min-width:1024px){.pg-next.hp-panel{padding:64px 0}}
+.pg-next-card{gap:16px;padding:24px}
+.pg-next-card .hp-card-text{margin:0}
+@media (min-width:768px){.pg-next-card{flex-direction:row;align-items:end;justify-content:space-between;gap:48px;padding:40px}
+  .pg-next-card .hp-link{flex:none;margin-bottom:-10px}}
+
 /* /work/: the home work cards in a grid. One column, two from 1024; cards in a row share a height. */
 .pg-work-grid{display:grid;gap:16px;margin-inline:auto;padding:0;list-style:none}
 @media (min-width:768px){.pg-work-grid{gap:24px}}
