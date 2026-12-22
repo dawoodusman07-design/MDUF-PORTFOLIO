@@ -17,7 +17,7 @@ export function CvPage() {
         <div className="cv-actions">
           <a className="hp-btn" href={CV_PDF} download>
             <Download aria-hidden="true" />
-            Download PDF
+            Download CV (PDF)
           </a>
           <PrintButton />
         </div>

@@ -16,6 +16,8 @@ const srcset = (base: string, a: number, b: number, ext: string) =>
 const phoneSet = (base: string, ext: string) =>
   `${base}-130.${ext} 130w, ${base}-260.${ext} 260w, ${base}-520.${ext} 520w`;
 const PHONE_SIZES = "(max-width: 639px) 60vw, 130px";
+/* On the home page the phone is smaller below 640, so each card fits one screen (home.css, "Home carousel"). */
+const PHONE_SIZES_HOME = "130px";
 
 /*
   Screenshot mockup drawn in CSS: a plain browser frame with the desktop home page,
@@ -23,7 +25,8 @@ const PHONE_SIZES = "(max-width: 639px) 60vw, 130px";
   App Store screenshot without a frame). Images are shown whole, never cropped.
   Only the first card loads eagerly; width and height are set, so nothing shifts.
 */
-function Mockup({ s, eager }: { s: Shots; eager: boolean }) {
+function Mockup({ s, eager, home }: { s: Shots; eager: boolean; home: boolean }) {
+  const phoneSizes = home ? PHONE_SIZES_HOME : PHONE_SIZES;
   const loading = eager ? "eager" : "lazy";
   return (
     <figure className="hp-mock">
@@ -60,12 +63,12 @@ function Mockup({ s, eager }: { s: Shots; eager: boolean }) {
             <source
               type="image/avif"
               srcSet={phoneSet(W + s.phone, "avif")}
-              sizes={PHONE_SIZES}
+              sizes={phoneSizes}
             />
             <img
               src={`${W}${s.phone}-130.webp`}
               srcSet={phoneSet(W + s.phone, "webp")}
-              sizes={PHONE_SIZES}
+              sizes={phoneSizes}
               width={130}
               height={s.phoneKind === "phone" ? 281 : 282}
               alt={s.phoneAlt}
@@ -160,7 +163,7 @@ export function WorkCardView({ c, index, level = 3 }: { c: WorkCard; index: numb
     return (
       <article className="hp-card hp-card--product" data-cursor="Visit">
         <div className="hp-card-art hp-card-art--shots">
-          <Mockup s={c.shots} eager={index === 0} />
+          <Mockup s={c.shots} eager={index === 0} home={level === 3} />
         </div>
         <div className="hp-card-body">
           <p className="hp-card-label">{c.role}</p>

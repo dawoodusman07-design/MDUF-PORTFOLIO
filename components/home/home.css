@@ -597,3 +597,18 @@ html[data-motion="paused"] .hp-tl-line span{transform:none}
 .hp-card-links .hp-btn{margin:0;align-self:center}
 /* Fixed height at every width; any spare card height sits above the links. */
 .hp-card-art--chat{aspect-ratio:480/304}
+
+/* ---------- Home carousel below 640: each card fits one 800px screen under the 65px sticky header ----------
+   Smaller phone (still shown whole) and tighter spacing. /work/ keeps the larger cards. */
+@media (max-width:639px){
+  .hp-car .hp-mock-stage{padding:16px 0 4px}
+  .hp-car .hp-mock--browser .hp-mock-stage{padding:20px 20px 8px}
+  .hp-car .hp-card--product .hp-mock:not(.hp-mock--phones) :is(.hp-mock-phone,.hp-mock-listing){width:112px}
+  .hp-car .hp-card--product .hp-mock:not(.hp-mock--phones) .hp-mock-listing{width:96px} /* myAlfred has the longest text */
+  .hp-car .hp-mock-cap{padding:4px 20px 0}
+  .hp-car .hp-card-body{padding:16px 20px 0}
+  .hp-car .hp-card-label,.hp-car .hp-card-title,.hp-car .hp-card-text{margin-bottom:8px}
+  .hp-car .hp-card-text{line-height:1.5}
+  .hp-car .hp-card-links{padding:4px 20px 12px;row-gap:0}
+  .hp-car .hp-card--case .hp-card-links{padding:16px 20px 20px}
+}
