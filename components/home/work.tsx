@@ -161,7 +161,7 @@ export function WorkCardView({ c, index, level = 3 }: { c: WorkCard; index: numb
   if (c.kind === "product") {
     const [main, ...rest] = c.links;
     return (
-      <article className="hp-card hp-card--product" data-cursor="Visit">
+      <article className="hp-card hp-card--product" data-card={c.id} data-cursor="Visit">
         <div className="hp-card-art hp-card-art--shots">
           <Mockup s={c.shots} eager={index === 0} home={level === 3} />
         </div>
@@ -205,7 +205,7 @@ export function WorkCardView({ c, index, level = 3 }: { c: WorkCard; index: numb
   if (c.kind === "app") {
     const [main, ...rest] = c.links;
     return (
-      <article className="hp-card hp-card--product" data-cursor="Visit" data-pair="neeo">
+      <article className="hp-card hp-card--product" data-card={c.id} data-cursor="Visit" data-pair="neeo">
         {c.listing ? (
           <div className="hp-card-art hp-card-art--shots">
             <figure className="hp-mock hp-mock--phones">
@@ -263,7 +263,7 @@ export function WorkCardView({ c, index, level = 3 }: { c: WorkCard; index: numb
   }
   if (c.kind === "case") {
     return (
-      <article className="hp-card hp-card--case" data-cursor="View case" data-pair="neeo">
+      <article className="hp-card hp-card--case" data-card={c.id} data-cursor="View case" data-pair="neeo">
         <div className="hp-card-art hp-card-art--shots">
           <Phones phones={c.phones} />
         </div>
@@ -286,7 +286,7 @@ export function WorkCardView({ c, index, level = 3 }: { c: WorkCard; index: numb
   if (c.kind === "concept") {
     const { shot } = c;
     return (
-      <article className="hp-card hp-card--concept" data-cursor={c.caseHref ? "View case" : "Open"}>
+      <article className="hp-card hp-card--concept" data-card={c.id} data-cursor={c.caseHref ? "View case" : "Open"}>
         <div className="hp-card-art hp-card-art--shots">
           <figure className="hp-mock hp-mock--browser">
             <div className="hp-mock-stage">
@@ -343,7 +343,7 @@ export function WorkCardView({ c, index, level = 3 }: { c: WorkCard; index: numb
     );
   }
   return (
-    <article className="hp-card hp-card--motion" data-cursor="View">
+    <article className="hp-card hp-card--motion" data-card={c.id} data-cursor="View">
       <div className="hp-card-art">
         <MotionArt />
       </div>
