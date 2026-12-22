@@ -4,11 +4,10 @@ Rule (CLAUDE.md): screenshots only of public live pages (logged out) and the pub
 
 Captured on 17 December 2026 with Playwright (Chromium), logged out. No cookie banner was shown on any of the four sites at capture time. Each capture is the first screen of the home page, shown whole: resized only, not cropped or edited. Chat and call-back buttons that are part of the live pages were left as they appear.
 
-The InsuranceMarket.ae home page and the HolidayMarket.ae desktop home page were retaken on 22 December 2026: see "Live screens, 22 December 2026" below.
+The InsuranceMarket.ae and HolidayMarket.ae home pages were retaken on 22 December 2026: see "Live screens, 22 December 2026" below.
 
 | Files in public/images/work/ | Source | Capture |
 | --- | --- | --- |
-| holidaymarket-mobile-130 / -260 / -520 (.avif, .webp) | https://www.holidaymarket.ae/ | 390×844 at 2x, mobile user agent |
 | creditmarket-desktop-400 / -800 (.avif, .webp) | https://www.creditmarket.ae/ | 1440×900, desktop |
 | creditmarket-mobile-130 / -260 / -520 (.avif, .webp) | https://www.creditmarket.ae/ | 390×844 at 2x, mobile user agent |
 | myalfred-desktop-400 / -800 (.avif, .webp) | https://www.myalfred.com/ | 1440×900, desktop |
@@ -26,28 +25,29 @@ Neeo Wallet card: existing case-study images, unchanged:
 
 Same method as above: Playwright (Chromium), logged out, first screen only, resized only. No forms, quotes, logins or submits. Every URL comes from the site's own links; the business insurance page is linked in the InsuranceMarket.ae footer.
 
-Elements in the "Hidden" column were hidden in the page (CSS `display: none`) before the capture, so the page closed up around them. The InsuranceMarket.ae logo is one flat image, so its rating line and badge were masked with a CSS `clip-path` on that image in the page. No screenshot was cropped or retouched.
+Elements in the "Hidden" column were hidden in the page (CSS `display: none`) before the capture, so the page closed up around them. The InsuranceMarket.ae logo is one flat image, so its rating line and badge were masked with a CSS `clip-path` on that image in the page. No screenshot was cropped or retouched. The metro station picture on the InsuranceMarket.ae home page was kept; only its text line is hidden. The mobile HolidayMarket.ae header shows no "Sign In" button.
 
 | Files in public/images/work/ | Source | Capture | Hidden |
 | --- | --- | --- | --- |
-| insurancemarket-desktop-400 / -800 (.avif, .webp) | https://insurancemarket.ae/ | 1440×900, desktop | Logo: the Google rating line and the Great Place to Work badge; "UAE's largest insurance platform" line; Google rating line; "Highest rated insurance platform" badge |
-| insurancemarket-mobile-130 / -260 / -520 (.avif, .webp) | https://insurancemarket.ae/ | 390×844 at 2x, mobile user agent | Logo: the Google rating line and the Great Place to Work badge; "UAE's largest insurance platform" line; Google rating line; "Highest rated insurance platform" badge |
+| insurancemarket-desktop-400 / -800 (.avif, .webp) | https://insurancemarket.ae/ | 1440×900, desktop | Logo: the Google rating line and the Great Place to Work badge; "UAE's largest insurance platform" line; Google rating line; "Highest rated insurance platform" badge; "honoured to be recognised" metro station line |
+| insurancemarket-mobile-130 / -260 / -520 (.avif, .webp) | https://insurancemarket.ae/ | 390×844 at 2x, mobile user agent | Logo: the Google rating line and the Great Place to Work badge; "UAE's largest insurance platform" line; Google rating line; "Highest rated insurance platform" badge; "honoured to be recognised" metro station line |
 | insurancemarket-car-desktop-400 / -800 (.avif, .webp) | https://insurancemarket.ae/car-insurance/ | 1440×900, desktop | Logo: the Google rating line and the Great Place to Work badge; stats strip |
 | insurancemarket-car-mobile-130 / -260 / -520 (.avif, .webp) | https://insurancemarket.ae/car-insurance/ | 390×844 at 2x, mobile user agent | Logo: the Google rating line and the Great Place to Work badge |
 | insurancemarket-travel-desktop-400 / -800 (.avif, .webp) | https://insurancemarket.ae/travel-insurance/ | 1440×900, desktop | Logo: the Google rating line and the Great Place to Work badge; stats strip |
 | insurancemarket-travel-mobile-130 / -260 / -520 (.avif, .webp) | https://insurancemarket.ae/travel-insurance/ | 390×844 at 2x, mobile user agent | Logo: the Google rating line and the Great Place to Work badge; Google rating line |
 | insurancemarket-business-desktop-400 / -800 (.avif, .webp) | https://insurancemarket.ae/business-insurance/ | 1440×900, desktop | Logo: the Google rating line and the Great Place to Work badge; Google rating line |
 | insurancemarket-business-mobile-130 / -260 / -520 (.avif, .webp) | https://insurancemarket.ae/business-insurance/ | 390×844 at 2x, mobile user agent | Logo: the Google rating line and the Great Place to Work badge; Google rating line |
-| insurancemarket-savings-desktop-400 / -800 (.avif, .webp) | https://insurancemarket.ae/savings-plan/ | 1440×900, desktop | Logo: the Google rating line and the Great Place to Work badge; Google score; "Highest rated insurance platform" badge; stats strip |
+| insurancemarket-savings-desktop-400 / -800 (.avif, .webp) | https://insurancemarket.ae/savings-plan/ | 1440×900, desktop | Logo: the Google rating line and the Great Place to Work badge; Google score; "Highest rated insurance platform" badge; stats strip; Savings Calculator section |
 | insurancemarket-savings-mobile-130 / -260 / -520 (.avif, .webp) | https://insurancemarket.ae/savings-plan/ | 390×844 at 2x, mobile user agent | Logo: the Google rating line and the Great Place to Work badge; Google rating line; "Highest rated insurance platform" badge |
 | insurancemarket-cyber-desktop-400 / -800 (.avif, .webp) | https://insurancemarket.ae/cyber-insurance/ | 1440×900, desktop | Logo: the Google rating line and the Great Place to Work badge; Google score; "Highest rated insurance platform" badge; stats strip |
 | insurancemarket-cyber-mobile-130 / -260 / -520 (.avif, .webp) | https://insurancemarket.ae/cyber-insurance/ | 390×844 at 2x, mobile user agent | Logo: the Google rating line and the Great Place to Work badge; Google rating line; "Highest rated insurance platform" badge; stats strip |
-| holidaymarket-desktop-400 / -800 (.avif, .webp) | https://www.holidaymarket.ae/ | 1440×900, desktop | WhatsApp / travel expert widget |
-| holidaymarket-packages-desktop-400 / -800 (.avif, .webp) | https://www.holidaymarket.ae/packages | 1440×900, desktop | WhatsApp / travel expert widget; star ratings, scores and Google review counts |
+| holidaymarket-desktop-400 / -800 (.avif, .webp) | https://www.holidaymarket.ae/ | 1440×900, desktop | WhatsApp / travel expert widget; Christmas section (with the "Selling fast" and "Most-booked" labels and the deal cards); "Sign In" button |
+| holidaymarket-mobile-130 / -260 / -520 (.avif, .webp) | https://www.holidaymarket.ae/ | 390×844 at 2x, mobile user agent | WhatsApp / travel expert widget; Christmas section (with the "Selling fast" and "Most-booked" labels and the deal cards); star ratings, scores and Google review counts |
+| holidaymarket-packages-desktop-400 / -800 (.avif, .webp) | https://www.holidaymarket.ae/packages | 1440×900, desktop | WhatsApp / travel expert widget; star ratings, scores and Google review counts; "Sign In" button |
 | holidaymarket-packages-mobile-130 / -260 / -520 (.avif, .webp) | https://www.holidaymarket.ae/packages | 390×844 at 2x, mobile user agent | WhatsApp / travel expert widget; star ratings, scores and Google review counts |
-| holidaymarket-staycations-desktop-400 / -800 (.avif, .webp) | https://www.holidaymarket.ae/staycations | 1440×900, desktop | WhatsApp / travel expert widget; star ratings, scores and Google review counts |
+| holidaymarket-staycations-desktop-400 / -800 (.avif, .webp) | https://www.holidaymarket.ae/staycations | 1440×900, desktop | WhatsApp / travel expert widget; star ratings, scores and Google review counts; "Sign In" button |
 | holidaymarket-staycations-mobile-130 / -260 / -520 (.avif, .webp) | https://www.holidaymarket.ae/staycations | 390×844 at 2x, mobile user agent | WhatsApp / travel expert widget; star ratings, scores and Google review counts |
-| holidaymarket-visas-desktop-400 / -800 (.avif, .webp) | https://www.holidaymarket.ae/visas | 1440×900, desktop | WhatsApp / travel expert widget |
+| holidaymarket-visas-desktop-400 / -800 (.avif, .webp) | https://www.holidaymarket.ae/visas | 1440×900, desktop | WhatsApp / travel expert widget; "Sign In" button |
 | holidaymarket-visas-mobile-130 / -260 / -520 (.avif, .webp) | https://www.holidaymarket.ae/visas | 390×844 at 2x, mobile user agent | WhatsApp / travel expert widget |
 | creditmarket-credit-cards-desktop-400 / -800 (.avif, .webp) | https://www.creditmarket.ae/credit-card | 1440×900, desktop | Nothing |
 | creditmarket-credit-cards-mobile-130 / -260 / -520 (.avif, .webp) | https://www.creditmarket.ae/credit-card | 390×844 at 2x, mobile user agent | Nothing |
@@ -59,7 +59,7 @@ Elements in the "Hidden" column were hidden in the page (CSS `display: none`) be
 | myalfred-rewards-desktop-400 / -800 (.avif, .webp) | https://www.myalfred.com/alfred-coins/ | 1440×900, desktop | Nothing |
 | myalfred-rewards-mobile-130 / -260 / -520 (.avif, .webp) | https://www.myalfred.com/alfred-coins/ | 390×844 at 2x, mobile user agent | Nothing |
 
-Not replaced: holidaymarket-mobile (the widget was not visible in it), creditmarket-desktop, creditmarket-mobile, myalfred-desktop and myalfred-app-store-1.
+Not replaced: creditmarket-desktop, creditmarket-mobile, myalfred-desktop and myalfred-app-store-1.
 
 ## Neeo Messenger (NeeoPal)
 
