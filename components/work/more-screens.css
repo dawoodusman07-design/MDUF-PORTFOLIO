@@ -21,8 +21,8 @@
 .ms-fig--mobile img{aspect-ratio:390/844}
 .ms-zoom{position:absolute;right:8px;bottom:8px;display:grid;place-items:center;width:24px;height:24px;border-radius:999px;color:#fff;background:var(--navy-950)}
 .ms-zoom svg{width:12px;height:12px}
-/* Room for two lines, so both rows in a pair of cards end level. */
-.ms-cap{min-height:2.8em;margin-top:8px;font:500 .75rem/1.4 var(--font-body);color:var(--slate-300);overflow-wrap:break-word}
+/* Room for three lines, so the galleries in a pair of cards line up. */
+.ms-cap{min-height:4.2em;margin-top:8px;font:500 .75rem/1.4 var(--font-body);color:var(--slate-300);overflow-wrap:break-word}
 .ms-note{margin-block:24px 48px;font-size:.875rem;line-height:1.6;color:var(--slate-300)}
 
 .ms-dialog{position:fixed;inset:0;width:100%;height:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:8px 16px 16px;border:0;color:var(--on-navy);background:var(--navy-950);overscroll-behavior:contain}

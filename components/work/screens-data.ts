@@ -33,6 +33,9 @@ export const MORE_SCREENS: Record<string, ScreenSet> = {
   insurancemarket: set("InsuranceMarket.ae", "insurancemarket", [
     ["Car insurance", "car"],
     ["Travel insurance", "travel"],
+    ["Business insurance", "business-section"],
+    ["Business cover picker", "business-picker"],
+    ["Group health insurance", "group-health"],
     ["Savings", "savings"],
     ["Cyber insurance", "cyber"],
   ]),
