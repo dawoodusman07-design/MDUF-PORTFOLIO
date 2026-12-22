@@ -42,10 +42,10 @@ html:not(.js) .mv-section{display:block}
 .mg-play{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--accent);color:var(--navy-950)}
 .mg-play svg{width:22px;height:22px;margin-left:3px;fill:currentColor}
 .mg-meta{display:grid;gap:4px;padding:16px 16px 20px}
-.mg-label{font:600 .75rem/1.4 var(--font-body);color:var(--slate-300)}
-.mg-title{font:800 1.0625rem/1.25 var(--font-body);letter-spacing:-.01em}
-.mg-body{font:400 .8125rem/1.45 var(--font-body);color:var(--slate-300)}
-.mg-cta{margin-top:4px;font:700 .8125rem/1.3 var(--font-body);color:var(--accent)}
+.mg-label{font:600 .875rem/1.4 var(--font-body);color:var(--slate-300)}
+.mg-title{font:800 1.125rem/1.25 var(--font-body);letter-spacing:-.01em}
+.mg-body{font:400 .875rem/1.45 var(--font-body);color:var(--slate-300)}
+.mg-cta{margin-top:4px;font:700 .875rem/1.3 var(--font-body);color:var(--accent)}
 
 /* ---------- Plain project grid (always shown; the only list below 768 or with reduced motion) ---------- */
 .mv-grid{display:grid;gap:16px;margin-inline:auto;padding:0;list-style:none}

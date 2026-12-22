@@ -25,19 +25,21 @@
 .oh-title{margin:var(--space-2) 0 0;font-family:var(--font-display)}
 .oh-title-name{display:block;font-weight:800;font-size:clamp(2.25rem,1rem + 3.6vw,4.25rem);line-height:1.05;letter-spacing:-.035em;color:var(--on-navy);text-wrap:balance}
 .oh-title-role{display:block;margin-top:var(--space-1);font-weight:600;font-size:clamp(1.125rem,.8rem + 1.1vw,1.75rem);line-height:1.3;letter-spacing:-.01em;color:var(--accent);text-wrap:balance}
-.oh-lede{max-width:640px;margin:var(--space-3) auto 0;font-size:1rem;line-height:1.6;color:var(--slate-300)}
-@media (min-width:768px){.oh-lede{font-size:1.0625rem}}
+.oh-lede{max-width:640px;margin:var(--space-3) auto 0;font-size:var(--text-lead);line-height:1.6;color:var(--slate-300)}
 .oh-lede strong{font-weight:600;color:var(--on-navy)}
 .oh-ctas{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:var(--space-4)}
 
 /* ---------- Corners ---------- */
 .oh-corners{position:relative;z-index:3;order:2;display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:var(--space-3)}
-.oh-status,.oh-since{display:inline-flex;align-items:center;gap:10px;margin:0;font-size:.8125rem;line-height:1.4;color:var(--slate-300)}
+.oh-status,.oh-since{display:inline-flex;align-items:center;gap:10px;margin:0;font-size:.875rem;line-height:1.4;color:var(--slate-300)}
 .oh-status-dot{flex:none;width:8px;height:8px;border-radius:50%;background:var(--signal);box-shadow:0 0 0 4px rgba(61,220,151,.15)}
 @media (min-width:1024px){
   .oh-corners{position:absolute;left:50%;bottom:var(--space-4);transform:translateX(-50%);flex-direction:row;justify-content:space-between;margin:0;pointer-events:none}
   .oh-since::before{content:"";width:24px;height:2px;border-radius:1px;background:rgba(182,193,210,.35)}
 }
+
+/* At 14px the left line touches the front card here. */
+@media (min-width:1024px) and (max-width:1279.98px){.oh-status,.oh-since{font-size:.8125rem}}
 
 /* ---------- Stages ---------- */
 .oh-stagebox{display:none}
@@ -148,8 +150,8 @@
 .oh-side-chip{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;color:var(--navy-950);
   background:linear-gradient(150deg,#FFB862,var(--accent));box-shadow:inset 0 1px 0 rgba(255,255,255,.45)}
 .oh-side-chip svg{width:17px;height:17px}
-.oh-side-title{margin:16px 0 0;font:700 1.0625rem/1.25 var(--font-body);letter-spacing:-.01em;color:var(--ink)}
-.oh-side-line{margin:8px 0 0;font-size:.8125rem;line-height:1.4;color:var(--ink-muted)}
+.oh-side-title{margin:16px 0 0;font:700 1rem/1.25 var(--font-body);letter-spacing:-.01em;color:var(--ink)}
+.oh-side-line{margin:8px 0 0;font-size:.875rem;line-height:1.4;color:var(--ink-muted)}
 
 
 /* Side cards and lines need room beside the centred copy */

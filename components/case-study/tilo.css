@@ -140,7 +140,7 @@
 /* Call to action */
 .tl-cta{grid-template-columns:1fr}
 @media (min-width:1024px){.tl-cta{grid-template-columns:1fr}}
-.tl-cta-notice{margin:0;max-width:40em;font:500 clamp(1.0625rem,1rem + .3vw,1.25rem)/1.6 var(--font-body);color:var(--on-navy)}
+.tl-cta-notice{margin:0;max-width:40em;font:500 clamp(1.125rem,1rem + .3vw,1.25rem)/1.6 var(--font-body);color:var(--on-navy)}
 .tl-cta .tl-hero-cta{margin-top:24px}
 
 /* Hover: screens lift slightly (motion on, fine pointers only). */

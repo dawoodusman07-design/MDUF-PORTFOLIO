@@ -9,8 +9,7 @@
    with the fallback font and re-wrapped titles when the web font arrived. Values = the old
    ch width in Plus Jakarta Sans ("0" = .732em at 400, .724em at 500, .7em at 800). */
 .pg-title{max-width:12.6em}
-.pg-lead{margin:24px 0 0;max-width:43.92em;font-size:1.0625rem;line-height:1.65;color:var(--slate-300)}
-@media (min-width:768px){.pg-lead{font-size:1.125rem}}
+.pg-lead{margin:24px 0 0;max-width:43.92em;font-size:var(--text-lead);line-height:1.65;color:var(--slate-300)}
 
 .pg-section.hp-panel{padding:56px 0}
 @media (min-width:768px){.pg-section.hp-panel{padding:80px 0}}

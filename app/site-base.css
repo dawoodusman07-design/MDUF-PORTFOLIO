@@ -40,6 +40,7 @@
 
   /* Type */
   --font-mono:ui-monospace,"Cascadia Mono","Segoe UI Mono",Menlo,monospace;
+  --text-lead:1rem;              /* intro text: 18px from 768 */
 
   /* 8 pt spacing */
   --space-1:8px;--space-2:16px;--space-3:24px;--space-4:32px;--space-5:40px;
@@ -52,7 +53,7 @@
   --header-h:112px;
 
 }
-@media (min-width:768px){:root{--gutter:32px;--header-h:72px}}
+@media (min-width:768px){:root{--gutter:32px;--header-h:72px;--text-lead:1.125rem}}
 @media (min-width:1440px){:root{--gutter:48px}}
 
 
