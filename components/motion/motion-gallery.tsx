@@ -130,7 +130,7 @@ export function MotionGallery() {
     <section ref={section} className="mg" aria-labelledby="mg-heading">
       <div className="mg-sticky">
         <div className="hp-wrap mg-bar">
-          <h2 id="mg-heading" className="mg-heading">
+          <h2 id="mg-heading" className="t-large">
             Selected motion work
           </h2>
           <p className="mg-hint">Scroll to turn the ring, or use the arrow keys on a card.</p>

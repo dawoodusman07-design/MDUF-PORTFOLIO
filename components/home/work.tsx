@@ -167,7 +167,7 @@ export function WorkCardView({ c, index, level = 3 }: { c: WorkCard; index: numb
         </div>
         <div className="hp-card-body">
           <p className="hp-card-label">{c.role}</p>
-          <H className="hp-card-title">{c.title}</H>
+          <H className="t-medium hp-card-title">{c.title}</H>
           {c.body.map((p, i) => (
             <p key={i} className="hp-card-text">
               {p}
@@ -225,7 +225,7 @@ export function WorkCardView({ c, index, level = 3 }: { c: WorkCard; index: numb
         )}
         <div className="hp-card-body">
           <p className="hp-card-label">{c.role}</p>
-          <H className="hp-card-title">{c.title}</H>
+          <H className="t-medium hp-card-title">{c.title}</H>
           {c.body.map((p, i) => (
             <p key={i} className="hp-card-text">
               {p}
@@ -269,12 +269,12 @@ export function WorkCardView({ c, index, level = 3 }: { c: WorkCard; index: numb
         </div>
         <div className="hp-card-body">
           <p className="hp-card-label">{c.label}</p>
-          <H className="hp-card-title">{c.title}</H>
+          <H className="t-medium hp-card-title">{c.title}</H>
           <p className="hp-card-text">{c.body}</p>
           {c.scope && <p className="hp-card-scope">{c.scope}</p>}
         </div>
         <p className="hp-card-links">
-          <a className="hp-card-main hp-btn" href={c.href}>
+          <a className="hp-card-main btn btn-primary" href={c.href}>
             <span>{c.cta}</span>
             <span className="sr-only">: {c.title}</span>
             <ArrowRight aria-hidden="true" />
@@ -317,7 +317,7 @@ export function WorkCardView({ c, index, level = 3 }: { c: WorkCard; index: numb
               <li key={t}>{t}</li>
             ))}
           </ul>
-          <H className="hp-card-title">{c.title}</H>
+          <H className="t-medium hp-card-title">{c.title}</H>
           <p className="hp-card-text">{c.body}</p>
         </div>
         <p className="hp-card-links">
@@ -349,7 +349,7 @@ export function WorkCardView({ c, index, level = 3 }: { c: WorkCard; index: numb
       </div>
       <div className="hp-card-body">
         <p className="hp-card-label">{c.label}</p>
-        <H className="hp-card-title">{c.title}</H>
+        <H className="t-medium hp-card-title">{c.title}</H>
         <p className="hp-card-text">{c.body}</p>
       </div>
       <p className="hp-card-links">

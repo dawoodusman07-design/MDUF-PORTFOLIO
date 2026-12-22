@@ -4,8 +4,8 @@ import { PageHero } from "@/components/site/page-parts";
 import "./services.css";
 
 /*
-  /services/product-design/ (Stage 3.5). Copy word for word from the old static
-  page; only the H1 moved to sentence case. Head and JSON-LD:
+  /services/product-design/ (Stage 3.5). Copy from the old static page, with the
+  H1 in sentence case and first person in the steps. Head and JSON-LD:
   legacy/pages/services-product-design.json.
 */
 const RECEIVE = [
@@ -25,7 +25,7 @@ const STEPS = [
     h: "Understand",
     p: "I learn who uses the product, what the business needs from it, and what cannot change.",
     need: "Access to the product or the idea, and the person who makes decisions.",
-    get: "A short brief of the problem we agree to solve.",
+    get: "A short brief of the problem you and I agree to solve.",
   },
   {
     n: "02",
@@ -60,7 +60,7 @@ export function ProductDesignPage() {
         intro="End-to-end UX/UI design for fintech, insurance, and SaaS teams: user flows, Figma design token systems, working HTML prototypes, and developer handoff."
       >
         <div className="sv-hero-cta" data-rv>
-          <a className="hp-btn" href="/#contact">
+          <a className="btn btn-primary" href="/#contact">
             Get in touch
             <ArrowRight aria-hidden="true" />
           </a>
@@ -70,7 +70,7 @@ export function ProductDesignPage() {
       <section className="hp-panel hp-panel--cream pg-section" id="receive" aria-labelledby="receive-heading">
         <div className="hp-wrap">
           <h2 id="receive-heading" className="hp-title" data-rv>
-            What you receive
+            What you <span className="hp-title-accent">receive</span>
           </h2>
           <ul className="sv-receive" role="list">
             {RECEIVE.map((r, i) => (
@@ -106,15 +106,15 @@ export function ProductDesignPage() {
                 <span className="sv-num" aria-hidden="true">
                   {s.n}
                 </span>
-                <h3>{s.h}</h3>
+                <h3 className="t-card">{s.h}</h3>
                 <p>{s.p}</p>
                 <dl>
                   <div>
-                    <dt>We need from you</dt>
+                    <dt className="t-label">What I need from you</dt>
                     <dd>{s.need}</dd>
                   </div>
                   <div>
-                    <dt>You get</dt>
+                    <dt className="t-label">You get</dt>
                     <dd>{s.get}</dd>
                   </div>
                 </dl>

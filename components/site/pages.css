@@ -8,9 +8,8 @@
 /* Max widths are in em, not ch (stage 3.10): ch is the width of the font's "0", so it changed
    with the fallback font and re-wrapped titles when the web font arrived. Values = the old
    ch width in Plus Jakarta Sans ("0" = .732em at 400, .724em at 500, .7em at 800). */
-.pg-title{margin:0;max-width:12.6em;font:800 clamp(2.25rem,1.4rem + 3.4vw,4.5rem)/1.04 var(--font-body);letter-spacing:-.035em;color:var(--on-navy);text-wrap:balance}
-.pg-lead{margin:24px 0 0;max-width:43.92em;font-size:1.0625rem;line-height:1.65;color:var(--slate-300)}
-@media (min-width:768px){.pg-lead{font-size:1.125rem}}
+.pg-title{max-width:12.6em}
+.pg-lead{margin:24px 0 0;max-width:43.92em;font-size:var(--text-lead);line-height:1.65;color:var(--slate-300)}
 
 .pg-section.hp-panel{padding:56px 0}
 @media (min-width:768px){.pg-section.hp-panel{padding:80px 0}}
@@ -22,9 +21,6 @@
 @media (min-width:1024px){.pg-cta-inner{grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:64px}}
 .pg-cta-text{margin-top:16px}
 .pg-cta-btns{display:flex;flex-wrap:wrap;gap:12px}
-.pg-btn{margin:0}
-.pg-cta .hp-btn svg{transition:transform .25s var(--ease-out)}
-.pg-cta .hp-btn:hover svg{transform:translateX(3px)}
 
 /* Case studies: the "Next case study" card, above the closing band. The link covers the card. */
 .pg-next.hp-panel{padding:48px 0}

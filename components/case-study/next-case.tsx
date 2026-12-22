@@ -21,7 +21,7 @@ export function NextCase({ id }: { id: "tilo" | "neeo-wallet" }) {
         <article className="hp-card pg-next-card" data-rv>
           <div>
             <p className="hp-eyebrow">Next case study</p>
-            <h2 id="next-case" className="hp-card-title">
+            <h2 id="next-case" className="t-medium hp-card-title">
               {c.title}
             </h2>
             <p className="hp-card-text">{c.body.split(/(?<=\.)\s/)[0]}</p>

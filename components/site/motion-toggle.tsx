@@ -28,7 +28,7 @@ export function MotionToggle() {
 export function FooterMotionToggle() {
   const { userPaused } = useMotion();
   return (
-    <button className="hp-ghost-btn hp-footer-motion" type="button" onClick={toggleMotion}>
+    <button className="btn btn-ghost hp-footer-motion" type="button" onClick={toggleMotion}>
       {userPaused ? <Play aria-hidden="true" /> : <Pause aria-hidden="true" />}
       <span>{userPaused ? "Play all motion" : "Pause all motion"}</span>
     </button>

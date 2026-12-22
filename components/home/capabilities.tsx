@@ -26,7 +26,7 @@ export function Capabilities() {
         <TiltList className="hp-cap-grid">
           {CAP_CARDS.map((c, i) => (
             <li key={c.title} className="hp-cap" data-rv data-tilt style={{ ["--i" as string]: i }}>
-              <h3 className="hp-cap-title">{c.title}</h3>
+              <h3 className="t-card hp-cap-title">{c.title}</h3>
               <p className="hp-cap-text">{c.body}</p>
               {c.link && (
                 <a className="hp-arrow" href={c.link.href}>
@@ -43,7 +43,7 @@ export function Capabilities() {
           <header className="hp-head">
             <div className="hp-head-main" data-rv>
               <p className="hp-eyebrow">Tools I design with</p>
-              <h3 id="tools-heading" className="hp-subtitle">
+              <h3 id="tools-heading" className="t-large">
                 From design to <span className="hp-title-accent">working prototypes</span>
               </h3>
             </div>
@@ -62,7 +62,7 @@ export function Capabilities() {
 
         {/* Specialisations & skills: the brief's nine and the hero ring's eight, merged. */}
         <div className="hp-spec">
-          <h3 id="spec-heading" className="hp-subtitle" data-rv>
+          <h3 id="spec-heading" className="t-large hp-spec-title" data-rv>
             Specialisations <span className="hp-title-accent">&amp; skills</span>
           </h3>
           <ul className="hp-spec-list" aria-labelledby="spec-heading">

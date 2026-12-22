@@ -15,7 +15,7 @@ export function CvPage() {
     <section className="hp-panel hp-panel--cream cv-panel" aria-label="Curriculum vitae">
       <div className="hp-wrap">
         <div className="cv-actions">
-          <a className="hp-btn" href={CV_PDF} download>
+          <a className="btn btn-primary" href={CV_PDF} download>
             <Download aria-hidden="true" />
             Download CV (PDF)
           </a>

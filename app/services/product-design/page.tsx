@@ -16,7 +16,7 @@ export default function ProductDesignRoute() {
   return (
     <>
       <JsonLd data={(head as LegacyHead).jsonld} />
-      <SiteShell>
+      <SiteShell current="#services">
         <div className="hp-stage pg-stage">
           <ProductDesignPage />
           <CtaBand />

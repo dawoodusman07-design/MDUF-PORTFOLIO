@@ -32,7 +32,7 @@ export function Experience() {
                   <p className="hp-role-meta">
                     <strong>{r.org}</strong> · {r.dates} <span>· {r.place}</span>
                   </p>
-                  <h4 className="hp-role-title">{r.title}</h4>
+                  <h4 className="t-card hp-role-title">{r.title}</h4>
                   {r.products && <p className="hp-role-products">{r.products}</p>}
                   <p className="hp-role-summary">{r.summary}</p>
                   <ul className="hp-role-list">

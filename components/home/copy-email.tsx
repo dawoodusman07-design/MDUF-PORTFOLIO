@@ -24,7 +24,7 @@ export function CopyEmail({ email }: { email: string }) {
   };
   return (
     <>
-      <button className="hp-ghost-btn" type="button" onClick={copy}>
+      <button className="btn btn-ghost" type="button" onClick={copy}>
         {copied ? <Check aria-hidden="true" /> : <Copy aria-hidden="true" />}
         <span>{copied ? "Copied" : "Copy email address"}</span>
       </button>

@@ -45,7 +45,7 @@
 .ask-intro{margin:0 0 12px;color:var(--ink-muted);font-size:.875rem;line-height:1.5}
 .ask-intro a{color:var(--accent-ink);text-decoration:underline;text-underline-offset:2px}
 
-.ask-starters-label{margin:0 0 8px;font-size:.8125rem;font-weight:600;color:var(--ink-muted)}
+.ask-starters-label{margin:0 0 8px;font-size:.875rem;font-weight:600;color:var(--ink-muted)}
 .ask-starters ul{display:flex;flex-direction:column;gap:8px;margin:0 0 4px;padding:0;list-style:none}
 .ask-chip{display:block;width:100%;min-height:44px;padding:10px 14px;text-align:start;cursor:pointer;
   border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--bg-2);color:var(--ink);
@@ -71,5 +71,5 @@
 .ask-send:hover:not(:disabled){background:var(--accent-hover)}
 .ask-send:disabled{opacity:.5;cursor:default}
 .ask-send svg{width:18px;height:18px}
-.ask-count{padding:0 16px 10px;margin:0;font-size:.75rem;color:var(--ink-muted);background:var(--bg)}
+.ask-count{padding:0 16px 10px;margin:0;font-size:.875rem;color:var(--ink-muted);background:var(--bg)}
 @media print{.ask-launcher,.ask-panel{display:none!important}}

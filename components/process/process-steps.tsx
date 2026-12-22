@@ -24,7 +24,7 @@ export function ProcessSteps() {
             <section key={p.id} id={p.id} className="pr-phase" aria-labelledby={`${p.id}-h`}>
               <header className="pr-phase-head" data-rv>
                 <p className="pr-kicker">{p.kicker}</p>
-                <h2 id={`${p.id}-h`} className="pr-phase-name">
+                <h2 id={`${p.id}-h`} className="t-large">
                   {p.name}
                 </h2>
                 <p className="pr-phase-label">{p.label}</p>
@@ -36,21 +36,21 @@ export function ProcessSteps() {
                       {s.n}
                     </span>
                     <div className="pr-step-body">
-                      <h3 className="pr-step-title">
+                      <h3 className="t-card pr-step-title">
                         <span className="sr-only">Step {s.n}: </span>
                         {s.title}
                       </h3>
                       <dl className="pr-dl">
                         <div>
-                          <dt>What I do</dt>
+                          <dt className="t-label">What I do</dt>
                           <dd>{s.doing}</dd>
                         </div>
                         <div>
-                          <dt>What it produces</dt>
+                          <dt className="t-label">What it produces</dt>
                           <dd>{s.output}</dd>
                         </div>
                         <div className="pr-ai">
-                          <dt>
+                          <dt className="t-label">
                             <Sparkles aria-hidden="true" />
                             Where AI helps
                           </dt>

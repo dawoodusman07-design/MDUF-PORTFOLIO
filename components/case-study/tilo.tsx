@@ -79,9 +79,9 @@ function SecHead({ n, id, children }: { n: string; id: string; children: ReactNo
   );
 }
 
-function ProtoLink({ className = "hp-btn" }: { className?: string }) {
+function ProtoLink() {
   return (
-    <a className={`${className} tl-proto-btn`} href={PROTOTYPE} target="_blank" rel="noopener noreferrer">
+    <a className="btn btn-primary" href={PROTOTYPE} target="_blank" rel="noopener noreferrer">
       Open the prototype
       <span className="sr-only"> (opens in a new tab)</span>
       <ArrowUpRight aria-hidden="true" />
@@ -220,7 +220,7 @@ function Steps({ items, label, numbered = false }: { items: { h: string; p: stri
     <List className="tl-journey" role="list" tabIndex={0} aria-label={label}>
       {items.map((s, i) => (
         <li key={s.h}>
-          <h3>
+          <h3 className="t-card">
             {numbered && `${i + 1}. `}
             {s.h}
           </h3>
@@ -312,7 +312,7 @@ export function TiloCaseStudy() {
               <p className="hp-eyebrow" data-rv>
                 Concept project · Live prototype · English and Arabic
               </p>
-              <h1 className="tl-title" data-rv>
+              <h1 className="t-h1 tl-title" data-rv>
                 Tilo: car insurance, from quote to purchase
               </h1>
               <p className="cs-tag tl-intro" data-rv>
@@ -342,13 +342,13 @@ export function TiloCaseStudy() {
         <div className="hp-wrap">
           {/* In short */}
           <section className="tl-short" aria-labelledby="tl-short" data-rv>
-            <h2 id="tl-short" className="cs-label">
+            <h2 id="tl-short" className="t-label cs-label">
               In short
             </h2>
             <dl>
               {SUMMARY.map(([k, v]) => (
                 <div key={k}>
-                  <dt>{k}</dt>
+                  <dt className="t-card">{k}</dt>
                   <dd>{v}</dd>
                 </div>
               ))}
@@ -366,7 +366,7 @@ export function TiloCaseStudy() {
 
           {/* At a glance */}
           <section className="tl-glance" aria-labelledby="tl-glance" data-rv>
-            <h2 id="tl-glance" className="cs-label">
+            <h2 id="tl-glance" className="t-label cs-label">
               At a glance
             </h2>
             <ul role="list">
@@ -432,12 +432,12 @@ export function TiloCaseStudy() {
               ))}
             </ol>
 
-            <h3 className="tl-sub" data-rv>
+            <h3 className="t-large tl-sub" data-rv>
               First version and current version
             </h3>
             {COMPARE.map((c) => (
               <div key={c.h} className="tl-compare" data-rv>
-                <h4>{c.h}</h4>
+                <h4 className="t-card">{c.h}</h4>
                 <p>{c.p}</p>
                 <div className="tl-figs tl-figs--even">
                   <Browser shot={c.first} sizes="(min-width: 1024px) 600px, 92vw" alt={c.firstAlt} caption="First version" />
@@ -483,7 +483,7 @@ export function TiloCaseStudy() {
             {GROUPS.map((g) => (
               <div key={g.h} className="tl-group" data-rv>
                 <div>
-                  <h3>{g.h}</h3>
+                  <h3 className="t-large">{g.h}</h3>
                   <ul role="list">
                     {g.items.map((n) => (
                       <li key={n}>

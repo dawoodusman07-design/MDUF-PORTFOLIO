@@ -40,6 +40,7 @@
 
   /* Type */
   --font-mono:ui-monospace,"Cascadia Mono","Segoe UI Mono",Menlo,monospace;
+  --text-lead:1rem;              /* intro text: 18px from 768 */
 
   /* 8 pt spacing */
   --space-1:8px;--space-2:16px;--space-3:24px;--space-4:32px;--space-5:40px;
@@ -47,12 +48,14 @@
 
   --maxw:1312px;
   --gutter:16px;
+  /* Corners: lg for a card or panel inside a section, md for a small box or a box inside a card.
+     Section panels (32px), tool plates (28px) and device frames keep their own. */
   --radius-sm:8px;--radius-md:16px;--radius-lg:24px;--radius-xl:28px;
   --ease-out:cubic-bezier(.23,1,.32,1);
   --header-h:112px;
 
 }
-@media (min-width:768px){:root{--gutter:32px;--header-h:72px}}
+@media (min-width:768px){:root{--gutter:32px;--header-h:72px;--text-lead:1.125rem}}
 @media (min-width:1440px){:root{--gutter:48px}}
 
 
@@ -77,21 +80,41 @@ button{font:inherit}
 .container{width:min(100% - 2*var(--gutter),var(--maxw));margin-inline:auto}
 
 
-/* ---------- Buttons ---------- */
-.btn{--h:48px;position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:var(--h);padding:0 24px;border-radius:999px;border:1px solid transparent;
+/* ---------- Shared type ----------
+   Font, size, weight and spacing live here; colour, margin and max-width stay with each component. */
+/* H1 of every inner page and case study (not the home hero, CV, thanks or 404) */
+.t-h1{font:800 clamp(2.25rem,1.4rem + 3.4vw,4.5rem)/1.04 var(--font-body);letter-spacing:-.035em;text-wrap:balance}
+/* Headings below H2, three steps: large (24 to 36px) opens a part of a section, medium (22 to 28px) names a
+   work card, card (20px) names any other card or row. The tool plates and the stack map keep their own. */
+.t-large{font:800 clamp(1.5rem,1.1rem + 1.6vw,2.25rem)/1.15 var(--font-body);letter-spacing:-.02em;text-wrap:balance}
+.t-medium{font:800 clamp(1.375rem,1.1rem + .9vw,1.75rem)/1.2 var(--font-body);letter-spacing:-.02em}
+.t-card{font:800 1.25rem/1.25 var(--font-body);letter-spacing:-.01em}
+/* Small uppercase label */
+.t-label{font:700 .75rem/1.4 var(--font-body);letter-spacing:.08em;text-transform:uppercase}
+
+
+/* ---------- Buttons ----------
+   One set for the whole site. .btn is the shape; .btn-primary is the orange action; .btn-ghost is the
+   outlined second action, for navy panels, and .btn-ghost--cream the same button on cream.
+   Components may place a button (margin, align-self), not restyle it. */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;border:1px solid transparent;
   font:600 .9375rem/1 var(--font-body);text-decoration:none;white-space:nowrap;cursor:pointer;
-  transition:transform .2s var(--ease-out),background-color .2s var(--ease-out),border-color .2s var(--ease-out),color .2s var(--ease-out)}
-.btn-sm{--h:44px;padding:0 16px}
-.btn-primary{background:var(--accent);color:var(--navy-950);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 12px 24px -12px rgba(247,148,29,.8)}
-.btn-primary:hover{background:#FFA23A;transform:translateY(-2px)}
-.btn-ghost,.btn-secondary{color:var(--on-navy);background:rgba(255,255,255,.03);border-color:rgba(255,255,255,.28)}
-.btn-ghost:hover,.btn-secondary:hover{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.55);transform:translateY(-2px)}
-.btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-.on-navy .btn:focus-visible,.site-header .btn:focus-visible{outline-color:var(--orange-200)}
-.btn svg{width:16px;height:16px;flex:none}
-/* arrow micro-interaction: ↗ nudges diagonally */
-.btn-arrow{display:inline-block;transition:transform .2s var(--ease-out)}
-.btn:hover .btn-arrow,.btn:focus-visible .btn-arrow{transform:translate(2px,-2px)}
+  transition:background-color .2s var(--ease-out),border-color .2s var(--ease-out)}
+.btn svg{width:18px;height:18px;flex:none}
+.btn-primary{font-weight:700;background:var(--accent);color:var(--navy-950);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 12px 24px -12px rgba(247,148,29,.8)}
+.btn-primary:hover{background:var(--accent-hover)}
+.btn-primary:disabled{cursor:progress;opacity:.8}
+.btn-ghost{color:var(--on-navy);background:rgba(255,255,255,.03);border-color:rgba(255,255,255,.28)}
+.btn-ghost:hover{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.55)}
+.btn-ghost--cream{color:var(--ink);background:rgba(22,21,19,.03);border-color:rgba(22,21,19,.45)}
+.btn-ghost--cream:hover{background:rgba(22,21,19,.09);border-color:var(--ink)}
+/* On hover an arrow moves the way it points, in buttons and in the text links (home.css). lucide-react
+   puts the icon's name in its class; other icons (copy, print, pause) stay still. */
+:is(.btn,.hp-link,.hp-arrow) svg{transition:transform .25s var(--ease-out)}
+:is(.btn,.hp-link,.hp-arrow):hover .lucide-arrow-right{transform:translateX(3px)}
+:is(.btn,.hp-link,.hp-arrow):hover .lucide-arrow-up-right{transform:translate(2px,-2px)}
+:is(.btn,.hp-link,.hp-arrow):hover :is(.lucide-arrow-down,.lucide-download){transform:translateY(2px)}
+
 
 
 /* ---------- Header ---------- */
@@ -106,15 +129,11 @@ button{font:inherit}
 .nav-links::-webkit-scrollbar{display:none}
 @media (max-width:767.98px){.nav-links{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent)}}
 .nav-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:999px;color:var(--slate-300);font-weight:500;font-size:.9375rem;text-decoration:none;white-space:nowrap;transition:color .2s,background-color .2s}
-.nav-links a:hover{color:#fff;background:rgba(255,255,255,.06)}
+.nav-links a:hover{color:var(--on-navy);background:rgba(255,255,255,.06)}
 .header-actions{display:flex;gap:8px}
 .motion-toggle .i-play{display:none}
 .motion-toggle[aria-pressed="true"] .i-pause{display:none}
 .motion-toggle[aria-pressed="true"] .i-play{display:block}
-@media (max-width:639px){
-  .header-actions .btn{width:44px;padding:0}
-  .header-actions .btn .label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-}
 @media (min-width:1024px){
   .header-inner{flex-wrap:nowrap;padding:12px 0}
   .brand-link{margin-right:0}
