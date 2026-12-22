@@ -8,7 +8,7 @@ import "./tilo.css";
   /case-study/tilo/ (Stage 3.12, refreshed for the five-step redesign of the
   prototype, December 2026). Copy started as the approved Part 1 of the Claude Doc
   "Tilo case study copy and AI chat prompt"; the refresh changed only what the
-  redesign made untrue, plus sections 04 to 06. The scene in 06 is live code (tilo-stage.tsx). The fictional notice is unchanged. Screens are captured from the
+  redesign made untrue, plus the summary, versions, journey, car, states and visual system sections. The car scene is live code (tilo-stage.tsx). The fictional notice is unchanged. Screens are captured from the
   live prototype only (tilo-car-insurance.dawoodusman07.workers.dev), at 390 px
   (2x) and 1536 px, in English and Arabic, with its own "Fill sample data" button.
   Captions and alt text name what each screen shows; they add no claims.
@@ -18,7 +18,7 @@ const PROTOTYPE = "https://tilo-car-insurance.dawoodusman07.workers.dev/";
 const NOTICE = "Concept project informed by my experience designing insurance/fintech journeys in the UAE. Brand, content and data are fictional.";
 
 type DeskShot = "first-car-1536" | "first-quotes-1536" | "en-car-1536" | "en-quotes-1536" | "en-compare-1536" | "en-details-1536" | "en-next-1536" | "ar-car-1536";
-type PhoneShot = "step2-390" | "step3-390" | "step4-390" | "step5-390" | "en-car-390" | "en-quotes-390" | "en-explainer-390" | "en-declined-390" | "ar-car-390" | "ar-quotes-390";
+type PhoneShot = "state-loading-390" | "state-errors-390" | "state-na-390" | "step2-390" | "step3-390" | "step4-390" | "step5-390" | "en-car-390" | "en-explainer-390" | "en-declined-390" | "ar-car-390" | "ar-quotes-390";
 
 const BASE = "/images/case-study/tilo/";
 
@@ -156,14 +156,90 @@ const DECISIONS: { h: string; p: ReactNode }[] = [
   { h: "Saved on this device.", p: "Answers stay in the browser so people can come back. Emirates ID, licence, plate and chassis numbers are not saved." },
 ];
 
-/* Two decisions in the copy run on from their bold lead ("Compare up to three plans side by side…"), so they keep a space, not a full stop. */
-function Decision({ d, i }: { d: (typeof DECISIONS)[number]; i: number }) {
+/* The same decisions, grouped by what they do for the person buying. Numbers are positions in DECISIONS. */
+const GROUPS: { h: string; items: number[]; shot: DeskShot; alt: string; caption: string }[] = [
+  {
+    h: "A price that holds",
+    items: [0, 10, 7],
+    shot: "en-details-1536",
+    alt: "Extras and details at 1536 px: optional extras on the left, and a quote summary with the car scene, the price lines and the total on the right",
+    caption: "Extras with the quote summary, 1536 px",
+  },
+  {
+    h: "Plans that are easy to compare",
+    items: [3, 4, 5, 6],
+    shot: "en-compare-1536",
+    alt: "Compare plans popup at 1536 px: three insurers side by side, with an Only show differences option",
+    caption: "Compare popup, 1536 px",
+  },
+  {
+    h: "Less effort from start to finish",
+    items: [1, 2, 11, 8, 9],
+    shot: "en-next-1536",
+    alt: "Your policy is ready at 1536 px: What happens next, from policy paid to renewal, beside the insured car",
+    caption: "What happens next, 1536 px",
+  },
+];
+
+const STATES: { h: string; p: string; shot: PhoneShot; alt: string }[] = [
+  { h: "Loading", p: "Names each insurer as it is checked.", shot: "state-loading-390", alt: "Loading state at 390 px: Checking Sandline Takaful, above placeholder quote cards" },
+  { h: "Missing answers", p: "One summary, with a link to each field.", shot: "state-errors-390", alt: "Error summary at 390 px: There is a problem, followed by six links to unanswered questions" },
+  { h: "Not available", p: "Says which insurer can\u2019t quote, and why.", shot: "state-na-390", alt: "Not available for you at 390 px: Palmway Insurance doesn't offer comprehensive cover for imported cars" },
+  { h: "Card declined", p: "No money taken, and what to try next.", shot: "en-declined-390", alt: "Payment at 390 px after a declined card: Your bank declined this payment. You have not been charged." },
+  { h: "Help", p: "Explains a term without leaving the page.", shot: "en-explainer-390", alt: "What is an excess? explainer at 390 px, with a worked example and a Got it button" },
+];
+
+/* Values from tilo.css in the prototype; contrast ratios calculated with the WCAG formula. */
+const COLOURS: { name: string; hex: string; use: string; dark?: boolean }[] = [
+  { name: "Orange", hex: "#F7941D", use: "Scene, progress and tags. Ink on orange: 7.7:1" },
+  { name: "Ink", hex: "#17191C", use: "Text and main buttons. White on ink: 17.6:1", dark: true },
+  { name: "Soft orange", hex: "#FFF0DC", use: "Selected answers. Ink on it: 15.7:1" },
+  { name: "Grey", hex: "#5C636D", use: "Hints and labels. On white: 6.1:1", dark: true },
+  { name: "Red", hex: "#B3261E", use: "Errors only. On white: 6.5:1", dark: true },
+  { name: "Green", hex: "#0B6B45", use: "Included and done. On white: 6.6:1", dark: true },
+];
+
+const SUMMARY: [string, string][] = [
+  ["The aim", "A UAE car insurance journey where the first price is the final price, and plans are easy to compare."],
+  ["What I made", "Five steps from the first question about the car to an issued policy, in English and Arabic."],
+  ["Where it stands", "A working prototype, live on the web. I have not tested it with users yet."],
+];
+
+const JUMPS: [string, string][] = [
+  ["#tl-journey", "Five steps"],
+  ["#tl-car", "The car"],
+  ["#tl-decisions", "Key decisions"],
+  ["#tl-states", "States"],
+  ["#tl-system", "Visual system"],
+  ["#tl-a11y", "Accessibility and Arabic"],
+];
+
+function Steps({ items, label, numbered = false }: { items: { h: string; p: string; shot: PhoneShot; alt: string }[]; label: string; numbered?: boolean }) {
+  const List = numbered ? "ol" : "ul";
   return (
-    <li className="tl-decision" data-rv style={{ "--i": i % 3 } as CSSProperties}>
-      <p>
-        <strong>{d.h}</strong> {d.p}
-      </p>
-    </li>
+    <List className="tl-journey" role="list" tabIndex={0} aria-label={label}>
+      {items.map((s, i) => (
+        <li key={s.h}>
+          <h3>
+            {numbered && `${i + 1}. `}
+            {s.h}
+          </h3>
+          <p>{s.p}</p>
+          <Phone shot={s.shot} sizes="(min-width: 1024px) 220px, 240px" alt={s.alt} caption="" />
+        </li>
+      ))}
+    </List>
+  );
+}
+
+function Board({ shot, alt }: { shot: "board-type" | "board-comp"; alt: string }) {
+  const set = (ext: string) => [600, 1200].map((w) => `${BASE}${shot}-${w}.${ext} ${w}w`).join(", ");
+  const sizes = "(min-width: 1024px) 600px, 92vw";
+  return (
+    <picture>
+      <source type="image/avif" srcSet={set("avif")} sizes={sizes} />
+      <img className="tl-board" src={`${BASE}${shot}-600.webp`} srcSet={set("webp")} sizes={sizes} width={1200} height={840} alt={alt} loading="lazy" decoding="async" />
+    </picture>
   );
 }
 
@@ -264,6 +340,30 @@ export function TiloCaseStudy() {
 
       <div className="hp-panel hp-panel--cream cs-body">
         <div className="hp-wrap">
+          {/* In short */}
+          <section className="tl-short" aria-labelledby="tl-short" data-rv>
+            <h2 id="tl-short" className="cs-label">
+              In short
+            </h2>
+            <dl>
+              {SUMMARY.map(([k, v]) => (
+                <div key={k}>
+                  <dt>{k}</dt>
+                  <dd>{v}</dd>
+                </div>
+              ))}
+            </dl>
+            <nav aria-label="Jump to a section">
+              <ul role="list">
+                {JUMPS.map(([href, label]) => (
+                  <li key={href}>
+                    <a href={href}>{label}</a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          </section>
+
           {/* At a glance */}
           <section className="tl-glance" aria-labelledby="tl-glance" data-rv>
             <h2 id="tl-glance" className="cs-label">
@@ -278,7 +378,7 @@ export function TiloCaseStudy() {
             </ul>
           </section>
 
-          {/* 01 Problem */}
+          {/* Problem */}
           <section className="cs-sec" aria-labelledby="tl-problem">
             <SecHead n="01" id="tl-problem">
               The problem I set myself
@@ -295,7 +395,7 @@ export function TiloCaseStudy() {
             </ul>
           </section>
 
-          {/* 02 Audience */}
+          {/* Audience */}
           <section className="cs-sec" aria-labelledby="tl-who">
             <SecHead n="02" id="tl-who">
               Who it is for
@@ -314,7 +414,7 @@ export function TiloCaseStudy() {
             </div>
           </section>
 
-          {/* 03 Process */}
+          {/* Process */}
           <section className="cs-sec" aria-labelledby="tl-process">
             <SecHead n="03" id="tl-process">
               Process
@@ -331,16 +431,13 @@ export function TiloCaseStudy() {
                 </li>
               ))}
             </ol>
-          </section>
 
-          {/* 04 First version and current version */}
-          <section className="cs-sec" aria-labelledby="tl-versions">
-            <SecHead n="04" id="tl-versions">
+            <h3 className="tl-sub" data-rv>
               First version and current version
-            </SecHead>
+            </h3>
             {COMPARE.map((c) => (
               <div key={c.h} className="tl-compare" data-rv>
-                <h3>{c.h}</h3>
+                <h4>{c.h}</h4>
                 <p>{c.p}</p>
                 <div className="tl-figs tl-figs--even">
                   <Browser shot={c.first} sizes="(min-width: 1024px) 600px, 92vw" alt={c.firstAlt} caption="First version" />
@@ -350,27 +447,17 @@ export function TiloCaseStudy() {
             ))}
           </section>
 
-          {/* 05 Journey */}
+          {/* Journey */}
           <section className="cs-sec" aria-labelledby="tl-journey">
-            <SecHead n="05" id="tl-journey">
+            <SecHead n="04" id="tl-journey">
               The journey in five steps
             </SecHead>
-            <ol className="tl-journey" role="list" tabIndex={0} aria-label="The five steps, with a screen for each">
-              {JOURNEY.map((s, i) => (
-                <li key={s.h}>
-                  <h3>
-                    {i + 1}. {s.h}
-                  </h3>
-                  <p>{s.p}</p>
-                  <Phone shot={s.shot} sizes="(min-width: 1024px) 220px, 240px" alt={s.alt} caption="" />
-                </li>
-              ))}
-            </ol>
+            <Steps items={JOURNEY} numbered label="The five steps, with a screen for each" />
           </section>
 
-          {/* 06 The drawn car */}
+          {/* The drawn car */}
           <section className="cs-sec" aria-labelledby="tl-car">
-            <SecHead n="06" id="tl-car">
+            <SecHead n="05" id="tl-car">
               The car takes shape as you answer
             </SecHead>
             <div className="cs-copy" data-rv>
@@ -387,50 +474,69 @@ export function TiloCaseStudy() {
             </div>
           </section>
 
-          {/* 07 Key decisions */}
+          {/* Key decisions */}
           <section className="cs-sec" aria-labelledby="tl-decisions">
-            <SecHead n="07" id="tl-decisions">
+            <SecHead n="06" id="tl-decisions">
               Key decisions
             </SecHead>
 
-            <ul className="tl-decisions" role="list">
-              {DECISIONS.slice(0, 4).map((d, i) => (
-                <Decision key={d.h} d={d} i={i} />
-              ))}
-            </ul>
-            <div className="tl-figs tl-figs--wide" data-rv>
-              <Browser
-                shot="en-details-1536"
-                alt="Extras and details at 1536 px: optional extras on the left, and a quote summary with the car scene, the price lines and the total on the right"
-                caption="Extras with the quote summary, 1536 px"
-              />
-              <Phone shot="en-quotes-390" alt="Quote cards at 390 px with price, insured value, repair and excess, a Choose this plan button and a Compare box" caption="Quote cards, 390 px" />
-            </div>
+            {GROUPS.map((g) => (
+              <div key={g.h} className="tl-group" data-rv>
+                <div>
+                  <h3>{g.h}</h3>
+                  <ul role="list">
+                    {g.items.map((n) => (
+                      <li key={n}>
+                        <strong>{DECISIONS[n].h}</strong> {DECISIONS[n].p}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <Browser shot={g.shot} sizes="(min-width: 1024px) 600px, 92vw" alt={g.alt} caption={g.caption} />
+              </div>
+            ))}
+          </section>
 
-            <ul className="tl-decisions" role="list">
-              {DECISIONS.slice(4, 8).map((d, i) => (
-                <Decision key={d.h} d={d} i={i} />
-              ))}
-            </ul>
-            <div className="tl-figs tl-figs--wide" data-rv>
-              <Browser shot="en-compare-1536" alt="Compare plans popup at 1536 px: three insurers side by side, with an Only show differences option" caption="Compare popup, 1536 px" />
-              <Phone shot="en-explainer-390" alt="What is an excess? explainer at 390 px, with a worked example and a Got it button" caption="Plain-language explainer, 390 px" />
-            </div>
+          {/* States */}
+          <section className="cs-sec" aria-labelledby="tl-states">
+            <SecHead n="07" id="tl-states">
+              When things are not ready, or go wrong
+            </SecHead>
+            <Steps items={STATES} label="Five states, with a screen for each" />
+          </section>
 
-            <ul className="tl-decisions" role="list">
-              {DECISIONS.slice(8).map((d, i) => (
-                <Decision key={d.h} d={d} i={i} />
+          {/* Visual system */}
+          <section className="cs-sec" aria-labelledby="tl-system">
+            <SecHead n="08" id="tl-system">
+              The visual system
+            </SecHead>
+            <p className="tl-lead" data-rv>
+              One bright place, the orange scene, and quiet controls everywhere else. Orange never marks an error, and colour is never the only signal.
+            </p>
+            <ul className="tl-colours" role="list" data-rv>
+              {COLOURS.map((c) => (
+                <li key={c.hex}>
+                  <span style={{ background: c.hex, color: c.dark ? "#FFFFFF" : "#17191C" }}>{c.hex}</span>
+                  <strong>{c.name}</strong>
+                  <p>{c.use}</p>
+                </li>
               ))}
             </ul>
-            <div className="tl-figs tl-figs--flip" data-rv>
-              <Browser shot="en-next-1536" alt="Your policy is ready at 1536 px: What happens next, from policy paid to renewal, beside the insured car" caption="What happens next, 1536 px" />
-              <Phone shot="en-declined-390" alt="Payment at 390 px after a declined card: Your bank declined this payment. You have not been charged." caption="Payment with the declined state, 390 px" />
+            <div className="tl-figs tl-figs--even" data-rv>
+              <figure className="tl-boardfig">
+                <Board shot="board-type" alt="The heading Five car insurance prices, side by side, in English and Arabic, set in Readex Pro" />
+                <figcaption>One typeface for both languages</figcaption>
+              </figure>
+              <figure className="tl-boardfig">
+                <Board shot="board-comp" alt="Main and secondary buttons, a selected and an unselected answer, and a field with an error message" />
+                <figcaption>Buttons, answers and a field with an error</figcaption>
+              </figure>
             </div>
           </section>
 
-          {/* 08 Accessibility and Arabic */}
+          {/* Accessibility and Arabic */}
           <section className="cs-sec" aria-labelledby="tl-a11y">
-            <SecHead n="08" id="tl-a11y">
+            <SecHead n="09" id="tl-a11y">
               Accessibility and Arabic
             </SecHead>
             <ul className="cs-points tl-points" data-rv>
@@ -444,9 +550,9 @@ export function TiloCaseStudy() {
             </div>
           </section>
 
-          {/* 09 Outcome */}
+          {/* Outcome */}
           <section className="cs-sec" aria-labelledby="tl-outcome">
-            <SecHead n="09" id="tl-outcome">
+            <SecHead n="10" id="tl-outcome">
               Outcome
             </SecHead>
             <p className="tl-lead" data-rv>
@@ -455,10 +561,10 @@ export function TiloCaseStudy() {
             </p>
           </section>
 
-          {/* 10 Next and 11 learned */}
+          {/* Next and learned */}
           <div className="tl-close">
             <section className="cs-sec" aria-labelledby="tl-next">
-              <SecHead n="10" id="tl-next">
+              <SecHead n="11" id="tl-next">
                 What I would do next
               </SecHead>
               <ul className="cs-points" data-rv>
@@ -467,7 +573,7 @@ export function TiloCaseStudy() {
               </ul>
             </section>
             <section className="cs-sec" aria-labelledby="tl-learned">
-              <SecHead n="11" id="tl-learned">
+              <SecHead n="12" id="tl-learned">
                 What I learned
               </SecHead>
               <p className="tl-lead tl-lead--flush" data-rv>
