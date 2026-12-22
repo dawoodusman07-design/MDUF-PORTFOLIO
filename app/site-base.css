@@ -17,18 +17,22 @@
   --accent:#F7941D;
   --accent-hover:#E08212;
   --accent-ink:#A35200;          /* orange text on cream: 5.29:1 */
+  --accent-ink-deep:#7A3D00;     /* orange text on peach (--orange-200): 6.07:1 */
   --accent-soft:rgba(247,148,29,.14);
   --orange-200:#FFD3A8;          /* focus ring on navy */
   /* Cream and ink (live variables kept) */
   --bg:#FBF9F1;
   --bg-2:#F6F3EB;
   --bg-outer:#F4EFE6;
+  --bg-3:#F3EEE2;
   --surface:#FFFFFF;
   --ink:#161513;
+  --ink-soft:#4A4540;
   --ink-muted:#6B655F;
   --line:#E5DFC9;
   --line-subtle:#EDE8DC;
   /* On navy */
+  --slate-200:#C9D3E1;           /* text on --navy-700 */
   --slate-300:#B6C1D2;
   --on-navy:#FFFFFF;
   --line-navy:rgba(255,255,255,.08);

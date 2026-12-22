@@ -1,6 +1,6 @@
 /*
-  Copy for Capabilities (id="services"). Card, pipeline, supporting-tool and
-  paragraph text is the brief's; the five tool groups and the stack table are
+  Copy for Capabilities (id="services"). Card, step-line and paragraph
+  text is the brief's; the tools in the five stages and the stack table are
   today's live copy. "Specialisations & skills" merges the brief's nine
   specialisations with the hero ring's eight skills, each item once.
 */
@@ -28,24 +28,21 @@ export const CAP_CARDS = [
   },
 ] as const;
 
-export const PIPELINE = [
-  { n: "01", name: "Figma", line: "UI & design systems" },
-  { n: "02", name: "Claude / Claude Code", line: "Prototypes & production HTML" },
-  { n: "03", name: "Working HTML prototype", line: "Figma → Claude → working prototype" },
-] as const;
+export const TOOLS_INTRO =
+  "Screens are designed in Figma on a token-based design system. Claude turns the frames and tokens into a working, accessible HTML prototype that runs on a real phone, so people review something that behaves like the product. After launch, heatmaps and analytics show where people struggle, and that feeds the next round.";
+export const TOOLS_INTRO_END = "The design decisions stay with me.";
 
-export const PIPELINE_TEXT =
-  "Screens are designed in Figma on a token-based design system. Claude turns the frames and tokens into a working, accessible HTML prototype that runs on a real phone, so people review something that behaves like the product. After launch, heatmaps and analytics show where people struggle, and that feeds the next round. The design decisions stay with me.";
-
-export const TOOL_GROUPS = [
+export const TOOL_STAGES = [
   {
     stage: "Design",
     icon: "design",
+    step: "01 Figma: UI & design systems",
     tools: [{ name: "Figma", line: "UI, prototypes and token-based design systems." }],
   },
   {
     stage: "Build with AI",
     icon: "build-ai",
+    step: "02 Claude / Claude Code: prototypes & production HTML",
     tools: [
       { name: "Claude / Claude Code", line: "Turns Figma frames and tokens into working, accessible HTML prototypes." },
       { name: "ChatGPT", line: "Copy and ideation." },
@@ -55,6 +52,7 @@ export const TOOL_GROUPS = [
   {
     stage: "Ship prototypes",
     icon: "ship",
+    step: "03 Working HTML prototype",
     tools: [
       { name: "GitHub", line: "Version control for every prototype and for this site." },
       { name: "Vercel", line: "Quick preview links for prototypes." },

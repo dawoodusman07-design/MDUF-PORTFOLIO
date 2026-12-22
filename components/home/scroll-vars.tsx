@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect } from "react";
+import { subscribeMotion } from "@/lib/motion";
+import { plateStack } from "./plate-stack";
 
 /*
   One passive scroll listener (rAF-throttled) for every scroll-linked element on
@@ -9,6 +11,7 @@ import { useEffect } from "react";
     line:  how far its length has passed 60% of the viewport (draws a line).
     pin:   how far a tall scroller has moved under its sticky child; with
            data-steps="n" it also gets data-active (0..n-1).
+  The tool plates ([data-plates]) are fed from here too; see plate-stack.ts.
   CSS decides what --p does, and ignores it under prefers-reduced-motion or
   "Pause all motion". Links marked [data-pin-go] inside a pinned scroller jump to
   their step instead of to an anchor that is not on screen.
@@ -18,8 +21,10 @@ const clamp = (v: number) => (v < 0 ? 0 : v > 1 ? 1 : v);
 export function ScrollVars() {
   useEffect(() => {
     const els = Array.from(document.querySelectorAll<HTMLElement>("[data-progress]"));
-    if (!els.length) return;
+    const list = document.querySelector<HTMLElement>("[data-plates]");
+    if (!els.length && !list) return;
     let raf = 0;
+    const plates = list && plateStack(list);
 
     /* Sticky child of a pinned scroller: where it sticks and how tall it is. It is only as
        tall as its content and sticks centred below the header (home.css), so the scroller
@@ -36,6 +41,7 @@ export function ScrollVars() {
 
     const update = () => {
       raf = 0;
+      plates?.update();
       const vh = window.innerHeight;
       for (const el of els) {
         const mode = el.dataset.progress;
@@ -91,6 +97,13 @@ export function ScrollVars() {
     const onHash = () => openFor(location.hash);
     openFor(location.hash);
 
+    // Runs in the same task as the change, so nothing is painted in between.
+    const offMotion = plates ? subscribeMotion(plates.sync) : undefined;
+    const sized = plates ? new ResizeObserver(plates.sync) : undefined;
+    if (list) sized?.observe(list);
+    if (plates) window.addEventListener("resize", plates.sync);
+
+    plates?.sync();
     update();
     document.addEventListener("click", onHashLink, true);
     window.addEventListener("hashchange", onHash);
@@ -99,6 +112,9 @@ export function ScrollVars() {
     document.addEventListener("click", onClick);
     return () => {
       cancelAnimationFrame(raf);
+      offMotion?.();
+      sized?.disconnect();
+      if (plates) window.removeEventListener("resize", plates.sync);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
       document.removeEventListener("click", onClick);

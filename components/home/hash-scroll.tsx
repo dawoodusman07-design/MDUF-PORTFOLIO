@@ -4,8 +4,8 @@ import { useEffect } from "react";
 
 /*
   Arriving on /#faq or /#contact: the browser jumps to the anchor while the page
-  still has its server-rendered height. On phones "Every tool, by stage" then
-  closes (GroupsDisclosure), the page gets shorter, and the jump overshoots.
+  still has its server-rendered height. Scripts then settle the layout (on phones
+  the work carousel takes its card's height), so the jump can miss.
   Once the layout has settled, scroll to the anchor again, unless the visitor
   has already started scrolling. html's scroll-padding-top keeps it clear of the
   sticky header.
