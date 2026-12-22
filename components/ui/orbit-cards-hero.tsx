@@ -241,6 +241,16 @@ export function OrbitHero() {
         </div>
       </div>
 
+      {/* Before the scenes in the HTML, not after: the ring markup is about 40 KB, so a slow first paint could show
+          the portrait first and then push it down 67px when these lines arrived. */}
+      <div className="container oh-corners">
+        <p className="oh-status">
+          <span className="oh-status-dot" aria-hidden="true" />
+          Working remotely with teams worldwide
+        </p>
+        <p className="oh-since">Designing since 2019.</p>
+      </div>
+
       {/* 1024+: a 1536 × 828 stage anchored to the bottom centre of the hero. */}
       <div className="oh-stagebox">
         <Scene size="lg" />
@@ -278,14 +288,6 @@ export function OrbitHero() {
       </ul>
 
       <OrbitMotion />
-
-      <div className="container oh-corners">
-        <p className="oh-status">
-          <span className="oh-status-dot" aria-hidden="true" />
-          Working remotely with teams worldwide
-        </p>
-        <p className="oh-since">Designing since 2019.</p>
-      </div>
     </section>
   );
 }
