@@ -22,7 +22,7 @@ export default function MotionPage() {
   return (
     <>
       <JsonLd data={(head as LegacyHead).jsonld} />
-      <SiteShell>
+      <SiteShell current="/work/">
         <div className="hp-stage pg-stage">
           <PageHero
             eyebrow="Motion & video"

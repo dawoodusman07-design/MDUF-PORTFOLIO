@@ -10,7 +10,7 @@ import { AssistantLoader } from "./assistant-loader";
   before first paint by app/layout.tsx).
 
   home     the home page ("#about" links instead of "/#about")
-  current  the header link to mark as the current page, e.g. "/work/"
+  current  the header link to mark as the current page, e.g. "/work/" or "#services" (Capabilities)
 
   "Ask about my work" (stage 3.11) is mounted here once, so it is on every page;
   AssistantLoader loads it after the page has loaded and the browser is idle.
