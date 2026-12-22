@@ -7,7 +7,7 @@
 .sv-receive li{display:flex;align-items:flex-start;gap:16px;padding:20px 24px;border-radius:16px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);font-weight:600;line-height:1.5;color:var(--ink)}
 .sv-receive li > svg{flex:none;width:28px;height:28px;padding:6px;border-radius:50%;background:var(--accent-soft);color:var(--accent-ink);stroke-width:3}
 .sv-receive li p{margin:0}
-.sv-receive li p span{font-weight:400;color:#4A4540}
+.sv-receive li p span{font-weight:400;color:var(--ink-soft)}
 @media (min-width:768px){.sv-receive-wide{grid-column:1 / -1}}
 
 .sv-lead{margin-top:16px;max-width:45.384em}

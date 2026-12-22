@@ -19,7 +19,7 @@
 .ms-thumb img{width:100%;height:auto}
 .ms-fig--desktop img{aspect-ratio:800/500}
 .ms-fig--mobile img{aspect-ratio:390/844}
-.ms-zoom{position:absolute;right:8px;bottom:8px;display:grid;place-items:center;width:24px;height:24px;border-radius:999px;color:#fff;background:var(--navy-950)}
+.ms-zoom{position:absolute;right:8px;bottom:8px;display:grid;place-items:center;width:24px;height:24px;border-radius:999px;color:var(--on-navy);background:var(--navy-950)}
 .ms-zoom svg{width:12px;height:12px}
 /* Room for three lines, so the galleries in a pair of cards line up. */
 .ms-cap{min-height:4.2em;margin-top:8px;font:500 .75rem/1.4 var(--font-body);color:var(--slate-300);overflow-wrap:break-word}

@@ -127,7 +127,7 @@ button{font:inherit}
 .nav-links::-webkit-scrollbar{display:none}
 @media (max-width:767.98px){.nav-links{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent)}}
 .nav-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:999px;color:var(--slate-300);font-weight:500;font-size:.9375rem;text-decoration:none;white-space:nowrap;transition:color .2s,background-color .2s}
-.nav-links a:hover{color:#fff;background:rgba(255,255,255,.06)}
+.nav-links a:hover{color:var(--on-navy);background:rgba(255,255,255,.06)}
 .header-actions{display:flex;gap:8px}
 .motion-toggle .i-play{display:none}
 .motion-toggle[aria-pressed="true"] .i-pause{display:none}
