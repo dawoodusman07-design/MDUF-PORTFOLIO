@@ -4,7 +4,7 @@
   what is hidden in each capture: docs/image-sources.md. The home screens already
   shown in a product's card are not repeated here.
 
-  Files: /images/work/<base>-<w>.avif|webp, desktop 400/800 (1440×900 capture),
+  Files: /images/work/<base>-<w>.avif|webp, desktop 400/800 and 1600 for the dialog (1440×900 capture at 2x),
   mobile 130/260/520 (390×844 capture).
 */
 export type Screen = { base: string; kind: "desktop" | "mobile"; caption: string; alt: string };
@@ -17,12 +17,14 @@ const screen = (product: string, page: string, id: string, kind: Screen["kind"])
   alt: `${page} page of ${product}, live public version${kind === "mobile" ? ", mobile layout" : ""}`,
 });
 
-const set = (product: string, id: string, pages: [page: string, slug: string][]): ScreenSet => ({
+/* `only`: one layout, when the other must not be shown (docs/image-sources.md says why). */
+type Page = [page: string, slug: string, only?: Screen["kind"]];
+
+const set = (product: string, id: string, pages: Page[]): ScreenSet => ({
   product,
-  screens: pages.flatMap(([page, slug]) => [
-    screen(product, page, `${id}-${slug}`, "desktop"),
-    screen(product, page, `${id}-${slug}`, "mobile"),
-  ]),
+  screens: pages.flatMap(([page, slug, only]) =>
+    (only ? [only] : (["desktop", "mobile"] as const)).map((kind) => screen(product, page, `${id}-${slug}`, kind)),
+  ),
 });
 
 const myAlfred = set("myAlfred", "myalfred", [["Rewards and AlfredCoins", "rewards"]]);
@@ -31,7 +33,6 @@ export const MORE_SCREENS: Record<string, ScreenSet> = {
   insurancemarket: set("InsuranceMarket.ae", "insurancemarket", [
     ["Car insurance", "car"],
     ["Travel insurance", "travel"],
-    ["Business insurance", "business"],
     ["Savings", "savings"],
     ["Cyber insurance", "cyber"],
   ]),
@@ -43,7 +44,7 @@ export const MORE_SCREENS: Record<string, ScreenSet> = {
     ["Visas", "visas"],
   ]),
   creditmarket: set("CreditMarket.ae", "creditmarket", [
-    ["Credit cards", "credit-cards"],
+    ["Credit cards", "credit-cards", "mobile"],
     ["Car loan", "car-loan"],
     ["Personal loan", "personal-loan"],
   ]),

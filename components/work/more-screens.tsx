@@ -6,13 +6,21 @@ import type { Screen, ScreenSet } from "./screens-data";
 import "./more-screens.css";
 
 const SIZE = {
-  desktop: { widths: [400, 800], width: 800, height: 500, thumb: "(min-width: 768px) 320px, 256px", full: "(min-width: 832px) 800px, 92vw" },
-  mobile: { widths: [130, 260, 520], width: 390, height: 844, thumb: "128px", full: "390px" },
+  desktop: {
+    widths: [400, 800],
+    dialogWidths: [400, 800, 1600], // 1600 is requested only by the dialog
+    width: 1600,
+    height: 1000,
+    thumb: "(min-width: 768px) 320px, 256px",
+    // The stage is the window less the dialog's padding and its two button rows (see .ms-dialog); 1.6 is the image's ratio.
+    full: "(min-width: 768px) min(1600px, 100vw - 64px, (100vh - 168px) * 1.6), calc(100vw - 32px)",
+  },
+  mobile: { widths: [130, 260, 520], dialogWidths: [130, 260, 520], width: 390, height: 844, thumb: "128px", full: "390px" },
 } as const;
 
 function Shot({ s, full = false }: { s: Screen; full?: boolean }) {
   const z = SIZE[s.kind];
-  const set = (ext: string) => z.widths.map((w) => `${s.base}-${w}.${ext} ${w}w`).join(", ");
+  const set = (ext: string) => (full ? z.dialogWidths : z.widths).map((w) => `${s.base}-${w}.${ext} ${w}w`).join(", ");
   const sizes = full ? z.full : z.thumb;
   return (
     <picture>
